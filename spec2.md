@@ -422,7 +422,7 @@ Presenters exposing this port: [SpDropListPresenter](#SpDropListPresenter)
 # A (simple) sample application
 
 This is the starting point of every Spec application. A subclass of [SpApplication](#SpApplication) who defines how your application will behave and start.
-You will need to override `initialize` and `start` methods as a begining.
+You will need to override `initialize` and `start` methods as a beginning.
 ## SpSimpleExampleApplication >> initialize
 The configuration point for this application can be defined here. 
  Sending #useBackend:with: you will declare your application to use a morphic application and 
