@@ -56,7 +56,7 @@ SpContextInteractionModel >> doItReceiver [
 
 { #category : 'testing' }
 SpContextInteractionModel >> hasBindingOf: aString [
-	^ (context lookupVar: aString) notNil
+	^ (context lookupVar: aString) isNotNil
 ]
 
 { #category : 'testing' }

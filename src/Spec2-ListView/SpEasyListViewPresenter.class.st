@@ -232,7 +232,7 @@ SpEasyListViewPresenter >> hasHeaderTitle [
 SpEasyListViewPresenter >> hasIcons [
 	"Answer true if the list has an icon provider (See `SpListViewPresenter>>#displayIcon:`)."
 
-	^ self displayIcon notNil
+	^ self displayIcon isNotNil
 ]
 
 { #category : 'api' }

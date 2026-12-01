@@ -142,6 +142,12 @@ SpToolbarPresenter >> isEmpty [
 	^ self items isEmpty
 ]
 
+{ #category : 'testing' }
+SpToolbarPresenter >> isNotEmpty [
+
+	^ self isEmpty not
+]
+
 { #category : 'private' }
 SpToolbarPresenter >> itemNamed: aString [ 
 	
@@ -162,7 +168,7 @@ SpToolbarPresenter >> leftItems [
 
 { #category : 'testing' }
 SpToolbarPresenter >> notEmpty [
-
+		self deprecated: 'Use isNotEmpty' in: #Pharo15 transformWith: '`@rec notEmpty' ->  '`@rec isNotEmpty'.
 	^ self isEmpty not
 ]
 
