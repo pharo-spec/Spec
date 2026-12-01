@@ -20,13 +20,13 @@ Class {
 { #category : 'default values' }
 SpChooserPresenter class >> defaultSourceLabel [
 
-	^ 'Available items' translated
+	^ 'Available items'
 ]
 
 { #category : 'default values' }
 SpChooserPresenter class >> defaultTargetLabel [
 
-	^ 'Selected items' translated
+	^ 'Selected items'
 ]
 
 { #category : 'examples' }
