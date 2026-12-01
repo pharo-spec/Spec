@@ -275,7 +275,7 @@ SpWindowPresenter >> hasStatusbar [
 SpWindowPresenter >> hasToolbar [
 	"Answer if window has a toolbar defined"
 
-	^ self toolbar isNotNil and: [ self toolbar notEmpty ]
+	^ self toolbar isNotNil and: [ self toolbar isNotEmpty ]
 ]
 
 { #category : 'api' }
