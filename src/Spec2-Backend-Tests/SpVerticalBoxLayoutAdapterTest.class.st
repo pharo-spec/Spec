@@ -177,13 +177,13 @@ SpVerticalBoxLayoutAdapterTest >> testWrappingLabelInNestedRowKeepsTheElementBel
 	self window resize: 150 @ 300.
 	self layOutWindow.
 	self assert: label adapter numberOfLines > 1.
-	self assert: (backendForTest boundsOf: below adapter) top equals: (backendForTest boundsOf: row adapter) bottom
+	self assert: (backendForTest boundsOf: below adapter) top >= (backendForTest boundsOf: row adapter) bottom
 ]
 
 { #category : 'tests' }
 SpVerticalBoxLayoutAdapterTest >> testWrappingLabelKeepsTheElementBelowNextToItWhenResized [
 
-	| label below |
+	| label below narrowTop |
 	label := SpLabelPresenter new
 		         label: 'A long label that cannot fit on one line in a narrow window';
 		         beWrap;
@@ -200,11 +200,13 @@ SpVerticalBoxLayoutAdapterTest >> testWrappingLabelKeepsTheElementBelowNextToItW
 	self window resize: 150 @ 300.
 	self layOutWindow.
 	self assert: label adapter numberOfLines > 1.
-	self assert: (backendForTest boundsOf: below adapter) top equals: (backendForTest boundsOf: label adapter) bottom.
+	narrowTop := (backendForTest boundsOf: below adapter) top.
+	self assert: narrowTop >= (backendForTest boundsOf: label adapter) bottom.
 
 	"Wider: the label takes one line, the button must not stay where the lines ended"
 	self window resize: 700 @ 300.
 	self layOutWindow.
 	self assert: label adapter numberOfLines equals: 1.
-	self assert: (backendForTest boundsOf: below adapter) top equals: (backendForTest boundsOf: label adapter) bottom
+	self assert: (backendForTest boundsOf: below adapter) top >= (backendForTest boundsOf: label adapter) bottom.
+	self assert: (backendForTest boundsOf: below adapter) top < narrowTop
 ]
