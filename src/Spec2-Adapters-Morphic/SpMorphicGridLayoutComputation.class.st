@@ -267,9 +267,10 @@ SpMorphicGridLayoutComputation >> computeWidgetSizes [
 ]
 
 { #category : 'accessing' }
-SpMorphicGridLayoutComputation >> extent [ 
+SpMorphicGridLayoutComputation >> extent [
+	"Answer the extent taken by the cells, spacing between them included (without the border)"
 
-	^ self columnWidths sum @ self rowHeights sum
+	^ self columnPositions last + self columnWidths last @ (self rowPositions last + self rowHeights last)
 ]
 
 { #category : 'private' }

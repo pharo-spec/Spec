@@ -242,6 +242,33 @@ SpMorphicBoxLayoutTest >> testNestedLayoutModifiesHeightOfTopLayout [
 ]
 
 { #category : 'tests' }
+SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutIsPlacedAfterItsPreviousSiblingInVerticalBox [
+
+	| presenter label gridMorph boxMorph |
+	presenter := SpPresenter new.
+	presenter layout: (SpBoxLayout newTopToBottom
+		 add: (label := presenter newLabel label: 'Label') expand: false;
+		 add: (SpGridLayout new
+			  beRowNotHomogeneous;
+			  add: 'Grid label' atPoint: 1 @ 1;
+			  add: presenter newTextInput atPoint: 2 @ 1;
+			  row: 1 expand: false;
+			  yourself)
+		 expand: false;
+		 yourself).
+
+	[
+		presenter open.
+		backend waitUntilUIRedrawed.
+
+		boxMorph := label adapter widget owner.
+		gridMorph := boxMorph submorphs second.
+		self assert: gridMorph top >= label adapter widget bottom.
+		self assert: gridMorph width <= boxMorph width.
+		gridMorph submorphs do: [ :child | self assert: (gridMorph bounds containsRect: child bounds) ] ] ensure: [ presenter withWindowDo: #close ]
+]
+
+{ #category : 'tests' }
 SpMorphicBoxLayoutTest >> testPresenterTakesRightHeight [
 	| presenter l1 l2 |
 	
