@@ -682,7 +682,7 @@ SpPresenter >> inspectionSubPresenters: aBuilder [
 { #category : 'inspector - extensions' }
 SpPresenter >> inspectionSubPresentersContext: aContext [
 	
-	aContext active: self presenters notEmpty
+	aContext active: self presenters isNotEmpty
 ]
 
 { #category : 'instance creation' }

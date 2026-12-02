@@ -306,7 +306,7 @@ SpAbstractPresenter >> hasOwner [
 { #category : 'testing' }
 SpAbstractPresenter >> hasWindow [
 
-	^ self nearWindow notNil
+	^ self nearWindow isNotNil
 ]
 
 { #category : 'initialization' }
