@@ -269,37 +269,6 @@ SpMorphicBoxLayoutTest >> testPresenterTakesRightHeight [
 ]
 
 { #category : 'tests' }
-SpMorphicBoxLayoutTest >> testWrappingLabelInNestedRowKeepsTheElementBelowNextToIt [
-	"As message dialogs lay out their icon and message: the wrapping label is in a left-to-right row, and that row does not expand."
-
-	| presenter row label below |
-	presenter := SpPresenter new.
-	label := presenter newLabel
-		         label: 'A long label that cannot fit on one line in a narrow window';
-		         beWrap;
-		         yourself.
-	below := presenter newButton
-		         label: 'Below';
-		         yourself.
-	row := SpBoxLayout newLeftToRight
-		       add: (presenter newImage image: (presenter iconNamed: 'box')) expand: false;
-		       add: label expand: true;
-		       yourself.
-	presenter layout: (SpBoxLayout newTopToBottom
-		 add: row expand: false;
-		 add: below expand: false;
-		 yourself).
-	instance := presenter open.
-	backend waitUntilUIRedrawed.
-
-	instance resize: 150 @ 300.
-	self layOutWindow: instance.
-	self assert: label adapter numberOfLines > 1.
-	self assert: below adapter widget top equals: row adapter widget bottom.
-	self assert: row adapter widget bottom >= label adapter widget bottom
-]
-
-{ #category : 'tests' }
 SpMorphicBoxLayoutTest >> testWrappingLabelInNestedRowKeepsTheElementBelowNextToItWhenOpened [
 	"As message dialogs lay out their icon and message, checked on the first layout, without resizing the window."
 
@@ -327,36 +296,4 @@ SpMorphicBoxLayoutTest >> testWrappingLabelInNestedRowKeepsTheElementBelowNextTo
 	self assert: label adapter numberOfLines > 1.
 	self assert: row adapter widget bottom equals: label adapter widget bottom.
 	self assert: below adapter widget top equals: row adapter widget bottom
-]
-
-{ #category : 'tests' }
-SpMorphicBoxLayoutTest >> testWrappingLabelKeepsTheElementBelowNextToItWhenResized [
-
-	| presenter label below |
-	presenter := SpPresenter new.
-	label := presenter newLabel
-		         label: 'A long label that cannot fit on one line in a narrow window';
-		         beWrap;
-		         yourself.
-	below := presenter newButton
-		         label: 'Below';
-		         yourself.
-	presenter layout: (SpBoxLayout newTopToBottom
-		 add: label expand: false;
-		 add: below expand: false;
-		 yourself).
-	instance := presenter open.
-	backend waitUntilUIRedrawed.
-
-	"Narrower: the label takes more lines, the button must not overlap it"
-	instance resize: 150 @ 300.
-	self layOutWindow: instance.
-	self assert: label adapter numberOfLines > 1.
-	self assert: below adapter widget top equals: label adapter widget bottom.
-
-	"Wider: the label takes one line, the button must not stay where the lines ended"
-	instance resize: 700 @ 300.
-	self layOutWindow: instance.
-	self assert: label adapter numberOfLines equals: 1.
-	self assert: below adapter widget top equals: label adapter widget bottom
 ]

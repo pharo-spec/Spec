@@ -6,6 +6,13 @@ Class {
 	#tag : 'Base'
 }
 
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> boundsOf: anAdapter [
+	"Hook. I answer the bounds of the widget of anAdapter, in coordinates shared by all the widgets of its window, so that tests can compare them without knowing the widget."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 SpAbstractBackendForTest >> emulateClick: mouseButtonCode onTest: anAdapterTest [ 
 
@@ -16,6 +23,13 @@ SpAbstractBackendForTest >> emulateClick: mouseButtonCode onTest: anAdapterTest 
 
 	MouseButtonEvent redButton = mouseButtonCode 
 		ifTrue: [ anAdapterTest adapter clicked ].
+
+	self waitUntilUIRedrawed
+]
+
+{ #category : 'testing' }
+SpAbstractBackendForTest >> layOutWindowOf: aTest [
+	"Hook. I lay out the window of aTest, as the UI would, so that its widgets have their final bounds."
 
 	self waitUntilUIRedrawed
 ]

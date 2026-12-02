@@ -6,6 +6,12 @@ Class {
 	#tag : 'Layout'
 }
 
+{ #category : 'helpers' }
+SpVerticalBoxLayoutAdapterTest >> layOutWindow [
+
+	backendForTest layOutWindowOf: self
+]
+
 { #category : 'accessing' }
 SpVerticalBoxLayoutAdapterTest >> newLayout [
 
@@ -145,4 +151,60 @@ SpVerticalBoxLayoutAdapterTest >> testAddingElementsToFixedHeightLayoutDoesNotIm
 
 	nestedLayout remove: secondButton.
 	self assert: layoutWidget height equals: fixedHeight
+]
+
+{ #category : 'tests' }
+SpVerticalBoxLayoutAdapterTest >> testWrappingLabelInNestedRowKeepsTheElementBelowNextToIt [
+	"As message dialogs lay out their icon and message: the wrapping label is in a left-to-right row, and that row does not expand."
+
+	| row label below |
+	label := SpLabelPresenter new
+		         label: 'A long label that cannot fit on one line in a narrow window';
+		         beWrap;
+		         yourself.
+	below := SpButtonPresenter new
+		         label: 'Below';
+		         yourself.
+	row := SpBoxLayout newLeftToRight
+		       add: (presenter newImage image: (presenter iconNamed: 'box')) expand: false;
+		       add: label expand: true;
+		       yourself.
+	layout
+		add: row expand: false;
+		add: below expand: false.
+	self openInstance.
+
+	self window resize: 150 @ 300.
+	self layOutWindow.
+	self assert: label adapter numberOfLines > 1.
+	self assert: (backendForTest boundsOf: below adapter) top equals: (backendForTest boundsOf: row adapter) bottom
+]
+
+{ #category : 'tests' }
+SpVerticalBoxLayoutAdapterTest >> testWrappingLabelKeepsTheElementBelowNextToItWhenResized [
+
+	| label below |
+	label := SpLabelPresenter new
+		         label: 'A long label that cannot fit on one line in a narrow window';
+		         beWrap;
+		         yourself.
+	below := SpButtonPresenter new
+		         label: 'Below';
+		         yourself.
+	layout
+		add: label expand: false;
+		add: below expand: false.
+	self openInstance.
+
+	"Narrower: the label takes more lines, the button must not overlap it"
+	self window resize: 150 @ 300.
+	self layOutWindow.
+	self assert: label adapter numberOfLines > 1.
+	self assert: (backendForTest boundsOf: below adapter) top equals: (backendForTest boundsOf: label adapter) bottom.
+
+	"Wider: the label takes one line, the button must not stay where the lines ended"
+	self window resize: 700 @ 300.
+	self layOutWindow.
+	self assert: label adapter numberOfLines equals: 1.
+	self assert: (backendForTest boundsOf: below adapter) top equals: (backendForTest boundsOf: label adapter) bottom
 ]

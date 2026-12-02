@@ -66,6 +66,12 @@ SpMorphicBackendForTest >> assertListHeaderOf: anAdapter equals: aCollection [
 	self assert: (cells collect: [ :c | c submorphs first contents]) asArray = aCollection asArray
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> boundsOf: anAdapter [
+
+	^ anAdapter widget bounds
+]
+
 { #category : 'testing' }
 SpMorphicBackendForTest >> canChangeFonts [
 	
@@ -119,6 +125,15 @@ SpMorphicBackendForTest >> doubleClickFirstRowAndColumn: anAdapter [
 SpMorphicBackendForTest >> initialize [
 	super initialize.
 	self initializeSemaphore
+]
+
+{ #category : 'testing' }
+SpMorphicBackendForTest >> layOutWindowOf: aTest [
+	"Twice: when the width of a wrapping label changes, its height may change too, and it asks its owner to lay out again in the next UI cycle."
+
+	aTest window adapter widget fullBounds.
+	self waitUntilUIRedrawed.
+	aTest window adapter widget fullBounds
 ]
 
 { #category : 'opening' }
