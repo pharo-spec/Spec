@@ -94,21 +94,21 @@ SpDemoButtonsPresenter >> subMenuActions [
 		addActionWith: [ :item | item
 			name: 'Open';
 			iconName: #opens;
-			shortcut: $o actionModifier;
+			shortcutKey: $o actionModifier;
 			action: [ self inform: 'Open' ] ];
 		addActionWith: [ :item | item
 			name: 'Save';
 			iconName: #smallSave;
-			shortcut: $s actionModifier;
+			shortcutKey: $s actionModifier;
 			action: [ self inform: 'Save' ] ];
 		addActionWith: [ :item | item
 			name: 'Print';
-			shortcut: $p actionModifier;
+			shortcutKey: $p actionModifier;
 			iconName: #smallPrint;
 			action: [ self inform: 'Print' ] ];
 		addActionWith: [ :item | item
 			name: 'Kill';
-			shortcut: $k actionModifier;
+			shortcutKey: $k actionModifier;
 			iconName: #smallCancel;
 			action: [ self inform: 'Kill' ] ];
 		yourself

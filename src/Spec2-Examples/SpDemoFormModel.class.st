@@ -74,7 +74,7 @@ SpDemoFormModel >> initialize [
 	scale := 42.
 	password := 'password'.
 	rememberMe := true.
-	date := '2018-01-01' asDate.
+	date := Date readFrom: '2018-01-01' pattern: 'yyyy-m-d'.
 	gender := #male.
 	selectedItems := { self items at: 3. self items at: 4 }
 	
