@@ -10,8 +10,6 @@ BaselineOfSpecCore >> baseline: spec [
 	<baseline>
 	
 	spec for: #common do: [ 
-		self pillar: spec.
-		
 		spec
 			"Core"
 			package: 'Spec2-Layout';
@@ -42,9 +40,7 @@ BaselineOfSpecCore >> baseline: spec [
 			"Examples"
 			package: 'Spec2-Examples' with: [ spec requires: #('Spec2-CommonWidgets') ];
 			package: 'Spec2-Commander2-ContactBook' with: [ spec requires: #('Spec2-Commander2') ];
-			package: 'Spec2-Commander2-ContactBook-Extensions' with: [ spec requires: #('Spec2-Commander2-ContactBook') ];
-			"RichText -> Pillar"
-			package: 'Spec2-Pillar' with: [ spec requires: #('Spec2-Core' 'PillarCore') ] 
+			package: 'Spec2-Commander2-ContactBook-Extensions' with: [ spec requires: #('Spec2-Commander2-ContactBook') ]
 	].
 	
 	spec group: 'Core' with: #(
@@ -63,18 +59,10 @@ BaselineOfSpecCore >> baseline: spec [
 	spec group: 'Support' with: #('Core' 'Spec2-Examples').
 	spec group: 'Tests' with: #('Core' 'Spec2-Tests' 'Spec2-Commander2-Tests' 'Spec2-ListView-Tests').
 	spec group: 'SupportTests' with: #('Support').
-	spec group: 'Pillar' with: #('Spec2-Pillar' ).
 	spec group: 'Base' with: #('Core' 'Support').
 	spec group: 'BaseTests' with: #('Spec2-Tests' 'SupportTests').
 	
 	spec group: 'default' with: #('Base' 'BaseTests' 'Code' 'CodeTests').
-]
-
-{ #category : 'external projects' }
-BaselineOfSpecCore >> pillar: spec [
-	spec
-		baseline: 'PillarCore'
-		with: [ spec repository: 'github://pillar-markup/pillar:dev-8/src' ]
 ]
 
 { #category : 'accessing' }
