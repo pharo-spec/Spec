@@ -61,3 +61,23 @@ SpActionMenuPresenterBuilderTest >> testMenuItemIconIsIconWithoutDynamicIconName
 
 	self assert: (self menuItemFor: action) icon equals: (self iconNamed: #smallOk)
 ]
+
+{ #category : 'tests' }
+SpActionMenuPresenterBuilderTest >> testMenuItemOfUICommandHasItsIcon [
+	"As Iceberg's commands: a UI command that is not a SpCommand, and shows itself in menus."
+
+	| commandClass command |
+	commandClass := CmUICommand newAnonymousSubclass.
+	commandClass compile: 'displayIn: aMenuGroupOrPresenter do: aBlock
+
+	self displayStrategy display: self in: aMenuGroupOrPresenter do: aBlock'.
+	command := (commandClass decorate: (CmBlockCommand new
+		             name: 'Browse';
+		             block: [ ];
+		             yourself))
+		           iconProvider: self;
+		           iconName: #smallOk;
+		           yourself.
+
+	self assert: (self menuItemFor: command) icon equals: (self iconNamed: #smallOk)
+]
