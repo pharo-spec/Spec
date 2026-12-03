@@ -193,6 +193,12 @@ SpFilteringListPresenter >> inputItemsPort [
 	^ SpListItemsPort newPresenter: self
 ]
 
+{ #category : 'testing' }
+SpFilteringListPresenter >> isMultipleSelection [
+
+	^ self listPresenter isMultipleSelection
+]
+
 { #category : 'private' }
 SpFilteringListPresenter >> itemFilter [
 

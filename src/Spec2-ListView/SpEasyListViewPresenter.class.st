@@ -287,6 +287,12 @@ SpEasyListViewPresenter >> initializePresenters [
 	headerPanel hide
 ]
 
+{ #category : 'testing' }
+SpEasyListViewPresenter >> isMultipleSelection [
+
+	^ contentView isMultipleSelection
+]
+
 { #category : 'accessing' }
 SpEasyListViewPresenter >> itemAt: aNumber [
 
