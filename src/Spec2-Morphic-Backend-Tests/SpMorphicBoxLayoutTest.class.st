@@ -252,6 +252,63 @@ SpMorphicBoxLayoutTest >> testNestedLayoutModifiesHeightOfTopLayout [
 ]
 
 { #category : 'tests' }
+SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutIsPlacedAfterItsPreviousSiblingInVerticalBox [
+
+	| presenter label gridMorph boxMorph |
+	presenter := SpPresenter new.
+	presenter layout: (SpBoxLayout newTopToBottom
+		 add: (label := presenter newLabel label: 'Label') expand: false;
+		 add: (SpGridLayout new
+			  beRowNotHomogeneous;
+			  add: 'Grid label' atPoint: 1 @ 1;
+			  add: presenter newTextInput atPoint: 2 @ 1;
+			  row: 1 expand: false;
+			  yourself)
+		 expand: false;
+		 yourself).
+
+	[
+		presenter open.
+		backend waitUntilUIRedrawed.
+
+		boxMorph := label adapter widget owner.
+		gridMorph := boxMorph submorphs second.
+		self assert: gridMorph top >= label adapter widget bottom.
+		self assert: gridMorph width <= boxMorph width.
+		gridMorph submorphs do: [ :child | self assert: (gridMorph bounds containsRect: child bounds) ] ] ensure: [ presenter withWindowDo: #close ]
+]
+
+{ #category : 'tests' }
+SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutWithWrappingLabelIsPlacedBeforeItsNextSiblingInVerticalBox [
+
+	| presenter label below |
+	presenter := SpPresenter new.
+	presenter layout: (SpBoxLayout newTopToBottom
+		 add: (SpGridLayout new
+			  beRowNotHomogeneous;
+			  add: (label := presenter newLabel
+				            label: 'A long label that wraps onto several lines in a narrow window';
+				            wrap: true;
+				            yourself)
+			  atPoint: 1 @ 1;
+			  add: presenter newTextInput atPoint: 2 @ 1;
+			  row: 1 expand: false;
+			  yourself)
+		 expand: false;
+		 add: (below := presenter newLabel label: 'Below') expand: false;
+		 yourself).
+
+	[
+		presenter asWindow
+			initialExtent: 260 @ 220;
+			open.
+		backend waitUntilUIRedrawed.
+
+		self assert: label adapter widget height > 40.
+		self assert: below adapter widget top >= label adapter widget bottom ] ensure: [ presenter withWindowDo: #close ]
+]
+
+{ #category : 'tests' }
 SpMorphicBoxLayoutTest >> testPresenterTakesRightHeight [
 	| presenter l1 l2 |
 	
