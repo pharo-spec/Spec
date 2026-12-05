@@ -27,29 +27,28 @@ SpBaseTest >> performTest [
 { #category : 'running' }
 SpBaseTest >> run [
 
-	| finished result |
-	UIManager default uiProcess == Processor activeProcess ifTrue: [
-		^ super run ].
-
-	finished := Semaphore new.
-	self application defer: [
-		result := super run.
-		finished signal ].
-	finished wait.
+	| result |
+	self runInUIProcess: [ result := super run ].
 	^ result
 ]
 
 { #category : 'running' }
 SpBaseTest >> run: aResult [
 
-	| finished result |
-	UIManager default uiProcess == Processor activeProcess ifTrue: [
-		^ super run: aResult ].
+	| result |
+	self runInUIProcess: [ result := super run: aResult ].
+	^ result
+]
+
+{ #category : 'private' }
+SpBaseTest >> runInUIProcess: aBlock [
+	"I do not ask the UI process to `UIManager default` because it does not know it in a headless image, such as on the CI. But the Morphic UI process runs there too, and would lay out the windows of the test while the test is doing it."
+
+	| uiProcess finished |
+	uiProcess := MorphicUIManager uiProcess.
+	(uiProcess isNil or: [ uiProcess isTerminated or: [ uiProcess == Processor activeProcess ] ]) ifTrue: [ ^ aBlock value ].
 
 	finished := Semaphore new.
-	self application backend defer: [
-		result := super run: aResult.
-		finished signal ].
-	finished wait.
-	^ result
+	self currentWorld defer: [ aBlock ensure: [ finished signal ] ].
+	finished wait
 ]
