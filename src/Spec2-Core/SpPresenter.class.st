@@ -745,6 +745,12 @@ SpPresenter >> layout: aLayout [
 ]
 
 { #category : 'private' }
+SpPresenter >> layoutOrNil [
+
+	^ layout
+]
+
+{ #category : 'private' }
 SpPresenter >> layoutPresenters [
 
 	layout ifNil: [ ^ self presenters ].
@@ -1005,6 +1011,22 @@ SpPresenter >> traverseInFocusOrderDo: aBlock excluding: excludes [
 	aBlock value: self."
 	self presentersInFocusOrder do: [ :each |
 		each traverseInFocusOrderDo: aBlock excluding: excludes ]
+]
+
+{ #category : 'traversal' }
+SpPresenter >> traversePresentersAndLayoutsDo: aBlock [
+	| seen |
+	
+	seen := IdentitySet new.
+	self traversePresentersDo: [ :each |
+		(seen includes: each) ifFalse: [
+			seen add: each.
+			aBlock value: each ].
+		each layoutOrNil ifNotNil: [ :aLayout |
+			aLayout traverseLayoutsDo: [ :eachLayout |
+				(seen includes: eachLayout) ifFalse: [
+					seen add: eachLayout.
+					aBlock value: eachLayout ] ] ] ]
 ]
 
 { #category : 'private - traversing' }

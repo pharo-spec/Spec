@@ -268,3 +268,11 @@ SpMenuPresenter >> title [
 SpMenuPresenter >> title: aString [
 	title := aString
 ]
+
+{ #category : 'traversal' }
+SpMenuPresenter >> traversePresentersDo: aBlock excluding: excludes [
+
+	super traversePresentersDo: aBlock excluding: excludes.
+	self menuGroups do: [ :each |
+		each traversePresentersDo: aBlock excluding: excludes ]
+]

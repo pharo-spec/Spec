@@ -95,6 +95,24 @@ SpWindowPresenterTest >> testResize [
 ]
 
 { #category : 'tests' }
+SpWindowPresenterTest >> testTraversePresentersDoIncludesWindowParts [
+
+	| windowPresenter toolbar statusbar menu presenters |
+	windowPresenter := SpWindowPresenter new.
+	toolbar := SpToolbarPresenter new.
+	statusbar := SpStatusBarPresenter new.
+	menu := SpMenuPresenter new.
+	windowPresenter
+		toolbar: toolbar;
+		statusbar: statusbar;
+		menu: menu.
+	presenters := windowPresenter allPresenters.
+	self assert: (presenters includes: toolbar).
+	self assert: (presenters includes: statusbar).
+	self assert: (presenters includes: menu)
+]
+
+{ #category : 'tests' }
 SpWindowPresenterTest >> testUsingAsWindowCanOverrideTitle [
 	| windowPresenter |
 	

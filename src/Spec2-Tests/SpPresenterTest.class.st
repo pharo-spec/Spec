@@ -218,6 +218,26 @@ SpPresenterTest >> testPresentersIncludesPresentersAddedToTheLayout [
 ]
 
 { #category : 'tests' }
+SpPresenterTest >> testTraversePresentersAndLayoutsDoIncludesNestedLayouts [
+
+	| nestedLayout rootLayout result |
+	presenter := SpPresenter new.
+	nestedLayout := SpBoxLayout newLeftToRight
+		add: (presenter newLabel);
+		yourself.
+	rootLayout := SpBoxLayout newTopToBottom
+		add: nestedLayout;
+		yourself.
+	presenter layout: rootLayout.
+	result := Array streamContents: [ :stream |
+		presenter traversePresentersAndLayoutsDo: [ :each |
+			stream << each ] ].
+	self assert: result first equals: presenter.
+	self assert: (result includes: rootLayout).
+	self assert: (result includes: nestedLayout)
+]
+
+{ #category : 'tests' }
 SpPresenterTest >> testTraversePresentersDoIncludesPresentersAddedToTheLayout [
 	| p1 p2 result |
 	

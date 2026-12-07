@@ -32,6 +32,29 @@ SpMenuPresenterTest >> testFillWith [
 ]
 
 { #category : 'tests' }
+SpMenuPresenterTest >> testTraversePresentersDoIncludesGroupsItemsAndSubmenus [
+
+	| submenu submenuGroup submenuItem group item presenters |
+	submenu := SpMenuPresenter newApplication: presenter application.
+	submenu addGroup: [ :aGroup |
+		aGroup addItem: [ :anItem | anItem name: 'submenu item' ] ].
+	presenter addGroup: [ :aGroup |
+		aGroup addItem: [ :anItem |
+			anItem
+				name: 'item';
+				subMenu: submenu ] ].
+	group := presenter menuGroups first.
+	item := group menuItems first.
+	submenuGroup := submenu menuGroups first.
+	submenuItem := submenuGroup menuItems first.
+	presenters := presenter allPresenters.
+	self assert: (presenters includes: group).
+	self assert: (presenters includes: item).
+	self assert: (presenters includes: submenuGroup).
+	self assert: (presenters includes: submenuItem)
+]
+
+{ #category : 'tests' }
 SpMenuPresenterTest >> testValue [ 
 
 	self assert: presenter value equals: presenter

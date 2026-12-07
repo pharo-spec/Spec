@@ -666,11 +666,18 @@ SpWindowPresenter >> traverseInFocusOrderDo: aBlock excluding: excludes [
 		excluding: excludes
 ]
 
-{ #category : 'private - traversing' }
+{ #category : 'traversal' }
 SpWindowPresenter >> traversePresentersDo: aBlock excluding: excludes [
-	
+
 	super traversePresentersDo: aBlock excluding: excludes.
-	presenter traversePresentersDo: aBlock excluding: excludes
+	presenter ifNotNil: [ :each |
+		each traversePresentersDo: aBlock excluding: excludes ].
+	toolbar ifNotNil: [ :each |
+		each traversePresentersDo: aBlock excluding: excludes ].
+	statusbar ifNotNil: [ :each |
+		each traversePresentersDo: aBlock excluding: excludes ].
+	menu ifNotNil: [ :each |
+		each traversePresentersDo: aBlock excluding: excludes ]
 ]
 
 { #category : 'dialog compatibility' }

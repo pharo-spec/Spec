@@ -182,9 +182,11 @@ SpAbstractAdapter >> sendRightClickEvent [
 
 { #category : 'releasing' }
 SpAbstractAdapter >> unsubscribe [ 
-	"During initialization, adapters usually subscribe to various observable slots in the presenter. When the adapters are replaced by another during dynamic layouts switching, they need to be unsubscribed because it may cause a memory leaks and, in case of Gtk, even VM crashes.
-	
-	This is a generic slow and ugly fallback implementation of the unsubscription"
+	"During initialization, adapters usually subscribe to various observable slots 
+	 in the presenter. When the adapters are replaced by another during dynamic 
+	 layouts switching, they need to be unsubscribed because it may cause a memory 
+	 leaks and, in case of Gtk, even VM crashes.
+	 This is a generic slow and ugly fallback implementation of the unsubscription"
 
 	unsubscribed == true ifTrue: [ ^ self ].
 	self presenter unsubscribe: self.
