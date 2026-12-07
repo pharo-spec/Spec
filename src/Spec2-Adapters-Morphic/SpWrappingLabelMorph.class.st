@@ -35,6 +35,13 @@ SpWrappingLabelMorph >> fitContents [
 	self fit
 ]
 
+{ #category : 'testing' }
+SpWrappingLabelMorph >> fitsHeightToContents [
+	"My height is the height of my lines at my current width"
+
+	^ true
+]
+
 { #category : 'event handling' }
 SpWrappingLabelMorph >> handlesKeyboard: evt [
 	"As Morph>>#handlesKeyboard:, which TextMorph overrides to edit its text"
