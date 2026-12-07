@@ -193,6 +193,12 @@ SpAbstractAdapter >> unsubscribe [
 	unsubscribed := true
 ]
 
+{ #category : 'accessing' }
+SpAbstractAdapter >> unsubscribed [
+
+	^ unsubscribed
+]
+
 { #category : 'updating' }
 SpAbstractAdapter >> update: aSymbol [
 
