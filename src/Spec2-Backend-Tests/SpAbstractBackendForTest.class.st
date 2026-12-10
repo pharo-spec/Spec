@@ -34,6 +34,20 @@ SpAbstractBackendForTest >> layOutWindowOf: aTest [
 	self waitUntilUIRedrawed
 ]
 
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> textShownByLabel: anAdapter [
+	"Hook. I answer the text that the label of anAdapter shows on screen: when it is ellipsized (see SpLabelPresenter>>#beEllipsized) and does not fit, what fits of it followed by '...'."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> textsInFirstRowOf: anAdapter [
+	"Hook. I answer the texts that the first row of the table or tree of anAdapter shows, from left to right, as they are on screen: a text that does not fit in an ellipsized column (see SpStringTableColumn>>#beEllipsized) is what fits of it followed by '...'."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 SpAbstractBackendForTest >> waitUntilUIRedrawed [
 	"Hook. I wait until the UI has been redrawn and events have been handled."

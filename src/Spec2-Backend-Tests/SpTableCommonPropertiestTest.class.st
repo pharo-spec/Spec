@@ -33,6 +33,46 @@ SpTableCommonPropertiestTest >> testAddColumnInPresenterAddsItToWidget [
 ]
 
 { #category : 'tests' }
+SpTableCommonPropertiestTest >> testEllipsizedColumnShowsATextThatFitsWhole [
+
+	| textThatFits narrowWindow |
+	textThatFits := 'Short'.
+	narrowWindow := 150 @ 300.
+	presenter
+		columns: { (SpStringTableColumn title: 'Text' evaluated: #yourself) beEllipsized };
+		items: { textThatFits }.
+	self openInstance.
+
+	self window resize: narrowWindow.
+	backendForTest layOutWindowOf: self.
+
+	self assert: (backendForTest textsInFirstRowOf: self adapter) first equals: textThatFits
+]
+
+{ #category : 'tests' }
+SpTableCommonPropertiestTest >> testEllipsizedColumnShowsMoreOfItsTextInAWiderWindow [
+
+	| textThatNeverFits windowHeight windowWidths shownTexts |
+	textThatNeverFits := String streamContents: [ :stream | 20 timesRepeat: [ stream nextPutAll: 'a text too long for any window ' ] ].
+	windowHeight := 300.
+	windowWidths := #( 150 300 500 ).
+	presenter
+		columns: { (SpStringTableColumn title: 'Text' evaluated: #yourself) beEllipsized };
+		items: { textThatNeverFits }.
+	self openInstance.
+
+	shownTexts := windowWidths collect: [ :width |
+		              self window resize: width @ windowHeight.
+		              backendForTest layOutWindowOf: self.
+		              (backendForTest textsInFirstRowOf: self adapter) first ].
+
+	shownTexts do: [ :each |
+		self assert: (each endsWith: '...').
+		self assert: (textThatNeverFits beginsWith: (each allButLast: 3)) ].
+	shownTexts overlappingPairsDo: [ :narrower :wider | self assert: wider size > narrower size ]
+]
+
+{ #category : 'tests' }
 SpTableCommonPropertiestTest >> testHideColumnHeadersInPresenterHidesThemInWidget [
 
 	self presenter hideColumnHeaders.

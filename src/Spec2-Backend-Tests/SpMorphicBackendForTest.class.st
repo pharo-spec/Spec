@@ -121,6 +121,14 @@ SpMorphicBackendForTest >> doubleClickFirstRowAndColumn: anAdapter [
 		doubleClick: event
 ]
 
+{ #category : 'private' }
+SpMorphicBackendForTest >> drawAndLayOut: aMorph [
+
+	aMorph
+		imageForm;
+		fullBounds
+]
+
 { #category : 'initialization' }
 SpMorphicBackendForTest >> initialize [
 	super initialize.
@@ -151,4 +159,24 @@ SpMorphicBackendForTest >> runTest: aBlock [
 	app := SpApplication new.
 	app useBackend: #Morphic.
 	aBlock value
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> textShownByLabel: anAdapter [
+
+	^ (anAdapter widget isKindOf: SpEllipsizedLabelMorph)
+		  ifTrue: [ anAdapter widget shownContents ]
+		  ifFalse: [ anAdapter widget contents asString ]
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> textsInFirstRowOf: anAdapter [
+
+	| texts |
+	self drawAndLayOut: anAdapter widget.
+	texts := (anAdapter widget container exposedRows at: 1) allMorphs select: [ :each | each isKindOf: StringMorph ].
+	^ (texts sorted: [ :a :b | a left <= b left ]) collect: [ :each |
+		  (each isKindOf: SpEllipsizedStringMorph)
+			  ifTrue: [ each shownContents ]
+			  ifFalse: [ each contents asString ] ]
 ]
