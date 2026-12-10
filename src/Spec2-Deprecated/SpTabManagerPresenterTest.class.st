@@ -61,7 +61,7 @@ SpTabManagerPresenterTest >> redMorphTab [
 	tab := SpTabPresenter new.
 	tab
 		label: 'Red Morph';
-		icon: (tab iconNamed: #smallBackIcon);
+		icon: (tab iconNamed: #smallBack);
 		contents:
 			(Morph new
 				color: Color red;
@@ -75,7 +75,7 @@ SpTabManagerPresenterTest >> redMorphTab [
 	tab := SpTabPresenter new.
 	tab
 		label: 'Red Morph';
-		icon: (tab iconNamed: #smallBackIcon);
+		icon: (tab iconNamed: #smallBack);
 		contents:
 			(Morph new
 				color: Color red;
