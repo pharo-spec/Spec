@@ -161,6 +161,15 @@ SpMorphicBackendForTest >> runTest: aBlock [
 	aBlock value
 ]
 
+{ #category : 'private' }
+SpMorphicBackendForTest >> textShownBy: aStringMorph [
+	"The contents of an ellipsized morph are its whole text, even when it shows only a part of it."
+
+	^ (aStringMorph isKindOf: SpEllipsizedStringMorph)
+		  ifTrue: [ aStringMorph shownContents ]
+		  ifFalse: [ aStringMorph contents asString ]
+]
+
 { #category : 'accessing' }
 SpMorphicBackendForTest >> textShownByLabel: anAdapter [
 
@@ -172,11 +181,10 @@ SpMorphicBackendForTest >> textShownByLabel: anAdapter [
 { #category : 'accessing' }
 SpMorphicBackendForTest >> textsInFirstRowOf: anAdapter [
 
-	| texts |
+	| firstRow textMorphs fromLeftToRight |
 	self drawAndLayOut: anAdapter widget.
-	texts := (anAdapter widget container exposedRows at: 1) allMorphs select: [ :each | each isKindOf: StringMorph ].
-	^ (texts sorted: [ :a :b | a left <= b left ]) collect: [ :each |
-		  (each isKindOf: SpEllipsizedStringMorph)
-			  ifTrue: [ each shownContents ]
-			  ifFalse: [ each contents asString ] ]
+	firstRow := anAdapter widget container exposedRows at: 1.
+	textMorphs := firstRow allMorphs select: [ :each | each isKindOf: StringMorph ].
+	fromLeftToRight := textMorphs sorted: [ :one :another | one left <= another left ].
+	^ fromLeftToRight collect: [ :each | self textShownBy: each ]
 ]

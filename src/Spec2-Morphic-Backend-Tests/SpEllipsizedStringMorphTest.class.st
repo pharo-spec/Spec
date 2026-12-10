@@ -11,6 +11,15 @@ SpEllipsizedStringMorphTest >> longText [
 	^ 'aTextThatIsMuchTooLongToFitInTheNarrowColumnOfATable'
 ]
 
+{ #category : 'helpers' }
+SpEllipsizedStringMorphTest >> morphTwiceAsWideAsItsText [
+
+	| morph |
+	morph := SpEllipsizedStringMorph new contents: 'short'.
+	morph width: 2 * morph textWidth.
+	^ morph
+]
+
 { #category : 'tests' }
 SpEllipsizedStringMorphTest >> testContentsStayTheWholeText [
 
@@ -39,19 +48,39 @@ SpEllipsizedStringMorphTest >> testKeepsTheStyleOfItsText [
 ]
 
 { #category : 'tests' }
-SpEllipsizedStringMorphTest >> testTextThatFitsIsAligned [
+SpEllipsizedStringMorphTest >> testTextIsAlignedLeftByDefault [
+	"|short.....|"
 
-	| morph textWidth roomLeft |
-	morph := SpEllipsizedStringMorph new contents: 'short'.
-	textWidth := self widthOf: 'short' in: morph.
-	roomLeft := textWidth.
-	morph width: textWidth + roomLeft.
+	| morph |
+	morph := self morphTwiceAsWideAsItsText.
 
-	self assert: morph stringBounds left equals: morph left.
+	self assert: morph stringBounds left equals: morph left
+]
+
+{ #category : 'tests' }
+SpEllipsizedStringMorphTest >> testTextIsAlignedRight [
+	"|.....short|"
+
+	| morph emptyRoom |
+	morph := self morphTwiceAsWideAsItsText.
+	emptyRoom := morph width - morph textWidth.
+
 	morph alignment: TextAlignment rightFlush.
-	self assert: morph stringBounds left equals: morph left + roomLeft.
+
+	self assert: morph stringBounds left equals: morph left + emptyRoom
+]
+
+{ #category : 'tests' }
+SpEllipsizedStringMorphTest >> testTextIsCentered [
+	"|..short...|"
+
+	| morph emptyRoom |
+	morph := self morphTwiceAsWideAsItsText.
+	emptyRoom := morph width - morph textWidth.
+
 	morph alignment: TextAlignment centered.
-	self assert: morph stringBounds left equals: morph left + (roomLeft // 2)
+
+	self assert: morph stringBounds left equals: morph left + (emptyRoom // 2)
 ]
 
 { #category : 'tests' }

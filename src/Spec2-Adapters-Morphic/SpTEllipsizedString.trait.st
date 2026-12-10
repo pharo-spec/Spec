@@ -11,17 +11,21 @@ Trait {
 
 { #category : 'drawing' }
 SpTEllipsizedString >> drawOn: aCanvas [
-	"As StringMorph>>#drawOn:, with the contents that fit"
+	"As StringMorph>>#drawOn:, with the contents that fit.
+	My emphasis holds one bit per style of my text: bold, italic, underlined... (see TextEmphasis)."
 
+	| isUnderlined isStruckOut |
+	isUnderlined := self emphasis anyMask: TextEmphasis underlined emphasisCode.
+	isStruckOut := self emphasis anyMask: TextEmphasis struckOut emphasisCode.
 	aCanvas
 		fillRectangle: self bounds fillStyle: self backgroundColor;
 		drawString: self shownContents
 		in: self stringBounds
 		font: self fontToUse
 		color: self stringColor
-		underline: (self emphasis bitAnd: 2r100) ~~ 0
+		underline: isUnderlined
 		underlineColor: self underlineColor
-		strikethrough: (self emphasis bitAnd: 2r10000) ~~ 0
+		strikethrough: isStruckOut
 		strikethroughColor: self strikethroughColor
 ]
 
@@ -29,13 +33,6 @@ SpTEllipsizedString >> drawOn: aCanvas [
 SpTEllipsizedString >> ellipsizedTo: anInteger [
 
 	^ (self contents first: anInteger) , '...'
-]
-
-{ #category : 'private' }
-SpTEllipsizedString >> emphasis [
-	"The emphasis of my text, as a StringMorph keeps it: StringMorph has no reader for it."
-
-	^ self explicitRequirement
 ]
 
 { #category : 'private' }

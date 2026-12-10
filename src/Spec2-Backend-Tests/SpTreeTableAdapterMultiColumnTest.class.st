@@ -57,15 +57,33 @@ SpTreeTableAdapterMultiColumnTest >> testEllipsizedColumnInACompositeColumnShows
 		roots: { textThatNeverFits }.
 	self openInstance.
 
-	shownTexts := windowWidths collect: [ :width |
-		              self window resize: width @ windowHeight.
-		              backendForTest layOutWindowOf: self.
-		              (backendForTest textsInFirstRowOf: self adapter) first ].
+	shownTexts := windowWidths collect: [ :width | self textShownInWindowOf: width @ windowHeight ].
 
-	shownTexts do: [ :each |
-		self assert: (each endsWith: '...').
-		self assert: (textThatNeverFits beginsWith: (each allButLast: 3)) ].
 	shownTexts overlappingPairsDo: [ :narrower :wider | self assert: wider size > narrower size ]
+]
+
+{ #category : 'tests' }
+SpTreeTableAdapterMultiColumnTest >> testEllipsizedColumnInACompositeColumnTooNarrowShowsTheBeginningOfItsTextAndAnEllipsis [
+
+	| textThatNeverFits ellipsis windowHeight windowWidths |
+	textThatNeverFits := String streamContents: [ :stream | 20 timesRepeat: [ stream nextPutAll: 'a text too long for any window ' ] ].
+	ellipsis := '...'.
+	windowHeight := 300.
+	windowWidths := #( 150 300 500 ).
+	presenter
+		columns: { (SpCompositeTableColumn new
+			 addColumn: (SpImageTableColumn evaluated: [ :each | self iconNamed: #add ]);
+			 addColumn: (SpStringTableColumn evaluated: #yourself) beEllipsized;
+			 yourself) };
+		children: [ :each | #(  ) ];
+		roots: { textThatNeverFits }.
+	self openInstance.
+
+	windowWidths do: [ :width |
+		| shownText |
+		shownText := self textShownInWindowOf: width @ windowHeight.
+		self assert: (shownText endsWith: ellipsis).
+		self assert: (textThatNeverFits beginsWith: (shownText allButLast: ellipsis size)) ]
 ]
 
 { #category : 'tests' }
@@ -97,4 +115,12 @@ SpTreeTableAdapterMultiColumnTest >> testEllipsizedColumnsInACompositeColumnTake
 	texts := backendForTest textsInFirstRowOf: self adapter.
 	self assert: texts first equals: shortText.
 	self assert: (texts second endsWith: '...')
+]
+
+{ #category : 'helpers' }
+SpTreeTableAdapterMultiColumnTest >> textShownInWindowOf: anExtent [
+
+	self window resize: anExtent.
+	backendForTest layOutWindowOf: self.
+	^ (backendForTest textsInFirstRowOf: self adapter) first
 ]

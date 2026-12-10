@@ -12,13 +12,15 @@ Class {
 }
 
 { #category : 'private' }
-SpMorphicTableCellLayout >> boundsOf: aMorph left: aNumber width: aWidth in: aRectangle [
-	"Centered in the height of the cell, unless it fills it."
+SpMorphicTableCellLayout >> boundsOf: aMorph left: aLeft width: aWidth in: aCellBounds [
+	"Where aMorph goes in the cell: from aLeft, aWidth wide. A morph that fills the cell's height gets all of it; another one keeps its own height (at most the cell's) and is centered vertically."
 
-	| height |
-	aMorph vResizing = #spaceFill ifTrue: [ ^ aNumber @ aRectangle top extent: aWidth @ aRectangle height ].
-	height := aMorph minExtent y min: aRectangle height.
-	^ aNumber @ (aRectangle top + (aRectangle height - height // 2)) extent: aWidth @ height
+	| height emptyHeight top |
+	aMorph vResizing = #spaceFill ifTrue: [ ^ aLeft @ aCellBounds top extent: aWidth @ aCellBounds height ].
+	height := aMorph minExtent y min: aCellBounds height.
+	emptyHeight := aCellBounds height - height.
+	top := aCellBounds top + (emptyHeight // 2).
+	^ aLeft @ top extent: aWidth @ height
 ]
 
 { #category : 'private' }
@@ -29,11 +31,14 @@ SpMorphicTableCellLayout >> isEllipsized: aMorph [
 
 { #category : 'layout' }
 SpMorphicTableCellLayout >> layout: aMorph in: aRectangle [
+	"Place the shown morphs of the cell from left to right, the cell's inset between two of them, each as wide as #widthsOf:in: says."
 
-	| morphs inset widths left |
+	| morphs inset insetsBetweenMorphs roomForMorphs widths left |
 	morphs := self shownMorphsOf: aMorph.
 	inset := aMorph cellInset asPoint x.
-	widths := self widthsOf: morphs in: aRectangle width - (inset * (morphs size - 1) max: 0).
+	insetsBetweenMorphs := inset * (morphs size - 1) max: 0.
+	roomForMorphs := aRectangle width - insetsBetweenMorphs.
+	widths := self widthsOf: morphs in: roomForMorphs.
 	left := aRectangle left.
 	morphs with: widths do: [ :each :width |
 		each layoutInBounds: (self
@@ -46,17 +51,43 @@ SpMorphicTableCellLayout >> layout: aMorph in: aRectangle [
 
 { #category : 'layout' }
 SpMorphicTableCellLayout >> minExtentOf: aMorph in: aRectangle [
-	"An ellipsized text can get as narrow as nothing."
+	"The cell can get as narrow as its morphs that keep their width, and as low as its highest morph. An ellipsized text can get as narrow as nothing, so it does not count in the width."
 
-	| morphs inset |
+	| morphs inset insetsBetweenMorphs minWidth minHeight |
 	morphs := self shownMorphsOf: aMorph.
 	morphs ifEmpty: [ ^ 0 @ 0 ].
 	inset := aMorph cellInset asPoint x.
-	^ (morphs inject: 0 into: [ :sum :each |
-		   sum + ((self isEllipsized: each)
-			    ifTrue: [ 0 ]
-			    ifFalse: [ each minExtent x ]) ]) + (inset * (morphs size - 1))
-	  @ (morphs inject: 0 into: [ :max :each | max max: each minExtent y ])
+	insetsBetweenMorphs := inset * (morphs size - 1).
+	minWidth := (morphs sum: [ :each |
+		             (self isEllipsized: each)
+			             ifTrue: [ 0 ]
+			             ifFalse: [ each minExtent x ] ]) + insetsBetweenMorphs.
+	minHeight := (morphs collect: [ :each | each minExtent y ]) max.
+	^ minWidth @ minHeight
+]
+
+{ #category : 'private' }
+SpMorphicTableCellLayout >> share: aRoomLeft among: someMorphs withWidths: someWidths [
+
+	| fillerIndexes share |
+	fillerIndexes := (1 to: someMorphs size) select: [ :index | self takesTheRoomLeft: (someMorphs at: index) ].
+	fillerIndexes ifEmpty: [ ^ self ].
+	share := aRoomLeft // fillerIndexes size.
+	fillerIndexes do: [ :index | someWidths at: index put: (someWidths at: index) + share ]
+]
+
+{ #category : 'private' }
+SpMorphicTableCellLayout >> shortenTextsOf: someMorphs withWidths: someWidths by: aRoomMissing [
+	"The last ellipsized text gets narrower first: the first columns of a cell stay readable longest."
+
+	| roomStillMissing |
+	roomStillMissing := aRoomMissing.
+	someMorphs size to: 1 by: -1 do: [ :index |
+		(self isEllipsized: (someMorphs at: index)) ifTrue: [
+			| shortenedBy |
+			shortenedBy := (someWidths at: index) min: roomStillMissing.
+			someWidths at: index put: (someWidths at: index) - shortenedBy.
+			roomStillMissing := roomStillMissing - shortenedBy ] ]
 ]
 
 { #category : 'private' }
@@ -67,7 +98,8 @@ SpMorphicTableCellLayout >> shownMorphsOf: aMorph [
 
 { #category : 'private' }
 SpMorphicTableCellLayout >> takesTheRoomLeft: aMorph [
-	"An ellipsized text fills its cell for Morphic, to get the width I give it. Only a text aligned right or centered takes the room left: it places itself in it (see SpEllipsizedStringMorph>>#stringBounds)."
+	"A morph of another column of the cell (an aligned text, a text field) takes the room left when it is #spaceFill, as TableLayout gave it.
+	An ellipsized text is always #spaceFill, only so that Morphic accepts the width I give it (see SpEllipsizedStringMorph>>#initialize): it takes the room left only when aligned right or centered, to place itself in it (see SpEllipsizedStringMorph>>#stringBounds)."
 
 	^ (self isEllipsized: aMorph)
 		  ifTrue: [ aMorph isLeftAligned not ]
@@ -76,6 +108,8 @@ SpMorphicTableCellLayout >> takesTheRoomLeft: aMorph [
 
 { #category : 'private' }
 SpMorphicTableCellLayout >> widthOf: aMorph [
+	"The width of aMorph before I share the room of the cell (see #widthsOf:in:): its whole text for an ellipsized text, otherwise the smallest width Morphic allows it, as TableLayout does.
+	Not its current width: for a #spaceFill morph, it includes the room left that the last layout gave it."
 
 	^ (self isEllipsized: aMorph)
 		  ifTrue: [ aMorph textWidth ]
@@ -84,20 +118,14 @@ SpMorphicTableCellLayout >> widthOf: aMorph [
 
 { #category : 'private' }
 SpMorphicTableCellLayout >> widthsOf: someMorphs in: aWidth [
-	"Each morph's own width, then the room missing taken from the ellipsized texts, the last one first, or the room left shared by the morphs that take it."
+	"Each morph starts from its own width (see #widthOf:). When they need more room than aWidth, the ellipsized texts give up the room missing. Otherwise, the morphs that take the room left share it."
 
-	| widths missing fillers |
+	| widths widthOfAll roomMissing |
 	widths := someMorphs collect: [ :each | self widthOf: each ].
-	missing := (widths inject: 0 into: [ :sum :each | sum + each ]) - aWidth.
-	missing > 0 ifTrue: [
-		someMorphs size to: 1 by: -1 do: [ :index |
-			| taken |
-			(self isEllipsized: (someMorphs at: index)) ifTrue: [
-				taken := (widths at: index) min: missing.
-				widths at: index put: (widths at: index) - taken.
-				missing := missing - taken ] ].
-		^ widths ].
-	fillers := (1 to: someMorphs size) select: [ :index | self takesTheRoomLeft: (someMorphs at: index) ].
-	fillers do: [ :index | widths at: index put: (widths at: index) + (missing negated // fillers size) ].
+	widthOfAll := widths inject: 0 into: [ :sum :each | sum + each ].
+	roomMissing := widthOfAll - aWidth.
+	roomMissing > 0
+		ifTrue: [ self shortenTextsOf: someMorphs withWidths: widths by: roomMissing ]
+		ifFalse: [ self share: roomMissing negated among: someMorphs withWidths: widths ].
 	^ widths
 ]

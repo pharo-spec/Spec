@@ -10,9 +10,3 @@ Class {
 	#package : 'Spec2-Adapters-Morphic',
 	#tag : 'Support'
 }
-
-{ #category : 'private' }
-SpEllipsizedLabelMorph >> emphasis [
-
-	^ emphasis
-]

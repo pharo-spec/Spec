@@ -36,14 +36,15 @@ SpAbstractBackendForTest >> layOutWindowOf: aTest [
 
 { #category : 'accessing' }
 SpAbstractBackendForTest >> textShownByLabel: anAdapter [
-	"Hook. I answer the text that the label of anAdapter shows on screen: when it is ellipsized (see SpLabelPresenter>>#beEllipsized) and does not fit, what fits of it followed by '...'."
+	"Answer the text we see in a label. A text that is too long ends with '...'."
 
 	^ self subclassResponsibility
 ]
 
 { #category : 'accessing' }
 SpAbstractBackendForTest >> textsInFirstRowOf: anAdapter [
-	"Hook. I answer the texts that the first row of the table or tree of anAdapter shows, from left to right, as they are on screen: a text that does not fit in an ellipsized column (see SpStringTableColumn>>#beEllipsized) is what fits of it followed by '...'."
+	"Answer the texts we see in the first row of a table or a tree, from left to right.
+	A text that is too long ends with '...'."
 
 	^ self subclassResponsibility
 ]

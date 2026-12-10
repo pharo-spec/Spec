@@ -23,12 +23,6 @@ SpEllipsizedStringMorph >> alignment: aTextAlignment [
 	self changed
 ]
 
-{ #category : 'private' }
-SpEllipsizedStringMorph >> emphasis [
-
-	^ emphasis
-]
-
 { #category : 'initialization' }
 SpEllipsizedStringMorph >> initialize [
 
