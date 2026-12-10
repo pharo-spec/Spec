@@ -19,7 +19,7 @@ SpTabPresenterTest classSide >> isDeprecated [
 SpTabPresenterTest >> redMorphTab [
 	presenter
 		label: 'Red Morph';
-		icon: (presenter iconNamed: #smallBackIcon);
+		icon: (presenter iconNamed: #smallBack);
 		contents:
 			(Morph new
 				color: Color red;

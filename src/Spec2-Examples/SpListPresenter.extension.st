@@ -100,7 +100,7 @@ SpListPresenter class >> exampleWithHeaderTitle [
 SpListPresenter class >> exampleWithIcons [
 	<sampleInstance>
 	^ self new
-		displayIcon: [ :e | self iconNamed: #forwardIcon ];
+		displayIcon: [ :e | self iconNamed: #forward ];
 		items: (1 to: 10) asArray;
 		open;
 		yourself

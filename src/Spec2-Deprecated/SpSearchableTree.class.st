@@ -189,7 +189,7 @@ SpSearchableTree >> initializePresenters [
 				yourself ].
 	button
 		label: '';
-		icon: (self iconNamed: #smallFindIcon);
+		icon: (self iconNamed: #smallFind);
 		state: false;
 		action: [ inputField accept ].
 	inputField
