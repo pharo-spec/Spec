@@ -34,6 +34,21 @@ SpAbstractBackendForTest >> layOutWindowOf: aTest [
 	self waitUntilUIRedrawed
 ]
 
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> textShownByLabel: anAdapter [
+	"Answer the text we see in a label. A text that is too long ends with '...'."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> textsInFirstRowOf: anAdapter [
+	"Answer the texts we see in the first row of a table or a tree, from left to right.
+	A text that is too long ends with '...'."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 SpAbstractBackendForTest >> waitUntilUIRedrawed [
 	"Hook. I wait until the UI has been redrawn and events have been handled."

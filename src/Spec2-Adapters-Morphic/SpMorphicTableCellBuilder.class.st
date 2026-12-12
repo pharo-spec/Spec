@@ -170,6 +170,18 @@ SpMorphicTableCellBuilder >> dataSource: anObject [
 ]
 
 { #category : 'private' }
+SpMorphicTableCellBuilder >> ellipsizedMorphFor: content column: aTableColumn item: item [
+	"The morph places its text itself (see #addAlignmentColumn:item:to:, which wraps a morph as wide as its text instead)."
+
+	| morph |
+	content ifNil: [ ^ nil ].
+
+	morph := SpEllipsizedStringMorph new contents: content asStringOrText.
+	aTableColumn displayAlignment ifNotNil: [ :block | morph alignment: (block cull: item) asTextAlignment ].
+	^ morph
+]
+
+{ #category : 'private' }
 SpMorphicTableCellBuilder >> item [ 
 
 	^ self dataSource elementAt: self rowIndex
@@ -319,7 +331,11 @@ SpMorphicTableCellBuilder >> visitStringColumn: aTableColumn [
 		ifFalse: [ "add cell"
 			"I need to calculate here alignement because I will wrap the content 
 			 into a container morph, so it needs to be the last one before applying"
-			content := self addAlignmentColumn: aTableColumn item: item to: content.
+			content := aTableColumn isEllipsized
+				ifTrue: [
+					cell layoutPolicy: SpMorphicTableCellLayout new.
+					self ellipsizedMorphFor: content column: aTableColumn item: item ]
+				ifFalse: [ self addAlignmentColumn: aTableColumn item: item to: content ].
 			self addCell: content column: aTableColumn.
 			"add background (this is a special case of properties, 
 			 since background needs to be applied to the cell and not to the text)"

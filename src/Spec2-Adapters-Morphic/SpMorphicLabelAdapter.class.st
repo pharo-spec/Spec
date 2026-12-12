@@ -77,7 +77,8 @@ SpMorphicLabelAdapter >> beJustifyRight [
 { #category : 'factory' }
 SpMorphicLabelAdapter >> buildWidget [
 
-	self presenter whenWrapChangedDo: [ self updateWrap ].
+	self presenter whenWrapChangedDo: [ self replaceWidget ].
+	self presenter whenEllipsizedChangedDo: [ self replaceWidget ].
 	self presenter whenLabelChangedDo: [ self updateWrappingLabelText ].
 	self presenter whenHelpChangedDo: [ :newHelp | self setBalloonText: newHelp ].
 
@@ -116,29 +117,23 @@ SpMorphicLabelAdapter >> label [
 ]
 
 { #category : 'factory' }
+SpMorphicLabelAdapter >> newEllipsizedLabelMorph [
+
+	^ self setUpLabelMorph: SpEllipsizedLabelMorph new
+]
+
+{ #category : 'factory' }
 SpMorphicLabelAdapter >> newLabelMorph [
 
-	| label |
-	label := LabelMorph new model: self.
-	label
-		getEnabledSelector: #enabled;
-		getTextSelector: #getText;
-		vResizing: #shrinkWrap;
-		hResizing: #spaceFill;
-		dragEnabled: self dragEnabled;
-		dropEnabled: self dropEnabled;
-		setBalloonText: self getHelpText;
-		setProperty: #minWidth toValue: 3. "3 is the default value of StringMorph. We do not want the default value of LabelMorph that is the min width of the content..."
-
-	^ label
+	^ self setUpLabelMorph: LabelMorph new
 ]
 
 { #category : 'factory' }
 SpMorphicLabelAdapter >> newWidget [
 
-	^ self presenter isWrap
-		  ifTrue: [ self newWrappingLabelMorph ]
-		  ifFalse: [ self newLabelMorph ]
+	self presenter isWrap ifTrue: [ ^ self newWrappingLabelMorph ].
+	self presenter isEllipsized ifTrue: [ ^ self newEllipsizedLabelMorph ].
+	^ self newLabelMorph
 ]
 
 { #category : 'factory' }
@@ -168,8 +163,9 @@ SpMorphicLabelAdapter >> numberOfLines [
 ]
 
 { #category : 'updating' }
-SpMorphicLabelAdapter >> updateWrap [
-	"The new widget gets what #adapt: gave the old one, and keeps its layout properties in its owner.
+SpMorphicLabelAdapter >> replaceWidget [
+	"When the label starts or stops wrapping or being ellipsized, it needs another kind of morph (see #newWidget).
+	 The new widget gets what #adapt: gave the old one, and keeps its layout properties in its owner.
 	 Its height is its own: it depends on its lines."
 
 	| oldWidget |
@@ -190,6 +186,23 @@ SpMorphicLabelAdapter >> updateWrap [
 	self addEventsTo: widget.
 
 	oldWidget owner ifNotNil: [ :ownerMorph | ownerMorph replaceSubmorph: oldWidget by: widget ]
+]
+
+{ #category : 'factory' }
+SpMorphicLabelAdapter >> setUpLabelMorph: aLabelMorph [
+
+	aLabelMorph
+		model: self;
+		getEnabledSelector: #enabled;
+		getTextSelector: #getText;
+		vResizing: #shrinkWrap;
+		hResizing: #spaceFill;
+		dragEnabled: self dragEnabled;
+		dropEnabled: self dropEnabled;
+		setBalloonText: self getHelpText;
+		setProperty: #minWidth toValue: 3. "A LabelMorph is at least as wide as its text: a small minimum lets the window shrink, and an ellipsized label shorten its text."
+
+	^ aLabelMorph
 ]
 
 { #category : 'updating' }

@@ -12,6 +12,26 @@ SpLabelPresenterTest >> classToTest [
 ]
 
 { #category : 'tests' }
+SpLabelPresenterTest >> testBeEllipsized [
+
+	presenter beEllipsized.
+	self assert: presenter isEllipsized.
+
+	presenter beNotEllipsized.
+	self deny: presenter isEllipsized
+]
+
+{ #category : 'tests' }
+SpLabelPresenterTest >> testBeEllipsizedStopsWrapping [
+
+	presenter beWrap.
+
+	presenter beEllipsized.
+
+	self deny: presenter isWrap
+]
+
+{ #category : 'tests' }
 SpLabelPresenterTest >> testBeWrap [
 
 	presenter beWrap.
@@ -19,6 +39,22 @@ SpLabelPresenterTest >> testBeWrap [
 
 	presenter beNotWrap.
 	self deny: presenter isWrap
+]
+
+{ #category : 'tests' }
+SpLabelPresenterTest >> testBeWrapStopsEllipsizing [
+
+	presenter beEllipsized.
+
+	presenter beWrap.
+
+	self deny: presenter isEllipsized
+]
+
+{ #category : 'tests' }
+SpLabelPresenterTest >> testIsNotEllipsizedByDefault [
+
+	self deny: presenter isEllipsized
 ]
 
 { #category : 'tests' }
@@ -51,6 +87,19 @@ SpLabelPresenterTest >> testLabelIsSet [
 
 	presenter label: 'test'.
 	self assert: presenter label equals: 'test'
+]
+
+{ #category : 'tests' }
+SpLabelPresenterTest >> testWhenEllipsizedChangedDo [
+
+	| newValues |
+	newValues := OrderedCollection new.
+	presenter whenEllipsizedChangedDo: [ :aBoolean | newValues add: aBoolean ].
+
+	presenter beEllipsized.
+	presenter beNotEllipsized.
+
+	self assert: newValues asArray equals: #( true false )
 ]
 
 { #category : 'tests' }
