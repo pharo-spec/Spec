@@ -32,6 +32,19 @@ SpEllipsizedStringMorphTest >> testContentsStayTheWholeText [
 ]
 
 { #category : 'tests' }
+SpEllipsizedStringMorphTest >> testDrawingALeftAlignedTextComputesItsShownTextOnce [
+
+	| morph canvas |
+	morph := SpEllipsizedStringMorphStub new contents: self longText.
+	morph width: morph textWidth // 2.
+	canvas := (Form extent: morph extent depth: 32) getCanvas.
+
+	morph drawOn: canvas.
+
+	self assert: morph shownContentsCount equals: 1
+]
+
+{ #category : 'tests' }
 SpEllipsizedStringMorphTest >> testKeepsTheStyleOfItsText [
 
 	| morph halfTheText |

@@ -43,6 +43,8 @@ SpEllipsizedStringMorph >> stringBounds [
 	There is no empty room when not even '...' fits: the text starts at my left, as when left-aligned."
 
 	| textWidth emptyRoom halfTheEmptyRoom |
+	self isLeftAligned ifTrue: [ ^ self bounds ].
+
 	textWidth := self fontToUse widthOfString: self shownContents.
 	emptyRoom := self width - textWidth max: 0.
 	halfTheEmptyRoom := emptyRoom // 2.
