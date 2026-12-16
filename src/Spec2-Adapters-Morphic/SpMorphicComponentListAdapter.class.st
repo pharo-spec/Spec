@@ -131,7 +131,7 @@ SpMorphicComponentListAdapter >> selectionChanged: ann [
 			ifNotEmpty: [ :indexes | indexes first ]
 			ifEmpty: [ 0 ]) ].
 	diff := ann newSelectedIndexes difference: ann oldSelectedIndexes.
-	(diff notEmpty and: [ self presenter isActiveOnSingleClick ])
+	(diff isNotEmpty and: [ self presenter isActiveOnSingleClick ])
 		ifTrue: [ self presenter doActivateAtIndex: diff last ].
 
 	ann newSelectedIndexes ifNotEmpty: [ ^ self ].

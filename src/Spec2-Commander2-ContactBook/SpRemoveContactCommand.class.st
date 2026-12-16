@@ -15,7 +15,7 @@ SpRemoveContactCommand >> asSpecCommand [
 	 when used in the Spec framework.
 	"
 	^ super asSpecCommand
-		iconName: #removeIcon;
+		iconName: #remove;
 		shortcutKey: $x meta;
 		yourself
 ]

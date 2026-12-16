@@ -20,7 +20,8 @@ Class {
 		'editable',
 		'acceptAction',
 		'sortable',
-		'textChanged'
+		'textChanged',
+		'ellipsized'
 	],
 	#category : 'Spec2-Core-Widgets-Table',
 	#package : 'Spec2-Core',
@@ -52,10 +53,25 @@ SpStringTableColumn >> beEditable [
 ]
 
 { #category : 'api' }
+SpStringTableColumn >> beEllipsized [
+	"When the text of a cell does not fit, show its beginning followed by '...' instead of cutting it (this is the default).
+	 It has no effect on editable cells, nor on a column that is not expandable: its width is already the one of its texts."
+
+	ellipsized := true
+]
+
+{ #category : 'api' }
 SpStringTableColumn >> beNotEditable [ 
 	"Set the cell as not editable (this is the default)."
 
 	editable := false
+]
+
+{ #category : 'api' }
+SpStringTableColumn >> beNotEllipsized [
+	"Cut the text of a cell when it does not fit."
+
+	ellipsized := false
 ]
 
 { #category : 'api' }
@@ -93,6 +109,7 @@ SpStringTableColumn >> initialize [
 
 	super initialize.
 	editable := false.
+	ellipsized := true.
 	sortable := true.
 ]
 
@@ -101,6 +118,13 @@ SpStringTableColumn >> isEditable [
 	"Answer true if column has editable cells"
 	
 	^ editable
+]
+
+{ #category : 'testing' }
+SpStringTableColumn >> isEllipsized [
+	"Answer true if a text that does not fit in its cell ends with '...'"
+
+	^ ellipsized
 ]
 
 { #category : 'testing' }

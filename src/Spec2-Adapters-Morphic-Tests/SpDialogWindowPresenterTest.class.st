@@ -8,6 +8,13 @@ Class {
 	#package : 'Spec2-Adapters-Morphic-Tests'
 }
 
+{ #category : 'private' }
+SpDialogWindowPresenterTest >> performTest [
+	"The tests must not change the extent remembered by the presenters for the rest of the system."
+
+	SpPresenter disableExtentRememberingDuring: [ super performTest ]
+]
+
 { #category : 'running' }
 SpDialogWindowPresenterTest >> setUp [
 	super setUp.
@@ -25,6 +32,31 @@ SpDialogWindowPresenterTest >> tearDown [
 	super tearDown
 	
 
+]
+
+{ #category : 'tests' }
+SpDialogWindowPresenterTest >> testCloseBoxCancelsDialog [
+
+	| window |
+	spec whenOpenedDo: [
+		spec beOk.
+		spec withAdapterDo: [ :anAdapter |
+			window := anAdapter widget.
+			window closeBoxHit ] ].
+	spec open.
+	self assert: spec isCancelled.
+	self deny: window isInWorld
+]
+
+{ #category : 'tests' }
+SpDialogWindowPresenterTest >> testDialogHasCloseBox [
+
+	| hasCloseBox |
+	spec whenOpenedDo: [
+		spec withAdapterDo: [ :anAdapter | hasCloseBox := anAdapter widget hasCloseBox ].
+		spec close ].
+	spec open.
+	self assert: hasCloseBox
 ]
 
 { #category : 'tests' }

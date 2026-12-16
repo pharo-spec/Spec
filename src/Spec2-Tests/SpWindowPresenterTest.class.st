@@ -95,6 +95,7 @@ SpWindowPresenterTest >> testResize [
 ]
 
 { #category : 'tests' }
+
 SpWindowPresenterTest >> testTraversePresentersDoIncludesWindowParts [
 
 	| windowPresenter toolbar statusbar menu presenters |
@@ -110,6 +111,21 @@ SpWindowPresenterTest >> testTraversePresentersDoIncludesWindowParts [
 	self assert: (presenters includes: toolbar).
 	self assert: (presenters includes: statusbar).
 	self assert: (presenters includes: menu)
+]
+
+SpWindowPresenterTest >> testUpdateWindowTitle [
+
+	| listPresenter windowPresenter |
+	listPresenter := SpEditableListPresenter new.
+	listPresenter title: 'First title'.
+	windowPresenter := listPresenter open.
+	[
+		self assert: windowPresenter title equals: 'First title'.
+
+		listPresenter title: 'Second title'.
+		listPresenter updateWindowTitle.
+
+		self assert: windowPresenter title equals: 'Second title' ] ensure: [ windowPresenter close ]
 ]
 
 { #category : 'tests' }

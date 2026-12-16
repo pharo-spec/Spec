@@ -57,7 +57,7 @@ SpTabPresenter >> contents: aMorph [
 { #category : '*Spec2-Deprecated' }
 SpTabPresenter >> defaultIcon [
 
-	^ self iconNamed: #blankIcon
+	^ self iconNamed: #blank
 ]
 
 { #category : '*Spec2-Deprecated' }

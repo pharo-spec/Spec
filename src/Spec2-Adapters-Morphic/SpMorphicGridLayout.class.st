@@ -145,6 +145,19 @@ SpMorphicGridLayout >> layoutMorph: aMorph staringAt: originPoint withComputatio
 	aMorph bounds: (pos extent: extent)
 ]
 
+{ #category : 'layout' }
+SpMorphicGridLayout >> minExtentOf: aMorph in: aRect [
+	"Answer the extent the cells of aMorph take in the directions where aMorph shrink wraps (for example a non expanded grid in a vertical box layout), and 0 in the others.
+	The widths and heights of the cells depend on the current extents of the children, which fill their cells. So answering them in a direction where aMorph fills its owner would only keep aMorph from shrinking with its owner."
+
+	| extent |
+	aMorph submorphs ifEmpty: [ ^ 0 @ 0 ].
+
+	extent := ((SpMorphicGridLayoutComputation layout: self) computeMorphs: aMorph submorphs bounds: (aRect insetBy: self padding)) extent + (2 * self padding).
+
+	^ (aMorph hResizing = #shrinkWrap ifTrue: [ extent x ] ifFalse: [ 0 ]) @ (aMorph vResizing = #shrinkWrap ifTrue: [ extent y ] ifFalse: [ 0 ])
+]
+
 { #category : 'accessing' }
 SpMorphicGridLayout >> padding [
 

@@ -17,7 +17,7 @@ SpCodePresenterTest >> expectedFailures [
 	"This test do not pass on CI because headless image has display size = 0@0 and then 
 	 morphic behaves weird. PropagateNaturalHeight/Width is weak on Morphic because of 
 	 this (if not, see the algoritm I was forced to do), but for now passes (just, not on CI :)"
-	Smalltalk isHeadless ifTrue: [ ^ #() ].
+	Smalltalk isInteractive ifFalse: [ ^ #() ].
 
 	"This test will not work on SpCodePresenter because it uses a monospaced font (and this 
 	 fails in morphic)"
@@ -146,7 +146,7 @@ SpCodePresenterTest >> testDoBrowseClassReferences [
 	presenter doBrowseClassReferences.
 	
 	self assert: navigation messageList isNotNil.
-	self assert: navigation messageList notEmpty
+	self assert: navigation messageList isNotEmpty
 ]
 
 { #category : 'tests - commands' }
@@ -203,7 +203,7 @@ SpCodePresenterTest >> testDoBrowseMethodReferences [
 	presenter text: 'SpCodeSystemNavigationMock'.
 	presenter doBrowseMethodReferences.
 
-	self assert: navigation messageList notEmpty.
+	self assert: navigation messageList isNotEmpty.
 	self assert: (navigation messageList includes: SpCodePresenterTest >> #testDoBrowseMethodReferences)
 ]
 
@@ -222,7 +222,7 @@ SpCodePresenterTest >> testDoBrowseMethodsContainingString [
 	presenter text: 'testDoBrowseMethodsContainingString'.
 	presenter doBrowseMethodsContainingString.
 	
-	self assert: navigation messageList notEmpty.
+	self assert: navigation messageList isNotEmpty.
 	self assert: (navigation messageList includes: SpCodePresenterTest >> #testDoBrowseMethodsContainingString)
 ]
 
@@ -244,7 +244,7 @@ SpCodePresenterTest >> testDoBrowseMethodsMatchingStringInsensitive [
 	presenter text: 'MatchTextToFind' asLowercase. 
 	presenter doBrowseMethodsMatchingStringInsensitive.
 	
-	self assert: navigation messageList notEmpty.
+	self assert: navigation messageList isNotEmpty.
 	self assert: (navigation messageList includes: SpCodePresenterTest >> #testDoBrowseMethodsMatchingStringSensitive).
 	
 	"Now find it matching if sensitive"
@@ -252,7 +252,7 @@ SpCodePresenterTest >> testDoBrowseMethodsMatchingStringInsensitive [
 	presenter text: 'MatchTextToFind'. 
 	presenter doBrowseMethodsMatchingStringSensitive.
 	
-	self assert: navigation messageList notEmpty.
+	self assert: navigation messageList isNotEmpty.
 	self assert: (navigation messageList includes: SpCodePresenterTest >> #testDoBrowseMethodsMatchingStringSensitive).
 	
 ]
@@ -282,7 +282,7 @@ SpCodePresenterTest >> testDoBrowseMethodsMatchingStringSensitive [
 	presenter text: 'MatchTextToFind'. 
 	presenter doBrowseMethodsMatchingStringSensitive.
 	
-	self assert: navigation messageList notEmpty.
+	self assert: navigation messageList isNotEmpty.
 	self assert: (navigation messageList includes: SpCodePresenterTest >> #testDoBrowseMethodsMatchingStringSensitive).
 	
 ]
@@ -298,7 +298,7 @@ SpCodePresenterTest >> testDoBrowseSenders [
 	presenter text: 'doBrowseSenders'.
 	presenter doBrowseSenders.
 	
-	self assert: navigation messageList notEmpty.
+	self assert: navigation messageList isNotEmpty.
 	self assert: (navigation messageList includes: SpCodePresenterTest >> #testDoBrowseSenders)
 ]
 

@@ -120,7 +120,7 @@ SpEasyListViewPresenter class >> exampleWithIcons [
 	"This example show a simple list with icons."
 
 	^ self new
-		displayIcon: [ :e | self iconNamed: #forwardIcon ];
+		displayIcon: [ :e | self iconNamed: #forward ];
 		items: (1 to: 10) asArray;
 		open;
 		yourself
@@ -232,7 +232,7 @@ SpEasyListViewPresenter >> hasHeaderTitle [
 SpEasyListViewPresenter >> hasIcons [
 	"Answer true if the list has an icon provider (See `SpListViewPresenter>>#displayIcon:`)."
 
-	^ self displayIcon notNil
+	^ self displayIcon isNotNil
 ]
 
 { #category : 'api' }

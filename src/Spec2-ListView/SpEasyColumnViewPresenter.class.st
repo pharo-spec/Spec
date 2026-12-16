@@ -50,7 +50,7 @@ SpEasyColumnViewPresenter class >> exampleActivateOnDoubleClick [
 			evaluated: [ :each | each linesOfCode ];
 			yourself);
 		activateOnDoubleClick;
-		whenActivatedDo: [ :selection| selection selectedItem crTrace ];
+		whenActivatedDo: [ :selection| selection selectedItem newLineTrace ];
 		open
 ]
 
@@ -138,8 +138,8 @@ SpEasyColumnViewPresenter >> clickAtIndex: aNumber [
 
 { #category : 'api' }
 SpEasyColumnViewPresenter >> columns [
-	
-	^ contentView columns
+
+  ^ contentView columns
 ]
 
 { #category : 'api' }

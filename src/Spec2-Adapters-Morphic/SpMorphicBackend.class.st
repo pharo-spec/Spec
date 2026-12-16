@@ -80,7 +80,7 @@ SpMorphicBackend >> inform: aString action: aBlock [
 	Smalltalk isInteractive
 		ifTrue: [ 
 			(ProvideAnswerNotification signal: aString) ifNotNil: [ :answer | ^ true ].
-			(GrowlMorph openWithLabel: 'Information' translated contents: aString)
+			(GrowlMorph openWithLabel: 'Information' contents: aString)
 				vanishDelay: 2 second;
 				actionBlock: aBlock	]
 		ifFalse: [

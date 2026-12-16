@@ -66,6 +66,12 @@ SpMorphicBackendForTest >> assertListHeaderOf: anAdapter equals: aCollection [
 	self assert: (cells collect: [ :c | c submorphs first contents]) asArray = aCollection asArray
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> boundsOf: anAdapter [
+
+	^ anAdapter widget bounds
+]
+
 { #category : 'testing' }
 SpMorphicBackendForTest >> canChangeFonts [
 	
@@ -115,10 +121,27 @@ SpMorphicBackendForTest >> doubleClickFirstRowAndColumn: anAdapter [
 		doubleClick: event
 ]
 
+{ #category : 'private' }
+SpMorphicBackendForTest >> drawAndLayOut: aMorph [
+
+	aMorph
+		imageForm;
+		fullBounds
+]
+
 { #category : 'initialization' }
 SpMorphicBackendForTest >> initialize [
 	super initialize.
 	self initializeSemaphore
+]
+
+{ #category : 'testing' }
+SpMorphicBackendForTest >> layOutWindowOf: aTest [
+	"Twice: when the width of a wrapping label changes, its height may change too, and it asks its owner to lay out again in the next UI cycle."
+
+	aTest window adapter widget fullBounds.
+	self waitUntilUIRedrawed.
+	aTest window adapter widget fullBounds
 ]
 
 { #category : 'opening' }
@@ -136,4 +159,32 @@ SpMorphicBackendForTest >> runTest: aBlock [
 	app := SpApplication new.
 	app useBackend: #Morphic.
 	aBlock value
+]
+
+{ #category : 'private' }
+SpMorphicBackendForTest >> textShownBy: aStringMorph [
+	"The contents of an ellipsized morph are its whole text, even when it shows only a part of it."
+
+	^ (aStringMorph isKindOf: SpEllipsizedStringMorph)
+		  ifTrue: [ aStringMorph shownContents ]
+		  ifFalse: [ aStringMorph contents asString ]
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> textShownByLabel: anAdapter [
+
+	^ (anAdapter widget isKindOf: SpEllipsizedLabelMorph)
+		  ifTrue: [ anAdapter widget shownContents ]
+		  ifFalse: [ anAdapter widget contents asString ]
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> textsInFirstRowOf: anAdapter [
+
+	| firstRow textMorphs fromLeftToRight |
+	self drawAndLayOut: anAdapter widget.
+	firstRow := anAdapter widget container exposedRows at: 1.
+	textMorphs := firstRow allMorphs select: [ :each | each isKindOf: StringMorph ].
+	fromLeftToRight := textMorphs sorted: [ :one :another | one left <= another left ].
+	^ fromLeftToRight collect: [ :each | self textShownBy: each ]
 ]

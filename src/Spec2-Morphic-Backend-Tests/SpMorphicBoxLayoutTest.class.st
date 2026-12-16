@@ -16,6 +16,23 @@ SpMorphicBoxLayoutTest >> initialize [
 	backend := SpMorphicBackendForTest new
 ]
 
+{ #category : 'helpers' }
+SpMorphicBoxLayoutTest >> layOutWindow: aWindowPresenter [
+	"We need to lay out twice. As this is a wrapping morph, when the width changes, the height may change too (because of the wrapping, narrowing it can make it larger). We need to lay out twice to apply the changes to the height, too."
+
+	aWindowPresenter adapter widget fullBounds.
+	"a wrapping label whose height changed asks its owner to lay out again, in the next UI cycle"
+	backend waitUntilUIRedrawed.
+	aWindowPresenter adapter widget fullBounds
+]
+
+{ #category : 'private' }
+SpMorphicBoxLayoutTest >> performTest [
+	"The tests must not change the extent remembered by the presenters for the rest of the system."
+
+	SpPresenter disableExtentRememberingDuring: [ super performTest ]
+]
+
 { #category : 'running' }
 SpMorphicBoxLayoutTest >> tearDown [
 	instance
@@ -235,6 +252,63 @@ SpMorphicBoxLayoutTest >> testNestedLayoutModifiesHeightOfTopLayout [
 ]
 
 { #category : 'tests' }
+SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutIsPlacedAfterItsPreviousSiblingInVerticalBox [
+
+	| presenter label gridMorph boxMorph |
+	presenter := SpPresenter new.
+	presenter layout: (SpBoxLayout newTopToBottom
+		 add: (label := presenter newLabel label: 'Label') expand: false;
+		 add: (SpGridLayout new
+			  beRowNotHomogeneous;
+			  add: 'Grid label' atPoint: 1 @ 1;
+			  add: presenter newTextInput atPoint: 2 @ 1;
+			  row: 1 expand: false;
+			  yourself)
+		 expand: false;
+		 yourself).
+
+	[
+		presenter open.
+		backend waitUntilUIRedrawed.
+
+		boxMorph := label adapter widget owner.
+		gridMorph := boxMorph submorphs second.
+		self assert: gridMorph top >= label adapter widget bottom.
+		self assert: gridMorph width <= boxMorph width.
+		gridMorph submorphs do: [ :child | self assert: (gridMorph bounds containsRect: child bounds) ] ] ensure: [ presenter withWindowDo: #close ]
+]
+
+{ #category : 'tests' }
+SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutWithWrappingLabelIsPlacedBeforeItsNextSiblingInVerticalBox [
+
+	| presenter label below |
+	presenter := SpPresenter new.
+	presenter layout: (SpBoxLayout newTopToBottom
+		 add: (SpGridLayout new
+			  beRowNotHomogeneous;
+			  add: (label := presenter newLabel
+				            label: 'A long label that wraps onto several lines in a narrow window';
+				            wrap: true;
+				            yourself)
+			  atPoint: 1 @ 1;
+			  add: presenter newTextInput atPoint: 2 @ 1;
+			  row: 1 expand: false;
+			  yourself)
+		 expand: false;
+		 add: (below := presenter newLabel label: 'Below') expand: false;
+		 yourself).
+
+	[
+		presenter asWindow
+			initialExtent: 260 @ 220;
+			open.
+		backend waitUntilUIRedrawed.
+
+		self assert: label adapter widget height > 40.
+		self assert: below adapter widget top >= label adapter widget bottom ] ensure: [ presenter withWindowDo: #close ]
+]
+
+{ #category : 'tests' }
 SpMorphicBoxLayoutTest >> testPresenterTakesRightHeight [
 	| presenter l1 l2 |
 	
@@ -249,4 +323,34 @@ SpMorphicBoxLayoutTest >> testPresenterTakesRightHeight [
 	self
 		assert: presenter adapter widget height
 		equals: l1 adapter widget height + l2 adapter widget height
+]
+
+{ #category : 'tests' }
+SpMorphicBoxLayoutTest >> testWrappingLabelInNestedRowKeepsTheElementBelowNextToItWhenOpened [
+	"As message dialogs lay out their icon and message, checked on the first layout, without resizing the window."
+
+	| presenter row label below |
+	presenter := SpPresenter new.
+	label := presenter newLabel
+		         label: (' ' join: (Array new: 150 withAll: 'word'));
+		         beWrap;
+		         yourself.
+	below := presenter newButton
+		         label: 'Below';
+		         yourself.
+	row := SpBoxLayout newLeftToRight
+		       add: (presenter newImage image: (presenter iconNamed: 'box')) expand: false;
+		       add: label expand: true;
+		       yourself.
+	presenter layout: (SpBoxLayout newTopToBottom
+		 add: row expand: false;
+		 add: below expand: false;
+		 yourself).
+	instance := presenter open.
+	backend waitUntilUIRedrawed.
+	self layOutWindow: instance.
+
+	self assert: label adapter numberOfLines > 1.
+	self assert: row adapter widget bottom equals: label adapter widget bottom.
+	self assert: below adapter widget top equals: row adapter widget bottom
 ]
