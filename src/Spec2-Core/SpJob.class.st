@@ -219,7 +219,7 @@ SpJob >> lookup: lookupBlock ifNone: noneBlock [
 		
 	^ parent 
 		ifNotNil: [ parent lookup: lookupBlock ifNone: noneBlock ]	
-		ifNil: noneBlock
+		ifNil: [ noneBlock value ]
 ]
 
 { #category : 'accessing' }

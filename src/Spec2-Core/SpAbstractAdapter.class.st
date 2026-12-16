@@ -211,5 +211,5 @@ SpAbstractAdapter >> widget [
 { #category : 'private' }
 SpAbstractAdapter >> widgetDo: aBlock [
 
-	^ self widget ifNotNil: aBlock
+	^ self widget ifNotNil: [ :aWidget | aBlock cull: aWidget ]
 ]

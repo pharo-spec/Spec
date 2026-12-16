@@ -25,7 +25,7 @@ SpAbstractListAdapterSingleSelectionTest >> initializeTestedInstance [
 { #category : 'running' }
 SpAbstractListAdapterSingleSelectionTest >> tearDown [ 
 
-	presenter ifNotNil: #delete.
+	presenter ifNotNil: [ :aPresenter | aPresenter delete ].
 	super tearDown
 ]
 

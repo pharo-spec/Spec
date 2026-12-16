@@ -381,5 +381,5 @@ SpExecutableLayout >> whenChildrenRemovedDo: aBlock [
 SpExecutableLayout >> withAdapterDo: aValuable [
 	"a convenience method to avoid verify by nil all the time"
 	
-	^ adapter ifNotNil: aValuable
+	^ adapter ifNotNil: [ :anAdapter | aValuable cull: anAdapter ]
 ]

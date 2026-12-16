@@ -21,7 +21,7 @@ SpMorphicBackendForTest >> assertHasHeader: anAdapter [
 { #category : 'asserting' }
 SpMorphicBackendForTest >> assertIcon: anAlphaImageMorph equals: aForm [ 
 	
-	self assert: (anAlphaImageMorph ifNotNil: #form) = aForm
+	self assert: (anAlphaImageMorph ifNotNil: [ :aMorph | aMorph form ]) = aForm
 ]
 
 { #category : 'testing' }

@@ -118,7 +118,7 @@ SpAbstractFormButtonPresenter >> whenActivatedDo: aBlock [
 	"Informs when the control button has been activated (see `SpAbstractFormButtonPresenter>>#state:`.
 	 `aBlock` receives zero arguments." 
 	
-	self whenChangedDo: [ :aBoolean | aBoolean ifTrue: aBlock ]
+	self whenChangedDo: [ :aBoolean | aBoolean ifTrue: [ aBlock value ] ]
 ]
 
 { #category : 'api - events' }
@@ -135,7 +135,7 @@ SpAbstractFormButtonPresenter >> whenDeactivatedDo: aBlock [
 	"Informs when the control button has been deactivated (see `SpAbstractFormButtonPresenter>>#state:`.
 	 `aBlock` receives zero arguments." 
 	
-	self whenChangedDo: [ :aBoolean | aBoolean ifFalse: aBlock ]
+	self whenChangedDo: [ :aBoolean | aBoolean ifFalse: [ aBlock value ] ]
 ]
 
 { #category : 'api - events' }

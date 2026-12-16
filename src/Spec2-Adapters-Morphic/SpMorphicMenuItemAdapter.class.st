@@ -18,7 +18,7 @@ SpMorphicMenuItemAdapter >> action [
 { #category : 'widget API' }
 SpMorphicMenuItemAdapter >> actionArguments [
 
-	^ [ Array with: self ]
+	^ [ { self } ]
 ]
 
 { #category : 'widget API' }
