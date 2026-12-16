@@ -39,7 +39,7 @@ SpCodeMethodInteractionModel >> compiler [
 { #category : 'accessing' }
 SpCodeMethodInteractionModel >> doItReceiver [
 
-	^ self behavior ifNotNil: #instanceSide
+	^ self behavior ifNotNil: [ :aBehavior | aBehavior instanceSide ]
 ]
 
 { #category : 'testing' }

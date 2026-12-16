@@ -26,7 +26,7 @@ SpWindowMorphTest >> testAboutText [
 	window := presenter open.
 	presenter withWindowDo: [ :w | w aboutText: 'test2' ].
 	self assert: presenter window aboutText equals: 'test2' ] ensure: [ 
-		window ifNotNil: #delete ]
+		window ifNotNil: [ :aWindow | aWindow delete ] ]
 ]
 
 { #category : 'tests' }
@@ -94,5 +94,5 @@ SpWindowMorphTest >> testTitle [
 	window := presenter open.
 	presenter withWindowDo: [ :w | w title: 'Test Window' ].
 	self assert: presenter window title equals: 'Test Window' ] ensure: [ 
-		window ifNotNil: #delete ]
+		window ifNotNil: [ :aWindow | aWindow delete ] ]
 ]
