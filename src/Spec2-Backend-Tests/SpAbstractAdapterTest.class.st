@@ -1,6 +1,8 @@
 Class {
 	#name : 'SpAbstractAdapterTest',
 	#superclass : 'ParametrizedTestCase',
+	#traits : 'SpTUIProcessRunner',
+	#classTraits : 'SpTUIProcessRunner classTrait',
 	#instVars : [
 		'presenter',
 		'specInitializationStrategy',
