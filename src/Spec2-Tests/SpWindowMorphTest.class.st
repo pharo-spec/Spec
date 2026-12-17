@@ -3,7 +3,7 @@ SUnit tests for SpecWindow
 "
 Class {
 	#name : 'SpWindowMorphTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'windowPresenter'
 	],

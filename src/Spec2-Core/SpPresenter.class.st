@@ -87,10 +87,14 @@ SpPresenter class >> defaultPreferredExtent [
 SpPresenter class >> disableExtentRememberingDuring: aBlock [
 	"Evaluate aBlock without remembering the extent of the windows that get resized, and answer its value."
 
-	| wasEnabled |
-	wasEnabled := self isExtentRememberingEnabled.
-	IsExtentRememberingEnabled := false.
-	^ aBlock ensure: [ IsExtentRememberingEnabled := wasEnabled ]
+	^ self rememberExtent: false during: aBlock
+]
+
+{ #category : 'accessing' }
+SpPresenter class >> enableExtentRememberingDuring: aBlock [
+	"Evaluate aBlock remembering the extent of the windows that get resized, even inside #disableExtentRememberingDuring:, and answer its value."
+
+	^ self rememberExtent: true during: aBlock
 ]
 
 { #category : 'labeled - presenters' }
@@ -185,6 +189,15 @@ SpPresenter class >> preferredExtent [
 SpPresenter class >> preferredExtent: aPoint [
 	
 	customExtent := aPoint
+]
+
+{ #category : 'private' }
+SpPresenter class >> rememberExtent: aBoolean during: aBlock [
+
+	| wasEnabled |
+	wasEnabled := self isExtentRememberingEnabled.
+	IsExtentRememberingEnabled := aBoolean.
+	^ aBlock ensure: [ IsExtentRememberingEnabled := wasEnabled ]
 ]
 
 { #category : 'accessing' }
