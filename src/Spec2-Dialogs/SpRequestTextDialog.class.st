@@ -9,7 +9,7 @@ Class {
 }
 
 { #category : 'accessing' }
-SpRequestTextDialog class >> defaultExtent [
+SpRequestTextDialog class >> defaultPreferredExtent [
 
 	^ 450@300
 ]

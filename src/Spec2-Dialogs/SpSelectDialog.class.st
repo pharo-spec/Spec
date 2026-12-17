@@ -12,7 +12,7 @@ Class {
 }
 
 { #category : 'accessing' }
-SpSelectDialog class >> defaultExtent [
+SpSelectDialog class >> defaultPreferredExtent [
 
 	^ 450@300
 ]
