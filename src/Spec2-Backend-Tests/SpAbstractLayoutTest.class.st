@@ -1,6 +1,8 @@
 Class {
 	#name : 'SpAbstractLayoutTest',
 	#superclass : 'ParametrizedTestCase',
+	#traits : 'SpTUIProcessRunner',
+	#classTraits : 'SpTUIProcessRunner classTrait',
 	#instVars : [
 		'presenter',
 		'window',
