@@ -29,3 +29,19 @@ SpComponentListAdapterTest >> testEmptyPresenterHasEmptyAdapter [
 	backendForTest waitUntilUIRedrawed.
 	self assertEmpty: self adapter children
 ]
+
+{ #category : 'tests' }
+SpComponentListAdapterTest >> testSelectIndexScrollToSelectionShowsTheSelection [
+
+	| list listWindow table |
+	list := SpComponentListPresenter new
+		        presenters: ((1 to: 100) collect: [ :each | SpLabelPresenter new label: each asString; yourself ]);
+		        yourself.
+	listWindow := list open.
+	[
+	backendForTest waitUntilUIRedrawed.
+	list selectIndex: 80 scrollToSelection: true.
+	backendForTest waitUntilUIRedrawed.
+	table := list adapter widget.
+	self assert: (80 between: table firstVisibleRowIndex and: table lastVisibleRowIndex) ] ensure: [ listWindow close ]
+]
