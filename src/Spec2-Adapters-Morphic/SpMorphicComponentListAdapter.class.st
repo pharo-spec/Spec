@@ -39,6 +39,7 @@ SpMorphicComponentListAdapter >> buildWidget [
 	self presenter whenPresentersChangedDo: [ self refreshList ].
 	self refreshWidgetSelection.
 	self presenter whenSelectionChangedDo: [ self refreshWidgetSelection ].
+	self configureScrolling.
 	
 	^ widget
 ]
@@ -49,6 +50,23 @@ SpMorphicComponentListAdapter >> children [
 	^ self rows collect: [ :row | | cell | 
 		cell := row submorphs first.
 		cell submorphs first ]
+]
+
+{ #category : 'scrolling' }
+SpMorphicComponentListAdapter >> configureScrolling [
+
+	| vAlignment |
+	vAlignment := self presenter verticalAlignment.
+	vAlignment whenChangedDo: [
+		widget scrollToIndex: vAlignment desiredVisibleRow ].
+	self presenter whenDisplayDo: [
+		widget scrollToIndex: vAlignment desiredVisibleRow.
+		self scrollingChanged ].
+
+	widget
+		onAnnouncement: FTScrollingChanged
+		send: #scrollingChanged
+		to: self
 ]
 
 { #category : 'accessing' }
@@ -104,6 +122,15 @@ SpMorphicComponentListAdapter >> rows [
 
 	tableContainer := self widget submorphs first.
 	^ tableContainer submorphs
+]
+
+{ #category : 'scrolling' }
+SpMorphicComponentListAdapter >> scrollingChanged [
+
+	widget container updateAllRows.
+	self presenter verticalAlignment
+		firstVisibleRowIndex: widget firstVisibleRowIndex;
+		lastVisibleRowIndex: widget lastVisibleRowIndex
 ]
 
 { #category : 'accessing' }
