@@ -30,7 +30,7 @@ SpMorphicLayoutActionsTest suite run
 "
 Class {
 	#name : 'SpMorphicLayoutActionsTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'presenter',
 		'window',

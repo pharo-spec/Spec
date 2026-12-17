@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'presenter'
 	],
@@ -158,9 +158,7 @@ SpPresenterTest >> testPreferredExtentIsNotStoredOnResizeWhenNotResizable [
 	window := presenter asWindow.
 	window resizable: false. 
 	self deny: window isResizable.
-	window open.
-	
-	window resize: 666@6666.
+	SpPresenter enableExtentRememberingDuring: [ window open; resize: 666@6666 ].
 	self assert: presenter preferredExtent equals: 500@600.
 	
 	presenterClass class compile: 'defaultPreferredExtent ^ 1000@600'.
@@ -188,8 +186,7 @@ SpPresenterTest >> testPreferredExtentIsStoredOnResize [
 	self assert: presenter preferredExtent equals: 500@600.
 	window := presenter asWindow.
 	self assert: window isResizable.
-	window open.
-	window resize: 666@6666.
+	SpPresenter enableExtentRememberingDuring: [ window open; resize: 666@6666 ].
 	self assert: presenter preferredExtent equals: 666@6666.
 	
 	presenterClass class compile: 'defaultPreferredExtent ^ 1000@600'.

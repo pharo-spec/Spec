@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpEventHandlerTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'presenter'
 	],
