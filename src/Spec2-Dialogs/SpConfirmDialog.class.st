@@ -23,12 +23,6 @@ SpConfirmDialog class >> defaultCancelLabel [
 ]
 
 { #category : 'accessing' }
-SpConfirmDialog class >> defaultExtent [
-
-	^ 450@120
-]
-
-{ #category : 'accessing' }
 SpConfirmDialog class >> defaultPreferredExtent [
 
 	^ 450@120

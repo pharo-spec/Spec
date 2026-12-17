@@ -15,7 +15,7 @@ SpAlertDialog class >> defaultAcceptLabel [
 ]
 
 { #category : 'accessing' }
-SpAlertDialog class >> defaultExtent [
+SpAlertDialog class >> defaultPreferredExtent [
 
 	^ 450@120
 ]
