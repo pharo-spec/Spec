@@ -103,6 +103,13 @@ SpAbstractAdapter >> buildWidget [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'testing' }
+SpAbstractAdapter >> containsKeyboardFocus [
+	"Backends can override this to include native children without their own presenter."
+
+	^ self presenter allPresenters anySatisfy: [ :each | each hasKeyboardFocus ]
+]
+
 { #category : 'private' }
 SpAbstractAdapter >> eventHandlerReceiver: aWidget [
 

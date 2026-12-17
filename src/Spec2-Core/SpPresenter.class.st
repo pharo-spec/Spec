@@ -439,6 +439,14 @@ SpPresenter >> connectPresenters [
 	"The method connectPresenters defines the interactions between the different widgets. By connecting the behaviors of the different widgets it specifies the overall presentation, i.e., how the overall UI responds to interactions by the user. Usually this method consists of specifications of actions to perform when a certain event is received by a widget. The whole interaction flow of the UI then emerges from the propagation of those events."
 ]
 
+{ #category : 'api - focus' }
+SpPresenter >> containsKeyboardFocus [
+	"Answer whether this presenter or one of its native children has keyboard focus."
+
+	self withAdapterDo: [ :anAdapter | ^ anAdapter containsKeyboardFocus ].
+	^ false
+]
+
 { #category : 'api - shortcuts' }
 SpPresenter >> contextKeyBindings [
 	"Answer contextKeyBindings stores a KMCategory with keybindings for this presenter. 
