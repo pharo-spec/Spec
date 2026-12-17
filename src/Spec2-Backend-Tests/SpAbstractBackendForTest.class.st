@@ -35,6 +35,20 @@ SpAbstractBackendForTest >> layOutWindowOf: aTest [
 ]
 
 { #category : 'accessing' }
+SpAbstractBackendForTest >> stylesInFirstRowOf: anAdapter [
+	"Answer a set of the styles of the first text we see in the first row of a list, a table or a tree: #bold, #italic, #strikethrough and #underline."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> stylesShownByLabel: anAdapter [
+	"Answer a set of the styles of the text we see in a label: #bold, #italic, #strikethrough and #underline."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
 SpAbstractBackendForTest >> textShownByLabel: anAdapter [
 	"Answer the text we see in a label. A text that is too long ends with '...'."
 

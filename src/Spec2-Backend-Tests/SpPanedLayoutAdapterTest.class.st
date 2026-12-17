@@ -12,6 +12,17 @@ SpPanedLayoutAdapterTest class >> isAbstract [
 	^ self == SpPanedLayoutAdapterTest
 ]
 
+{ #category : 'helpers' }
+SpPanedLayoutAdapterTest >> assert: aPresenter isShownBefore: anotherPresenter [
+
+	| bounds otherBounds |
+	backendForTest layOutWindowOf: self.
+	bounds := backendForTest boundsOf: aPresenter adapter.
+	otherBounds := backendForTest boundsOf: anotherPresenter adapter.
+	self assert: bounds origin < otherBounds corner.
+	self assert: (bounds right <= otherBounds left or: [ bounds bottom <= otherBounds top ])
+]
+
 { #category : 'tests' }
 SpPanedLayoutAdapterTest >> testAdapterElementsAreInExplicitOrder [
 	| first second |
@@ -95,6 +106,22 @@ SpPanedLayoutAdapterTest >> testLayoutWithSecondElementIsNotEmpty [
 ]
 
 { #category : 'tests' }
+SpPanedLayoutAdapterTest >> testPositionOfSliderSharesTheSpace [
+
+	| first second firstBounds secondBounds |
+	layout
+		positionOfSlider: 25 percent;
+		first: (first := SpTextPresenter new);
+		second: (second := SpTextPresenter new).
+	self openInstance.
+	backendForTest layOutWindowOf: self.
+
+	firstBounds := backendForTest boundsOf: first adapter.
+	secondBounds := backendForTest boundsOf: second adapter.
+	self assert: (firstBounds area / (firstBounds area + secondBounds area) closeTo: 0.25 precision: 0.02)
+]
+
+{ #category : 'tests' }
 SpPanedLayoutAdapterTest >> testRemoveFirstElementAddedAfterOpenRemovesFromAdapter [
 
 	| element |
@@ -132,4 +159,30 @@ SpPanedLayoutAdapterTest >> testRemoveSecondElementRemovesFromAdapter [
 	layout second: (element := SpButtonPresenter new).
 	layout remove: element.
 	self assert: self adapter isEmpty
+]
+
+{ #category : 'tests' }
+SpPanedLayoutAdapterTest >> testReplaceFirstElementAfterOpenKeepsItsPlace [
+
+	| first second |
+	layout first: SpButtonPresenter new.
+	layout second: (second := SpButtonPresenter new).
+	self openInstance.
+
+	layout first: (first := SpButtonPresenter new).
+
+	self assert: first isShownBefore: second
+]
+
+{ #category : 'tests' }
+SpPanedLayoutAdapterTest >> testReplaceSecondElementAfterOpenKeepsItsPlace [
+
+	| first second |
+	layout first: (first := SpButtonPresenter new).
+	layout second: SpButtonPresenter new.
+	self openInstance.
+
+	layout second: (second := SpButtonPresenter new).
+
+	self assert: first isShownBefore: second
 ]

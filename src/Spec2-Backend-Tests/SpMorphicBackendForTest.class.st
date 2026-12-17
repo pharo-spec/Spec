@@ -161,6 +161,31 @@ SpMorphicBackendForTest >> runTest: aBlock [
 	aBlock value
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> stylesInFirstRowOf: anAdapter [
+
+	self drawAndLayOut: anAdapter widget.
+	^ self stylesOf: ((anAdapter widget container exposedRows at: 1) allMorphs detect: [ :each | each isKindOf: StringMorph ])
+]
+
+{ #category : 'private' }
+SpMorphicBackendForTest >> stylesOf: aStringMorph [
+
+	| styles |
+	styles := {
+		          (#bold -> TextEmphasis bold).
+		          (#italic -> TextEmphasis italic).
+		          (#strikethrough -> TextEmphasis struckOut).
+		          (#underline -> TextEmphasis underlined) } asDictionary.
+	^ (styles select: [ :each | aStringMorph emphasis anyMask: each emphasisCode ]) keys
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> stylesShownByLabel: anAdapter [
+
+	^ self stylesOf: anAdapter widget
+]
+
 { #category : 'private' }
 SpMorphicBackendForTest >> textShownBy: aStringMorph [
 	"The contents of an ellipsized morph are its whole text, even when it shows only a part of it."
