@@ -38,6 +38,18 @@ SpStringTableColumnTest >> testDisplayObjectWithoutFormattingReturnsTheObjectIts
 ]
 
 { #category : 'tests' }
+SpStringTableColumnTest >> testIsEllipsized [
+
+	| column |
+	column := SpStringTableColumn new.
+	self assert: column isEllipsized.
+	column beNotEllipsized.
+	self deny: column isEllipsized.
+	column beEllipsized.
+	self assert: column isEllipsized
+]
+
+{ #category : 'tests' }
 SpStringTableColumnTest >> testIsSortable [
 	|widget|
 	

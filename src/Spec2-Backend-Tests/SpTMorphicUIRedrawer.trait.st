@@ -25,7 +25,7 @@ SpTMorphicUIRedrawer >> initializeSemaphore [
 
 { #category : 'testing' }
 SpTMorphicUIRedrawer >> isRunningInUIProcess [
-	^ UIManager default uiProcess == Processor activeProcess
+	^ MorphicUIManager uiProcess == Processor activeProcess
 ]
 
 { #category : 'utilities' }

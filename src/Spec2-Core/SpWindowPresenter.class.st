@@ -224,7 +224,7 @@ SpWindowPresenter >> defaultInitialExtent [
 	^ 400@300
 ]
 
-{ #category : 'private' }
+{ #category : 'TOREMOVE' }
 SpWindowPresenter >> delete [
 	"DO NOT USE. This will destroy the window and maybe you do not want that :/
 	 I'm keeping this here because of testing."
@@ -275,7 +275,7 @@ SpWindowPresenter >> hasStatusbar [
 SpWindowPresenter >> hasToolbar [
 	"Answer if window has a toolbar defined"
 
-	^ self toolbar isNotNil and: [ self toolbar notEmpty ]
+	^ self toolbar isNotNil and: [ self toolbar isNotEmpty ]
 ]
 
 { #category : 'api' }
@@ -697,7 +697,7 @@ SpWindowPresenter >> whenClosedDo: aBlock [
 	
 	self 
 		property: #isClosed 
-		whenChangedDo: [ :value | value ifTrue: aBlock ]
+		whenChangedDo: [ :value | value ifTrue: [ aBlock value ] ]
 ]
 
 { #category : 'api - events' }
@@ -738,7 +738,7 @@ SpWindowPresenter >> whenOpenedDo: aBlock [
 
 	self 
 		property: #isClosed 
-		whenChangedDo: [ :value | value ifFalse: aBlock ]
+		whenChangedDo: [ :value | value ifFalse: [ aBlock value ] ]
 ]
 
 { #category : 'api - events' }

@@ -267,7 +267,7 @@ SpPopoverPresenter >> whenClosedDo: aBlock [
 	
 	self 
 		property: #isClosed 
-		whenChangedDo: [ :value | value ifTrue: aBlock ]
+		whenChangedDo: [ :value | value ifTrue: [ aBlock value ] ]
 ]
 
 { #category : 'api - events' }
@@ -277,7 +277,7 @@ SpPopoverPresenter >> whenOpenedDo: aBlock [
 
 	self 
 		property: #isClosed 
-		whenChangedDo: [ :value | value ifFalse: aBlock ]
+		whenChangedDo: [ :value | value ifFalse: [ aBlock value ] ]
 ]
 
 { #category : 'api - events' }

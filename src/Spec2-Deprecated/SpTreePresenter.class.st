@@ -147,7 +147,7 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodes [
 	m rootNodeHolder: [ :item | 
 		SpTreeNodePresenter new
 			content: item;
-			icon: (self iconNamed: #smallConfigurationIcon)
+			icon: (self iconNamed: #smallConfiguration)
 	].
 	
 	m openWithSpec.
@@ -158,7 +158,7 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodes [
 	col2 := SpTreeColumnPresenter new
 		displayBlock: [ :node | (Character value: node content asString first asciiValue + 1) asString ];
 		headerLabel: 'Character +1';
-		headerIcon: (self iconNamed: #smallBackIcon).
+		headerIcon: (self iconNamed: #smallBack).
 	
 	m
 		columns: {col1. col2};
@@ -168,16 +168,16 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodes [
 		
 	col2 
 		headerLabel: 'Character +2';
-		headerIcon: (self iconNamed: #smallBackIcon);
+		headerIcon: (self iconNamed: #smallBack);
 		displayBlock: [ :node | (Character value: node content asString first asciiValue + 2) asString ].
 	
 	m rootNodeHolder: [ :item | 
 		SpTreeNodePresenter new
 			content: (Character value: (item asString first asciiValue + 5)) asSymbol;
-			icon: (self iconNamed: #smallFullscreenIcon)
+			icon: (self iconNamed: #smallFullscreen)
 	].
 
-	col1 headerIcon: (self iconNamed: #nautilusIcon).
+	col1 headerIcon: (self iconNamed: #nautilus).
 ]
 
 { #category : '*Spec2-Deprecated' }
@@ -190,7 +190,7 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodes [
 	m rootNodeHolder: [ :item | 
 		SpTreeNodePresenter new
 			content: item;
-			icon: (self iconNamed: #smallConfigurationIcon)
+			icon: (self iconNamed: #smallConfiguration)
 	].
 	
 	m openWithSpec.
@@ -201,7 +201,7 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodes [
 	col2 := SpTreeColumnPresenter new
 		displayBlock: [ :node | (Character value: node content asString first asciiValue + 1) asString ];
 		headerLabel: 'Character +1';
-		headerIcon: (self iconNamed: #smallBackIcon).
+		headerIcon: (self iconNamed: #smallBack).
 	
 	m
 		columns: {col1. col2};
@@ -211,16 +211,16 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodes [
 		
 	col2 
 		headerLabel: 'Character +2';
-		headerIcon: (self iconNamed: #smallBackIcon);
+		headerIcon: (self iconNamed: #smallBack);
 		displayBlock: [ :node | (Character value: node content asString first asciiValue + 2) asString ].
 	
 	m rootNodeHolder: [ :item | 
 		SpTreeNodePresenter new
 			content: (Character value: (item asString first asciiValue + 5)) asSymbol;
-			icon: (self iconNamed: #smallFullscreenIcon)
+			icon: (self iconNamed: #smallFullscreen)
 	].
 
-	col1 headerIcon: (self iconNamed: #nautilusIcon).
+	col1 headerIcon: (self iconNamed: #nautilus).
 ]
 
 { #category : '*Spec2-Deprecated' }
@@ -235,7 +235,7 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodesAndChildren [
 			SpTreeNodePresenter new
 				content: item;
 				children: [ (1 to: item asString first asciiValue) collect: [ :e | SpTreeNodePresenter new content: e ] ];
-				icon: (m iconNamed: #smallConfigurationIcon) ].
+				icon: (m iconNamed: #smallConfiguration) ].
 	m openWithSpec.
 	col1 := SpTreeColumnPresenter new
 		displayBlock: [ :node | node content asString ];
@@ -265,7 +265,7 @@ SpTreePresenter class >> exampleWithCustomColumnsAndNodesAndChildren [
 			SpTreeNodePresenter new
 				content: item;
 				children: [ (1 to: item asString first asciiValue) collect: [ :e | SpTreeNodePresenter new content: e ] ];
-				icon: (m iconNamed: #smallConfigurationIcon) ].
+				icon: (m iconNamed: #smallConfiguration) ].
 	m openWithSpec.
 	col1 := SpTreeColumnPresenter new
 		displayBlock: [ :node | node content asString ];

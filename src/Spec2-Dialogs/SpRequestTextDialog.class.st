@@ -9,7 +9,7 @@ Class {
 }
 
 { #category : 'accessing' }
-SpRequestTextDialog class >> defaultExtent [
+SpRequestTextDialog class >> defaultPreferredExtent [
 
 	^ 450@300
 ]
@@ -45,7 +45,7 @@ SpRequestTextDialog >> defaultLayout [
 					expand: false;
 				add: label expand: true;
 				yourself)
-	  		height: self calculateLabelHeight;
+	  		expand: false;
 		add: textInput expand: true;
 		add: errorLabel expand: false;
 		yourself

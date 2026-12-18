@@ -55,6 +55,13 @@ SpAbstractEasyTreeListViewPresenter >> collapsePath: aPath [
 ]
 
 { #category : 'api' }
+SpAbstractEasyTreeListViewPresenter >> collapsePaths: aCollectionOfPaths [
+	"Collapse all given paths at once. `aCollectionOfPaths` is a collection of paths, each an array of node indexes (e.g. { #(1 2 3). #(1 2 4) })."
+
+	contentView collapsePaths: aCollectionOfPaths
+]
+
+{ #category : 'api' }
 SpAbstractEasyTreeListViewPresenter >> contextMenu [
 
 	^ contentView contextMenu
@@ -87,11 +94,27 @@ SpAbstractEasyTreeListViewPresenter >> expandAll [
 ]
 
 { #category : 'api' }
+SpAbstractEasyTreeListViewPresenter >> expandItem: anItem [
+	"Expand the item at the tree path.
+	`anItem` is the item to expand (we assume it will have children, if it is 
+	 not the case, no expansion will happen"
+
+	contentView expandItem: anItem
+]
+
+{ #category : 'api' }
 SpAbstractEasyTreeListViewPresenter >> expandPath: aPath [
 	"Expand the tree path.
 	`aPath` is the path to expand. A path is an array of node indexes (e.g. #(1 2 3))"
 
 	contentView expandPath: aPath
+]
+
+{ #category : 'api' }
+SpAbstractEasyTreeListViewPresenter >> expandPaths: aCollectionOfPaths [
+	"Expand all given paths at once. `aCollectionOfPaths` is a collection of paths, each an array of node indexes (e.g. { #(1 2 3). #(1 2 4) })."
+
+	contentView expandPaths: aCollectionOfPaths
 ]
 
 { #category : 'api' }
@@ -306,14 +329,12 @@ SpAbstractEasyTreeListViewPresenter >> verticalAlignment [
 	^ contentView verticalAlignment
 ]
 
-{ #category : 'events' }
+{ #category : 'api - events' }
 SpAbstractEasyTreeListViewPresenter >> whenExpandChangedDo: aBlock [
-	"Inform when notification of expand happens."
+	"Inform when a tree node has been expanded or collapsed.
+	 `aBlock` receives one optional argument (an instance of `SpTreeExpansionChanged`)."
 
-	self announcer 
-		when: SpTreeExpansionChanged 
-		do: aBlock 
-		for: aBlock receiver
+	contentView whenExpandChangedDo: aBlock
 ]
 
 { #category : 'api - events' }

@@ -66,7 +66,7 @@ SpColumnViewColumn >> expand: aBoolean [
 { #category : 'testing' }
 SpColumnViewColumn >> hasFixedWidth [
 
-	^ width notNil
+	^ width isNotNil
 ]
 
 { #category : 'testing' }

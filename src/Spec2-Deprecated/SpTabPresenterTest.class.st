@@ -43,7 +43,7 @@ SpTabPresenterTest >> initializeTestedInstance [
 SpTabPresenterTest >> redMorphTab [
 	presenter
 		label: 'Red Morph';
-		icon: (presenter iconNamed: #smallBackIcon);
+		icon: (presenter iconNamed: #smallBack);
 		contents:
 			(Morph new
 				color: Color red;
@@ -54,7 +54,7 @@ SpTabPresenterTest >> redMorphTab [
 SpTabPresenterTest >> redMorphTab [
 	presenter
 		label: 'Red Morph';
-		icon: (presenter iconNamed: #smallBackIcon);
+		icon: (presenter iconNamed: #smallBack);
 		contents:
 			(Morph new
 				color: Color red;

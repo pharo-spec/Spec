@@ -131,6 +131,14 @@ SpAbstractTreePresenter >> collapsePath: aPath [
 		anAdapter collapsePath: aPath ]
 ]
 
+{ #category : 'api' }
+SpAbstractTreePresenter >> collapsePaths: aCollectionOfPaths [
+	"`aCollectionOfPaths` is a collection of paths, each an array of node indexes (e.g. { #(1 2 3). #(1 2 4) }).
+	 This collapses the paths, refreshes the widget only once, leaves the selection unchanged, and notifies #whenExpandChangedDo: handlers a single time."
+
+	self withAdapterPerformOrDefer: [ :anAdapter | anAdapter collapsePaths: aCollectionOfPaths ]
+]
+
 { #category : 'private' }
 SpAbstractTreePresenter >> disableActivationDuring: aBlock [
 
@@ -203,12 +211,30 @@ SpAbstractTreePresenter >> expandAll [
 ]
 
 { #category : 'api' }
+SpAbstractTreePresenter >> expandItem: anItem [
+	"Expand the item at the tree path.
+	`anItem` is the item to expand (we assume it will have children, if it is 
+	 not the case, no expansion will happen"
+
+	(self selection pathOf: anItem)
+		ifNotEmpty: [ :aPath | self expandPath: aPath ] 
+]
+
+{ #category : 'api' }
 SpAbstractTreePresenter >> expandPath: aPath [
 	"Expand the tree path.
 	`aPath` is the path to expand. A path is an array of node indexes (e.g. #(1 2 3))"
 
 	self withAdapterPerformOrDefer: [ :anAdapter |
 		anAdapter expandPath: aPath ]
+]
+
+{ #category : 'api' }
+SpAbstractTreePresenter >> expandPaths: aCollectionOfPaths [
+	"`aCollectionOfPaths` is a collection of paths, each an array of node indexes (e.g. { #(1 2 3). #(1 2 4) }).
+	 This expands the paths, refreshes the widget only once, leaves the selection unchanged, and notifies #whenExpandChangedDo: handlers a single time."
+
+	self withAdapterPerformOrDefer: [ :anAdapter | anAdapter expandPaths: aCollectionOfPaths ]
 ]
 
 { #category : 'api' }
@@ -489,8 +515,8 @@ SpAbstractTreePresenter >> selectedItem [
 
 { #category : 'api - selection' }
 SpAbstractTreePresenter >> selectedItems [
-	"Return all the selected items in the case of a multiple selection list"
-	
+	"Return all the selected items. In single selection, it has at most one element."
+
 	^ self selection selectedItems
 ]
 

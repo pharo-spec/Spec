@@ -1,6 +1,8 @@
 Class {
 	#name : 'SpAbstractAdapterTest',
 	#superclass : 'ParametrizedTestCase',
+	#traits : 'SpTUIProcessRunner',
+	#classTraits : 'SpTUIProcessRunner classTrait',
 	#instVars : [
 		'presenter',
 		'specInitializationStrategy',
@@ -35,6 +37,9 @@ SpAbstractAdapterTest >> adapter [
 	The action should have been correctly configured before
 	depending on the spec initialization strategy"
 	backendForTest openInstanceOf: self.
+	"Force checking that the UI has no more action to perform.
+	It ensures that when accessing information through the adapter it is uptodate, which is important in assertion when checking that clicking on element has be taken into account"
+	backendForTest waitUntilUIRedrawed.
 	^ presenter adapter
 ]
 
@@ -93,10 +98,13 @@ SpAbstractAdapterTest >> openInstance [
 
 { #category : 'private' }
 SpAbstractAdapterTest >> performTest [
-	backendForTest
-		runTest: [ presenter := self classToTest new.
-			self initializeTestedInstance.
-			super performTest ]
+	"The tests must not change the extent remembered by the presenters for the rest of the system."
+
+	SpPresenter disableExtentRememberingDuring: [
+			backendForTest runTest: [
+					presenter := self classToTest new.
+					self initializeTestedInstance.
+					super performTest ] ]
 ]
 
 { #category : 'running' }

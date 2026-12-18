@@ -20,7 +20,7 @@ SpFastTablePresenter class >> example [
 	| example |
 	example := self new.
 	example
-		icons: [ :e | example iconNamed: #forwardIcon ];
+		icons: [ :e | example iconNamed: #forward ];
 		items: (1 to: 10) asArray;
 		openWithSpec.
 	^ example
@@ -32,7 +32,7 @@ SpFastTablePresenter class >> example [
 	| example |
 	example := self new.
 	example
-		icons: [ :e | example iconNamed: #forwardIcon ];
+		icons: [ :e | example iconNamed: #forward ];
 		items: (1 to: 10) asArray;
 		openWithSpec.
 	^ example

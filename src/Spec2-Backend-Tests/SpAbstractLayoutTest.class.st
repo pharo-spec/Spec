@@ -1,6 +1,8 @@
 Class {
 	#name : 'SpAbstractLayoutTest',
 	#superclass : 'ParametrizedTestCase',
+	#traits : 'SpTUIProcessRunner',
+	#classTraits : 'SpTUIProcessRunner classTrait',
 	#instVars : [
 		'presenter',
 		'window',
@@ -50,6 +52,13 @@ SpAbstractLayoutTest >> openInstance [
 
 	backendForTest openInstanceOf: self 
 
+]
+
+{ #category : 'private' }
+SpAbstractLayoutTest >> performTest [
+	"The tests must not change the extent remembered by the presenters for the rest of the system."
+
+	SpPresenter disableExtentRememberingDuring: [ super performTest ]
 ]
 
 { #category : 'running' }

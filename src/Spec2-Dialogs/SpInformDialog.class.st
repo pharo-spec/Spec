@@ -15,7 +15,7 @@ SpInformDialog class >> defaultAcceptLabel [
 ]
 
 { #category : 'accessing' }
-SpInformDialog class >> defaultExtent [
+SpInformDialog class >> defaultPreferredExtent [
 
 	^ 450@120
 ]

@@ -328,6 +328,44 @@ SpMorphicGridLayoutTest >> testLayoutIn [
 ]
 
 { #category : 'tests' }
+SpMorphicGridLayoutTest >> testMinExtentOfIncludesSpacingAndBorder [
+	"Two columns of 50, two rows of 20, a column spacing of 3, a row spacing of 2 and a border of 5: 5 + 50 + 3 + 50 + 5 = 113 wide and 5 + 20 + 2 + 20 + 5 = 52 high."
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2.
+	self place: morph2 at: 2 @ 2.
+
+	(layout := self newLayout) layout
+		borderWidth: 5;
+		columnSpacing: 3;
+		rowSpacing: 2.
+	panel
+		hResizing: #shrinkWrap;
+		vResizing: #shrinkWrap.
+
+	self assert: (layout minExtentOf: panel in: (0 @ 0 corner: 100 @ 100)) equals: 113 @ 52
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testMinExtentOfIsZeroInDirectionsNotShrinkWrapped [
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2.
+	self place: morph2 at: 2 @ 2.
+
+	layout := self newLayout.
+	panel
+		hResizing: #spaceFill;
+		vResizing: #shrinkWrap.
+
+	self assert: (layout minExtentOf: panel in: (0 @ 0 corner: 100 @ 100)) equals: 0 @ 40
+]
+
+{ #category : 'tests' }
 SpMorphicGridLayoutTest >> testRowSpacing [
 	"
 	-----------

@@ -39,6 +39,7 @@ SpMorphicComponentListAdapter >> buildWidget [
 	self presenter whenPresentersChangedDo: [ self refreshList ].
 	self refreshWidgetSelection.
 	self presenter whenSelectionChangedDo: [ self refreshWidgetSelection ].
+	self configureScrolling.
 	
 	^ widget
 ]
@@ -49,6 +50,23 @@ SpMorphicComponentListAdapter >> children [
 	^ self rows collect: [ :row | | cell | 
 		cell := row submorphs first.
 		cell submorphs first ]
+]
+
+{ #category : 'scrolling' }
+SpMorphicComponentListAdapter >> configureScrolling [
+
+	| vAlignment |
+	vAlignment := self presenter verticalAlignment.
+	vAlignment whenChangedDo: [
+		widget scrollToIndex: vAlignment desiredVisibleRow ].
+	self presenter whenDisplayDo: [
+		widget scrollToIndex: vAlignment desiredVisibleRow.
+		self scrollingChanged ].
+
+	widget
+		onAnnouncement: FTScrollingChanged
+		send: #scrollingChanged
+		to: self
 ]
 
 { #category : 'accessing' }
@@ -78,6 +96,14 @@ SpMorphicComponentListAdapter >> refreshList [
 	^ self application defer: [ self widget refresh ]
 ]
 
+{ #category : 'updating' }
+SpMorphicComponentListAdapter >> refreshList: anAnnouncement [
+	"this can provide special handling of the kind of refresh, but for now just 
+	 letting it as is"
+	
+	self refreshList
+]
+
 { #category : 'factory' }
 SpMorphicComponentListAdapter >> refreshWidgetSelection [
 	| rowIndexes |
@@ -96,6 +122,15 @@ SpMorphicComponentListAdapter >> rows [
 
 	tableContainer := self widget submorphs first.
 	^ tableContainer submorphs
+]
+
+{ #category : 'scrolling' }
+SpMorphicComponentListAdapter >> scrollingChanged [
+
+	widget container updateAllRows.
+	self presenter verticalAlignment
+		firstVisibleRowIndex: widget firstVisibleRowIndex;
+		lastVisibleRowIndex: widget lastVisibleRowIndex
 ]
 
 { #category : 'accessing' }
@@ -123,7 +158,7 @@ SpMorphicComponentListAdapter >> selectionChanged: ann [
 			ifNotEmpty: [ :indexes | indexes first ]
 			ifEmpty: [ 0 ]) ].
 	diff := ann newSelectedIndexes difference: ann oldSelectedIndexes.
-	(diff notEmpty and: [ self presenter isActiveOnSingleClick ])
+	(diff isNotEmpty and: [ self presenter isActiveOnSingleClick ])
 		ifTrue: [ self presenter doActivateAtIndex: diff last ].
 
 	ann newSelectedIndexes ifNotEmpty: [ ^ self ].

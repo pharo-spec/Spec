@@ -38,7 +38,7 @@ SpEventHandler class >> new [
 { #category : 'testing' }
 SpEventHandler >> hasEvents [
 	
-	^ events notEmpty
+	^ events isNotEmpty
 ]
 
 { #category : 'initialization' }

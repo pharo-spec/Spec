@@ -267,9 +267,10 @@ SpMorphicGridLayoutComputation >> computeWidgetSizes [
 ]
 
 { #category : 'accessing' }
-SpMorphicGridLayoutComputation >> extent [ 
+SpMorphicGridLayoutComputation >> extent [
+	"Answer the extent taken by the cells, spacing between them included (without the border)"
 
-	^ self columnWidths sum @ self rowHeights sum
+	^ self columnPositions last + self columnWidths last @ (self rowPositions last + self rowHeights last)
 ]
 
 { #category : 'private' }
@@ -281,14 +282,14 @@ SpMorphicGridLayoutComputation >> geometryPropertyOf: aMorph [
 ]
 
 { #category : 'private' }
-SpMorphicGridLayoutComputation >> heightOf: aMorph [ 
-	| height |
+SpMorphicGridLayoutComputation >> heightOf: aMorph [
+	"Answer the height of the style of aMorph, or its own height without one. A morph fitting its height to its contents, such as a wrapping label, can need more than the height of its style."
 
-	
+	| height |
 	height := (self geometryPropertyOf: aMorph) ifNotNil: [ :geometry | geometry height ].
-	^ (height isNil or: [ height = 0 ])
-		ifTrue: [ aMorph height ]
-		ifFalse: [ height ]
+	(height isNil or: [ height = 0 ]) ifTrue: [ ^ aMorph height ].
+
+	^ aMorph fitsHeightToContents ifTrue: [ height max: aMorph height ] ifFalse: [ height ]
 ]
 
 { #category : 'initialization' }
