@@ -131,10 +131,8 @@ SpMorphicTableCellBuilder >> addItalicColumn: aTableColumn item: item to: conten
 { #category : 'private' }
 SpMorphicTableCellBuilder >> addStrikethrough: aTableColumn item: item to: content [
 
-	aTableColumn displayUnderline ifNotNil: [ :block |
-		(block cull: item) ifTrue: [ 
-			^ content asText addAttribute: TextEmphasis struckOut ] ].
-	
+	aTableColumn displayStrikethrough ifNotNil: [ :block | (block cull: item) ifTrue: [ ^ content asText addAttribute: TextEmphasis struckOut ] ].
+
 	^ content
 ]
 
