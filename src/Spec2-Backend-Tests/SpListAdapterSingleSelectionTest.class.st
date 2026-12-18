@@ -10,3 +10,15 @@ Class {
 SpListAdapterSingleSelectionTest >> classToTest [
 	^ SpListPresenter
 ]
+
+{ #category : 'tests - model-to-widget' }
+SpListAdapterSingleSelectionTest >> testSelectAfterChangingItemsSelectsInWidget [
+
+	self openInstance.
+
+	presenter
+		items: #( 40 50 60 70 );
+		selectIndex: 3.
+
+	self assert: self adapter selectedIndexes equals: #( 3 )
+]

@@ -95,6 +95,18 @@ SpAbstractTreeTableAdapterTest >> testRightClickShowsMenu [
 ]
 
 { #category : 'tests' }
+SpAbstractTreeTableAdapterTest >> testSelectAfterChangingRootsSelectsInWidget [
+
+	self openInstance.
+
+	presenter
+		roots: #( 10 11 12 );
+		selectPath: #( 2 ).
+
+	self assert: self adapter selectedItem equals: 11
+]
+
+{ #category : 'tests' }
 SpAbstractTreeTableAdapterTest >> testSelectItemRaiseEvent [
 
 	| called |
