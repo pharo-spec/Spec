@@ -193,6 +193,12 @@ SpFilteringListPresenter >> inputItemsPort [
 	^ SpListItemsPort newPresenter: self
 ]
 
+{ #category : 'testing' }
+SpFilteringListPresenter >> isMultipleSelection [
+
+	^ self listPresenter isMultipleSelection
+]
+
 { #category : 'private' }
 SpFilteringListPresenter >> itemFilter [
 
@@ -366,10 +372,11 @@ SpFilteringListPresenter >> unselectAll [
 
 { #category : 'api' }
 SpFilteringListPresenter >> updateItemsKeepingSelection: aCollection [
-	
-	listPresenter updateItemsKeepingSelection: aCollection.
+
 	unfilteredItems := aCollection.
-	self reapplyOrResetFilter
+	listPresenter updateItemsKeepingSelection: aCollection.
+	self filterText ifNotEmpty: [
+		self reapplyOrResetFilter ]
 ]
 
 { #category : 'api - events' }

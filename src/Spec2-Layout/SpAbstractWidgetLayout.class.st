@@ -84,3 +84,8 @@ SpAbstractWidgetLayout >> buildAdapterFor: aPresenter bindings: adapterBindings 
 					adapter isRedrawable ifTrue: [ adapter removeSubWidgets ].
 					adapter ] ]
 ]
+
+{ #category : 'traversal' }
+SpAbstractWidgetLayout >> traverseLayoutsDo: aBlock [
+	"Non-executable layouts have no layout hierarchy."
+]

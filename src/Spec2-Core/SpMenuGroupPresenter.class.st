@@ -117,3 +117,11 @@ SpMenuGroupPresenter >> rootMenu [
 
 	^ self owner rootMenu
 ]
+
+{ #category : 'traversal' }
+SpMenuGroupPresenter >> traversePresentersDo: aBlock excluding: excludes [
+
+	super traversePresentersDo: aBlock excluding: excludes.
+	self menuItems do: [ :each |
+		each traversePresentersDo: aBlock excluding: excludes ]
+]
