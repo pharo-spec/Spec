@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpMorphicListAdapterTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'presenter'
 	],
@@ -15,13 +15,6 @@ SpMorphicListAdapterTest >> configureList: aNumber [
 		items: (1 to: aNumber);
 		yourself.
 
-]
-
-{ #category : 'private' }
-SpMorphicListAdapterTest >> performTest [
-	"The tests must not change the extent remembered by the presenters for the rest of the system."
-
-	SpPresenter disableExtentRememberingDuring: [ super performTest ]
 ]
 
 { #category : 'running' }

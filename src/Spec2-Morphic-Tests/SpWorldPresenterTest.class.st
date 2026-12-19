@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpWorldPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'application',
 		'worldMorph'
