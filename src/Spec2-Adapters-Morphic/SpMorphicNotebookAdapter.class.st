@@ -160,7 +160,8 @@ SpMorphicNotebookAdapter >> updatePageTitle: aPage [
 
 	self widgetDo: [ :w |
 		(w hasPageWithModel: aPage) ifFalse: [
-			self traceNewLine: 'SpNotebook: title update for a page missing from the widget: ' , aPage printString , ' widget pages: ' , (w pages collect: [ :pageMorph | pageMorph model ]) printString ].
+			self traceNewLine: 'SpNotebook: title update for a page missing from the widget: ' , aPage printString , ' widget pages: ' , (w pages collect: [ :pageMorph | pageMorph model ]) printString.
+			^ self ].
 		w relabelPage: (w pageWithModel: aPage) with: (self buildLabelForPage: aPage) ]
 ]
 
