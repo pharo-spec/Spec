@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpPaginatorMorphTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'morph'
 	],

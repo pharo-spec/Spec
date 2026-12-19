@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpMorphicBoxLayoutTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'instance',
 		'backend'
@@ -24,13 +24,6 @@ SpMorphicBoxLayoutTest >> layOutWindow: aWindowPresenter [
 	"a wrapping label whose height changed asks its owner to lay out again, in the next UI cycle"
 	backend waitUntilUIRedrawed.
 	aWindowPresenter adapter widget fullBounds
-]
-
-{ #category : 'private' }
-SpMorphicBoxLayoutTest >> performTest [
-	"The tests must not change the extent remembered by the presenters for the rest of the system."
-
-	SpPresenter disableExtentRememberingDuring: [ super performTest ]
 ]
 
 { #category : 'running' }
