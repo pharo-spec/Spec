@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpPresenterFocusOrderTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#traits : 'SpTMorphicUIRedrawer',
 	#classTraits : 'SpTMorphicUIRedrawer classTrait',
 	#instVars : [
