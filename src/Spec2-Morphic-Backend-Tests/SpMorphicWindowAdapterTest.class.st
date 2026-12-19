@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpMorphicWindowAdapterTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'window'
 	],
