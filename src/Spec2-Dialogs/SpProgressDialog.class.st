@@ -57,10 +57,10 @@ SpProgressDialog >> afterOpenAction [
 	[ 
 		[ 
 			openAction value: self.
-			self accept ]
+			self application defer: [ self accept ] ]
 		on: Error 
 		fork: [ :e | 
-			self cancel.
+			self application defer: [ self cancel ].
 			e pass ].
 	] fork
 ]
