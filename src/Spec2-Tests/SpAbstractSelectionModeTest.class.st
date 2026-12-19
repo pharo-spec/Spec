@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpAbstractSelectionModeTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'presenter'
 	],
