@@ -159,6 +159,7 @@ SpMorphicNotebookAdapter >> updatePageContent: aPage [
 SpMorphicNotebookAdapter >> updatePageTitle: aPage [
 
 	self widgetDo: [ :w |
+		(w hasPageWithModel: aPage) ifFalse: [ ^ self ].
 		w 
 			relabelPage: (w pageWithModel: aPage) 
 			with: (self buildLabelForPage: aPage) ]
