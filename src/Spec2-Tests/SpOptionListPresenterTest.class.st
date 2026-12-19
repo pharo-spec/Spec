@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpOptionListPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'dialog'
 	],

@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpToggleSplitPresenterTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'presenter'
 	],
