@@ -53,9 +53,9 @@ SpInformUserDialog >> afterOpenAction [
 	[
 		[
 			returnValue := openAction value.
-			self accept ] 
+			self application defer: [ self accept ] ] 
 		on: Error fork: [ :e |
-			self cancel.
+			self application defer: [ self cancel ].
 			e pass ] 
 	] fork
 ]
