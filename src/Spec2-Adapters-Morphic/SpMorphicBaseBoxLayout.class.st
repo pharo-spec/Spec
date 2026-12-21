@@ -7,9 +7,7 @@ Class {
 	#name : 'SpMorphicBaseBoxLayout',
 	#superclass : 'TableLayout',
 	#instVars : [
-		'specLayout',
-		'leftToRightCalculator',
-		'topToBottomCalculator'
+		'specLayout'
 	],
 	#category : 'Spec2-Adapters-Morphic-Layout',
 	#package : 'Spec2-Adapters-Morphic',
@@ -75,24 +73,16 @@ SpMorphicBaseBoxLayout >> layoutHomogeneous: aMorph in: aRect [
 
 { #category : 'private' }
 SpMorphicBaseBoxLayout >> layoutLeftToRight: aMorph in: newBounds [
+	"The calculator keeps the state of the calculation, so it cannot be shared with another layout done meanwhile."
 
-	self leftToRightCalculator
-		calculateFor: aMorph
-		in: newBounds
+	self newLeftToRightCalculator calculateFor: aMorph in: newBounds
 ]
 
 { #category : 'private' }
 SpMorphicBaseBoxLayout >> layoutTopToBottom: aMorph in: newBounds [
+	"The calculator keeps the state of the calculation, so it cannot be shared with another layout done meanwhile."
 
-	self topToBottomCalculator
-		calculateFor: aMorph 
-		in: newBounds
-]
-
-{ #category : 'private' }
-SpMorphicBaseBoxLayout >> leftToRightCalculator [
-
-	^ leftToRightCalculator ifNil: [ leftToRightCalculator := self newLeftToRightCalculator ]
+	self newTopToBottomCalculator calculateFor: aMorph in: newBounds
 ]
 
 { #category : 'private' }
@@ -117,11 +107,4 @@ SpMorphicBaseBoxLayout >> spacing [
 SpMorphicBaseBoxLayout >> specLayout: aLayout [
 
 	specLayout := aLayout
-]
-
-{ #category : 'private' }
-SpMorphicBaseBoxLayout >> topToBottomCalculator [
-	"there will be just one, we reuse the variable `calculator`"
-
-	^ topToBottomCalculator ifNil: [ topToBottomCalculator := self newTopToBottomCalculator ]
 ]
