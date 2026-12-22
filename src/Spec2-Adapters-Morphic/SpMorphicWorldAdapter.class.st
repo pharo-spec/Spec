@@ -53,5 +53,5 @@ SpMorphicWorldAdapter >> title: aString [
 
 	"Update the host window title"
 
-	self currentWorld worldState worldRenderer windowTitle: aString
+	self presenter currentWorld worldState worldRenderer windowTitle: aString
 ]
