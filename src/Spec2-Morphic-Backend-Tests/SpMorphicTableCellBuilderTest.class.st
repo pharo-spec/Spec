@@ -56,3 +56,19 @@ SpMorphicTableCellBuilderTest >> testDisplayUnderline [
 			          yourself).
 	self assert: (self emphasisShownBy: table) equals: TextEmphasis underlined emphasisCode
 ]
+
+{ #category : 'tests' }
+SpMorphicTableCellBuilderTest >> testMorphContentIsNotConvertedToStringWhenEllipsized [
+
+	| customMorph list window row |
+	customMorph := Morph new.
+	list := SpListPresenter new
+		        items: { customMorph };
+		        display: [ :each | each ];
+		        yourself.
+	window := list open.
+	[
+		list adapter widget imageForm.
+		row := list adapter widget container exposedRows at: 1.
+		self assert: (row allMorphs includes: customMorph) ] ensure: [ window close ]
+]
