@@ -57,7 +57,7 @@ SpStringTableColumnTest >> testIsNotSortableWithoutEvaluation [
 	self deny: column isSortable.
 	self assert: column sortFunction isNil.
 
-	column sortFunction: [ :a :b | a <=> b ].
+	column sortFunction: [ :a :b | a < b ].
 	self assert: column isSortable
 ]
 
