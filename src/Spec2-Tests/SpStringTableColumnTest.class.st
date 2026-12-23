@@ -50,12 +50,24 @@ SpStringTableColumnTest >> testIsEllipsized [
 ]
 
 { #category : 'tests' }
+SpStringTableColumnTest >> testIsNotSortableWithoutEvaluation [
+
+	| column |
+	column := SpStringTableColumn new.
+	self deny: column isSortable.
+	self assert: column sortFunction isNil.
+
+	column sortFunction: [ :a :b | a < b ].
+	self assert: column isSortable
+]
+
+{ #category : 'tests' }
 SpStringTableColumnTest >> testIsSortable [
-	|widget|
-	
-	widget := SpStringTableColumn new.
+
+	| widget |
+	widget := SpStringTableColumn evaluated: #asString.
 	self assert: widget isSortable.
-	widget sortFunction: [:a :b|].
+	widget sortFunction: [ :a :b | ].
 	self assert: widget isSortable.
 	widget sortFunction: nil.
 	self deny: widget isSortable

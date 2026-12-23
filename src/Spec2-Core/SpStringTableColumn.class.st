@@ -130,7 +130,7 @@ SpStringTableColumn >> isEllipsized [
 { #category : 'testing' }
 SpStringTableColumn >> isSortable [
 
-	^ sortable
+	^ sortable and: [ self sortFunction isNotNil ]
 ]
 
 { #category : 'private' }
@@ -162,7 +162,8 @@ SpStringTableColumn >> onTextChanged: aBlock [
 { #category : 'api' }
 SpStringTableColumn >> sortFunction [
 
-	^ super sortFunction ifNil: [ self evaluation ascending ]
+	^ super sortFunction ifNil: [
+		self evaluation ifNotNil: [ :anEvaluation | anEvaluation ascending ] ]
 ]
 
 { #category : 'api' }
