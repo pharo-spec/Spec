@@ -10,6 +10,7 @@ Class {
 		'#scrollValue => ObservableSlot',
 		'#editionContextMenu => ObservableSlot',
 		'#wrapWord => ObservableSlot',
+		'#cursorPosition => ObservableSlot',
 		'#undoRedoHistory'
 	],
 	#category : 'Spec2-Core-Widgets-Text',
@@ -118,6 +119,13 @@ SpTextPresenter >> cursorPosition [
 	"Answer a Point (column, row) with current cursor position"
 
 	^ self withAdapterDo: [ :anAdapter | anAdapter cursorPosition ]
+]
+
+{ #category : 'private' }
+SpTextPresenter >> cursorPositionChangedTo: aPoint [
+	"Called by the adapter when the cursor position changes."
+
+	cursorPosition := aPoint
 ]
 
 { #category : 'commands' }
