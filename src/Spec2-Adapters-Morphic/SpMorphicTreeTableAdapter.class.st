@@ -213,7 +213,10 @@ SpMorphicTreeTableAdapter >> ensureAtLeastOneColumnIn: tableMorph [
 { #category : 'accessing' }
 SpMorphicTreeTableAdapter >> expandAll [
 
-	widget dataSource expandAll
+	self suspendSelectionEventsDuring: [
+		widget dataSource expandAll.
+		self presenter selection isEmpty ifFalse: [
+			self updateSelectionOf: widget ] ]
 ]
 
 { #category : 'accessing' }
@@ -228,7 +231,10 @@ SpMorphicTreeTableAdapter >> expandPaths: aCollectionOfPaths [
 
 	| expandedItems |
 	expandedItems := (aCollectionOfPaths collect: [ :each | (widget dataSource itemAtPath: each) ifNotNil: [ :item | item data ] ]) reject: [ :each | each isNil ].
-	widget dataSource expandPaths: aCollectionOfPaths.
+	self suspendSelectionEventsDuring: [
+		widget dataSource expandPaths: aCollectionOfPaths.
+		self presenter selection isEmpty ifFalse: [
+			self updateSelectionOf: widget ] ].
 	self presenter announce: (SpTreeExpansionChanged new
 			 expanded: true;
 			 items: expandedItems;
@@ -238,7 +244,10 @@ SpMorphicTreeTableAdapter >> expandPaths: aCollectionOfPaths [
 { #category : 'accessing' }
 SpMorphicTreeTableAdapter >> expandRoots [
 
-	widget dataSource expandRoots
+	self suspendSelectionEventsDuring: [
+		widget dataSource expandRoots.
+		self presenter selection isEmpty ifFalse: [
+			self updateSelectionOf: widget ] ]
 ]
 
 { #category : 'testing' }

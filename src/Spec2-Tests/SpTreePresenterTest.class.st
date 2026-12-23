@@ -12,6 +12,32 @@ SpTreePresenterTest >> classToTest [
 	^ SpTreePresenter
 ]
 
+{ #category : 'private' }
+SpTreePresenterTest >> selectedPathAfterOpening: aTree [
+
+	| window |
+	window := aTree open.
+	^ [ aTree selection selectedPath ] ensure: [ window close ]
+]
+
+{ #category : 'tests' }
+SpTreePresenterTest >> testNestedPathSelectedBeforeOpeningACollapsedTreeIsKept [
+
+	| tree |
+	tree := self treeExpandingRoots: false.
+	tree selectPath: #( 1 2 ).
+	self assert: (self selectedPathAfterOpening: tree) equals: #( 1 2 )
+]
+
+{ #category : 'tests' }
+SpTreePresenterTest >> testNestedPathSelectedBeforeOpeningAnExpandedTreeIsKept [
+
+	| tree |
+	tree := self treeExpandingRoots: true.
+	tree selectPath: #( 1 2 ).
+	self assert: (self selectedPathAfterOpening: tree) equals: #( 1 2 )
+]
+
 { #category : 'tests' }
 SpTreePresenterTest >> testSelectedItemsInSingleSelection [
 
@@ -79,4 +105,16 @@ SpTreePresenterTest >> testWhenSelectedItemChangedDoNotFiredIfWeSelectTheSameEle
 	presenter whenSelectedItemChangedDo: [ :item | self fail: 'We should not trigger this block if we set the same paths' ].
 
 	presenter selectPath: #( 1 ) asOrderedCollection
+]
+
+{ #category : 'private' }
+SpTreePresenterTest >> treeExpandingRoots: aBoolean [
+
+	| tree |
+	tree := SpTreePresenter new
+		        roots: #( #a #b #c );
+		        children: [ :each | each = #a ifTrue: [ #( #x #y ) ] ifFalse: [ #(  ) ] ];
+		        yourself.
+	aBoolean ifTrue: [ tree expandRoots ].
+	^ tree
 ]
