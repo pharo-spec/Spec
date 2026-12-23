@@ -141,3 +141,36 @@ lines'.
 	presenter selectLine.
 	self assert: presenter selectionInterval equals: (17 to: 29)
 ]
+
+{ #category : 'tests' }
+SpTextPresenterTest >> testWhenCursorPositionChangedDo [
+
+	| notified |
+	notified := false.
+	presenter text: 'some text'.
+	self openInstance.
+	presenter whenCursorPositionChangedDo: [ notified := true ].
+	self deny: notified.
+
+	presenter cursorPositionIndex: 3.
+
+	self assert: presenter cursorPositionIndex equals: 3.
+	self assert: notified
+]
+
+{ #category : 'tests' }
+SpTextPresenterTest >> testWhenCursorPositionChangedDoRegisteredBeforeOpening [
+	"The case of the issue: connectPresenters runs before the widget is built"
+
+	| notified |
+	notified := false.
+	presenter text: 'some text'.
+	presenter whenCursorPositionChangedDo: [ notified := true ].
+	self openInstance.
+	notified := false.
+
+	presenter cursorPositionIndex: 3.
+
+	self assert: presenter cursorPositionIndex equals: 3.
+	self assert: notified
+]
