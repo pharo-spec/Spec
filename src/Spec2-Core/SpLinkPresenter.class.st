@@ -3,6 +3,7 @@ A presenter used to display a link.
 It will display me as a link the user should be able to click and it will open a web page in the user browser.
 If there is no `label` set, the `url` will be taken as label aswell. 
 
+By default, the text is shown on one line. Send `SpLinkPresenter>>#beWrap` to wrap it over several lines to fit the link's width.
 "
 Class {
 	#name : 'SpLinkPresenter',
@@ -11,7 +12,8 @@ Class {
 	#classTraits : 'SpTDecoratedText classTrait + SpTContextMenu classTrait',
 	#instVars : [
 		'#label => ObservableSlot',
-		'#action => ObservableSlot'
+		'#action => ObservableSlot',
+		'#wrap => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Widgets',
 	#package : 'Spec2-Core',
@@ -44,6 +46,20 @@ SpLinkPresenter >> action: aBlock [
 	action := aBlock
 ]
 
+{ #category : 'api' }
+SpLinkPresenter >> beNotWrap [
+	"Show the text on one line."
+
+	self wrap: false
+]
+
+{ #category : 'api' }
+SpLinkPresenter >> beWrap [
+	"Show the text over several lines when it does not fit on one."
+
+	self wrap: true
+]
+
 { #category : 'TOREMOVE' }
 SpLinkPresenter >> defaultColor [
 	^ nil
@@ -54,7 +70,14 @@ SpLinkPresenter >> initialize [
 
 	super initialize.
 
+	wrap := false.
 	self whenLabelChangedDo: [ self changed: #getText ]
+]
+
+{ #category : 'testing' }
+SpLinkPresenter >> isWrap [
+
+	^ wrap
 ]
 
 { #category : 'api' }
@@ -127,4 +150,21 @@ SpLinkPresenter >> whenUrlChangedDo: aBlock [
 	 - the announcement triggering this action"
 
 	self property: #url whenChangedDo: aBlock
+]
+
+{ #category : 'api - events' }
+SpLinkPresenter >> whenWrapChangedDo: aBlock [
+	"Inform when wrap property has changed. 
+	 `aBlock` has three optional arguments: 
+	 - new value
+	 - old value
+	 - the announcement triggering this action"
+
+	self property: #wrap whenChangedDo: aBlock
+]
+
+{ #category : 'private' }
+SpLinkPresenter >> wrap: aBoolean [
+
+	wrap := aBoolean
 ]
