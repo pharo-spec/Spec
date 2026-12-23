@@ -30,6 +30,21 @@ SpPaginatorMorphTest >> tearDown [
 ]
 
 { #category : 'tests' }
+SpPaginatorMorphTest >> testPageMorphBorderColorUsesPaginatorSelectionColor [
+
+	| pageMorph contentMorph |
+	pageMorph := SpPaginatorPageMorph new.
+	contentMorph := pageMorph submorphs first.
+
+	self assert: contentMorph borderColor equals: pageMorph theme paginatorSelectionColor.
+
+	contentMorph borderColor: Color transparent.
+	pageMorph themeChanged.
+
+	self assert: contentMorph borderColor equals: pageMorph theme paginatorSelectionColor
+]
+
+{ #category : 'tests' }
 SpPaginatorMorphTest >> testSelectPage [
 
 	self assert: morph selectedPages equals: #(1 2).

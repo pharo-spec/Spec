@@ -74,11 +74,17 @@ SpPaginatorPageMorph >> newContentMorph [
 
 	^ Morph new
 		color: self theme backgroundColor;
-		borderColor: self theme borderColor;
+		borderColor: self pageBorderColor;
 		borderWidth: 1;
 		hResizing: #spaceFill;
 		vResizing: #spaceFill;
 		yourself
+]
+
+{ #category : 'accessing' }
+SpPaginatorPageMorph >> pageBorderColor [
+
+	^ self theme paginatorSelectionColor
 ]
 
 { #category : 'theme' }
@@ -87,7 +93,7 @@ SpPaginatorPageMorph >> themeChanged [
 	self submorphsDo: [ :submorph |
 			submorph
 				color: self theme backgroundColor;
-				borderColor: self theme borderColor ].
+				borderColor: self pageBorderColor ].
 	super themeChanged
 ]
 
