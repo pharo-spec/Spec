@@ -1,9 +1,10 @@
 "
-I am the adapter used to bridge a URLPresenter and a morphic
+I am the adapter used to bridge a LinkPresenter and a morph.
+I show a link as a label that reacts to the mouse: in a `StringMorph`, or in a `SpWrappingLabelMorph` when the presenter wraps (see `SpLinkPresenter>>#beWrap`).
 "
 Class {
 	#name : 'SpMorphicLinkAdapter',
-	#superclass : 'SpAbstractMorphicAdapter',
+	#superclass : 'SpMorphicLabelAdapter',
 	#category : 'Spec2-Adapters-Morphic-Base',
 	#package : 'Spec2-Adapters-Morphic',
 	#tag : 'Base'
@@ -17,48 +18,31 @@ SpMorphicLinkAdapter >> action [
 
 { #category : 'factory' }
 SpMorphicLinkAdapter >> buildWidget [
-	"Since Pharo does not yet have a real morph for URL, I create my own. Maybe later we will have real links in Morphic?"
 
-	| aMorph |
-	aMorph := StringMorph new
-		          contents: self getLabelText;
-		          dragEnabled: self dragEnabled;
-		          dropEnabled: self dropEnabled;
-		          vResizing: #shrinkWrap;
-		          hResizing: #spaceFill;
-		          setBalloonText: self getHelpText;
-		          color: self urlColor;
-		          on: #mouseEnter send: #mouseEnter:from: to: self;
-		          on: #mouseLeave send: #mouseLeave:from: to: self;
-		          on: #mouseDown send: #mouseDown:from: to: self;
-		          on: #mouseUp send: #mouseUp:from: to: self;
-		          yourself.
+	self presenter whenLabelChangedDo: [ widget contents: self getLabelText ].
+	self presenter whenWrapChangedDo: [ self replaceWidget ].
 
-	self presenter whenLabelChangedDo: [ :newLabel | 
-		aMorph contents: (newLabel ifNotNil: [ :aString | 
-				 aString localizedForPresenter: self presenter ]) ].
-
-	^ aMorph
+	^ self newWidget
 ]
 
-{ #category : 'private' }
-SpMorphicLinkAdapter >> getHelpText [
+{ #category : 'emulating' }
+SpMorphicLinkAdapter >> clicked [
 
-	^ self presenter help 
-		ifNotNil: [ :aString | aString localizedForPresenter: self presenter ]
+	self
+		sendMouseDownEvent: MouseButtonEvent redButton;
+		sendMouseUpEvent: MouseButtonEvent redButton
+]
+
+{ #category : 'accessing' }
+SpMorphicLinkAdapter >> enabled: aBoolean [
+
+	self widgetDo: [ :aMorph | aMorph color: self textColor ]
 ]
 
 { #category : 'private' }
 SpMorphicLinkAdapter >> getLabelText [
 
-	^ self presenter label 
-		ifNotNil: [ :aString | aString localizedForPresenter: self presenter ]
-]
-
-{ #category : 'accessing' }
-SpMorphicLinkAdapter >> label [
-
-	^ self getLabelText
+	^ self presenter label ifNil: [ '' ] ifNotNil: [ :aString | aString localizedForPresenter: self presenter ]
 ]
 
 { #category : 'event handling' }
@@ -86,6 +70,43 @@ SpMorphicLinkAdapter >> mouseUp: anEvent from: aMorph [
 
 	aMorph color: self urlHoverColor.
 	self action value
+]
+
+{ #category : 'factory' }
+SpMorphicLinkAdapter >> newWidget [
+	"Since Pharo does not yet have a real morph for URL, I create my own. Maybe later we will have real links in Morphic?"
+
+	| linkMorph |
+	linkMorph := self presenter isWrap ifTrue: [ SpWrappingLabelMorph new ] ifFalse: [ StringMorph new ].
+	^ linkMorph
+		  contents: self getLabelText;
+		  dragEnabled: self dragEnabled;
+		  dropEnabled: self dropEnabled;
+		  vResizing: #shrinkWrap;
+		  hResizing: #spaceFill;
+		  setBalloonText: self getHelpText;
+		  color: self textColor;
+		  on: #mouseEnter send: #mouseEnter:from: to: self;
+		  on: #mouseLeave send: #mouseLeave:from: to: self;
+		  on: #mouseDown send: #mouseDown:from: to: self;
+		  on: #mouseUp send: #mouseUp:from: to: self;
+		  yourself
+]
+
+{ #category : 'updating' }
+SpMorphicLinkAdapter >> replaceWidget [
+	"Unlike a label, a link can have the keyboard focus"
+
+	| hadFocus |
+	hadFocus := widget hasKeyboardFocus.
+	super replaceWidget.
+	hadFocus ifTrue: [ self takeKeyboardFocus ]
+]
+
+{ #category : 'accessing - colors' }
+SpMorphicLinkAdapter >> textColor [
+
+	^ self enabled ifTrue: [ self urlColor ] ifFalse: [ self theme disabledTextColor ]
 ]
 
 { #category : 'accessing - colors' }

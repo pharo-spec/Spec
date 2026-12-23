@@ -1,6 +1,6 @@
 "
-I show the text of a `SpLabelPresenter` that wraps (see `SpLabelPresenter>>#beWrap`).
-A `LabelMorph` draws one line. A `TextMorph` wraps, but lets the user type into it, and a locked one loses its tooltip and mouse events. So I am a `TextMorph` that cannot be edited: I take no keyboard focus and handle keys and clicks only through my event handler.
+I show the text of a `SpLabelPresenter` or of a `SpLinkPresenter` that wraps (see `SpLabelPresenter>>#beWrap`).
+A `LabelMorph` draws one line. A `TextMorph` wraps, but lets the user type into it, and a locked one loses its tooltip and mouse events. So I am a `TextMorph` that cannot be edited: a click does not give me the keyboard focus, I show no text cursor when I have it, and I handle keys and clicks only through my event handler.
 "
 Class {
 	#name : 'SpWrappingLabelMorph',
@@ -42,6 +42,15 @@ SpWrappingLabelMorph >> fitsHeightToContents [
 	^ true
 ]
 
+{ #category : 'accessing' }
+SpWrappingLabelMorph >> font: aFont [
+	"Another font changes my lines, so compose them again"
+
+	super font: aFont.
+	self releaseParagraph.
+	self fit
+]
+
 { #category : 'event handling' }
 SpWrappingLabelMorph >> handlesKeyboard: evt [
 	"As Morph>>#handlesKeyboard:, which TextMorph overrides to edit its text"
@@ -62,7 +71,23 @@ SpWrappingLabelMorph >> handlesMouseDown: evt [
 SpWrappingLabelMorph >> initialize [
 
 	super initialize.
-	self wrapFlag: true
+	self wrapFlag: true.
+	"The shortcuts of a TextMorph edit its text, and take the place of the ones of the presenters"
+	self detachKeymapCategory: #TextMorph
+]
+
+{ #category : 'event handling' }
+SpWrappingLabelMorph >> keyStroke: evt [
+	"Unlike a TextMorph, do not edit my text"
+
+	
+]
+
+{ #category : 'event handling' }
+SpWrappingLabelMorph >> keyboardFocusChange: aBoolean [
+	"As Morph>>#keyboardFocusChange:, which TextMorph overrides to show a cursor in its text"
+
+	self announceKeyboardFocusChange: aBoolean
 ]
 
 { #category : 'layout' }

@@ -578,20 +578,18 @@ SpAbstractMorphicAdapter >> sendMouseDownEvent: aMouseButtonEvent [
 
 { #category : 'emulating' }
 SpAbstractMorphicAdapter >> sendMouseUpEvent: aMouseButtonEvent [
-	| evt |
 
-	evt := MouseButtonEvent new 
-		setType: nil 
-		position: widget center 
-		which: aMouseButtonEvent 
-		buttons: aMouseButtonEvent 
-		hand: nil 
-		stamp: nil.
+	| evt |
+	evt := MouseButtonEvent new
+		       setType: nil
+		       position: widget center
+		       which: aMouseButtonEvent
+		       buttons: aMouseButtonEvent
+		       hand: self currentHand
+		       stamp: nil.
 
 	"Yes, is handlesMouseDown: :P"
-	(widget handlesMouseDown: evt) 
-		ifTrue: [ widget handleMouseUp: evt ]
-	
+	(widget handlesMouseDown: evt) ifTrue: [ widget handleMouseUp: evt ]
 ]
 
 { #category : 'emulating' }

@@ -12,6 +12,22 @@ SpLinkPresenterTest >> classToTest [
 ]
 
 { #category : 'tests' }
+SpLinkPresenterTest >> testBeWrap [
+
+	presenter beWrap.
+	self assert: presenter isWrap.
+
+	presenter beNotWrap.
+	self deny: presenter isWrap
+]
+
+{ #category : 'tests' }
+SpLinkPresenterTest >> testIsNotWrapByDefault [
+
+	self deny: presenter isWrap
+]
+
+{ #category : 'tests' }
 SpLinkPresenterTest >> testLabelIsUrlByDefault [
 	self assert: presenter label isNil.
 	presenter url: 'Test'.
@@ -45,4 +61,17 @@ SpLinkPresenterTest >> testWhenLabelChangedDo [
 	presenter label: 'Test'.
 	self assert: result equals: 'Test'.
 	self assert: count equals: 1
+]
+
+{ #category : 'tests' }
+SpLinkPresenterTest >> testWhenWrapChangedDo [
+
+	| newValues |
+	newValues := OrderedCollection new.
+	presenter whenWrapChangedDo: [ :aBoolean | newValues add: aBoolean ].
+
+	presenter beWrap.
+	presenter beNotWrap.
+
+	self assert: newValues asArray equals: #( true false )
 ]
