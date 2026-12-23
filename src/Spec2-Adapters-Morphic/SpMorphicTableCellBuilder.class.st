@@ -329,7 +329,7 @@ SpMorphicTableCellBuilder >> visitStringColumn: aTableColumn [
 		ifFalse: [ "add cell"
 			"I need to calculate here alignement because I will wrap the content 
 			 into a container morph, so it needs to be the last one before applying"
-			content := aTableColumn isEllipsized
+			content := (aTableColumn isEllipsized and: [ content isMorph not ])
 				ifTrue: [
 					cell layoutPolicy: SpMorphicTableCellLayout new.
 					self ellipsizedMorphFor: content column: aTableColumn item: item ]
