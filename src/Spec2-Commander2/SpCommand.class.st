@@ -82,14 +82,14 @@ SpCommand >> configureAsButton [
 
 { #category : 'presenter building' }
 SpCommand >> configureAsButtonOfClass: aButtonClass [
-	
-	self buildPresenterBlock: [ :specCommand | 
+
+	self buildPresenterBlock: [ :specCommand |
 		aButtonClass new
-			label: specCommand name;
+			label: specCommand dynamicName;
 			help: specCommand description;
-			in: [ :button | 
-				specCommand hasIcon
-					ifTrue: [ button icon: specCommand icon ] ];
+			in: [ :button |
+				specCommand dynamicIcon ifNotNil: [ :anIcon |
+					button icon: anIcon ] ];
 			action: [ specCommand execute ];
 			enabled: specCommand canBeExecuted;
 			yourself ]
