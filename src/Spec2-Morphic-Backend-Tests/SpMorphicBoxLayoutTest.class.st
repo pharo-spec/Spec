@@ -272,6 +272,37 @@ SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutIsPlacedAfterItsPreviousSibli
 ]
 
 { #category : 'tests' }
+SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutWithAnExpandedRowTakesTheHeightOfItsCells [
+	"The grid takes the height of its cells, so its row has no remaining height to take. It would keep the grid from shrinking otherwise."
+
+	| presenter input below heightOfGrid gridMorph |
+	presenter := SpPresenter new.
+	presenter layout: (SpBoxLayout newTopToBottom
+		 add: (SpGridLayout new
+			  row: 1 expand: true;
+			  add: (input := presenter newTextInput) atPoint: 1 @ 1;
+			  yourself)
+		 expand: false;
+		 add: (below := presenter newLabel label: 'Below') expand: false;
+		 yourself).
+
+	[
+		presenter asWindow
+			initialExtent: 260 @ 220;
+			open.
+		backend waitUntilUIRedrawed.
+		gridMorph := input adapter widget owner.
+		heightOfGrid := gridMorph height.
+		self assert: heightOfGrid < 100.
+
+		gridMorph height: heightOfGrid + 100.
+		gridMorph fullBounds.
+		presenter adapter widget fullBounds.
+		self assert: gridMorph height equals: heightOfGrid.
+		self assert: below adapter widget top >= input adapter widget bottom ] ensure: [ presenter withWindowDo: #close ]
+]
+
+{ #category : 'tests' }
 SpMorphicBoxLayoutTest >> testNonExpandedGridLayoutWithWrappingLabelIsPlacedBeforeItsNextSiblingInVerticalBox [
 
 	| presenter label below |

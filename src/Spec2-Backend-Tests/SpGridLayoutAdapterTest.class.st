@@ -148,6 +148,22 @@ SpGridLayoutAdapterTest >> testColumnSpanColumnNotHomogeneous [
 ]
 
 { #category : 'tests' }
+SpGridLayoutAdapterTest >> testExpandedRowTakesTheRemainingHeight [
+
+	| text |
+	layout
+		borderWidth: 0;
+		row: 2 expand: true;
+		add: 'Test' atPoint: 1 @ 1;
+		add: (text := SpTextPresenter new) atPoint: 1 @ 2.
+
+	self openInstance.
+	backendForTest layOutWindowOf: self.
+
+	self assert: (backendForTest boundsOf: text adapter) bottom equals: (backendForTest boundsOf: self adapter) bottom
+]
+
+{ #category : 'tests' }
 SpGridLayoutAdapterTest >> testRemoveElementAddedAfterOpenRemovesFromAdapter [
 
 	| element |

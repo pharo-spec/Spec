@@ -141,21 +141,22 @@ SpMorphicGridLayoutComputation >> calculateNotHomogeneousColumnWidths [
 
 { #category : 'private - computation' }
 SpMorphicGridLayoutComputation >> calculateNotHomogeneousRowHeights [
-	"Column heights are 
-	 - the max height of cells of that row
-	"
-	| newRowHeights |	
+	"Row heights are 
+	 - the max height of cells of that row. EXCEPT if
+	 - the row is expandable, in which case, they will share the remaining height 
+	   after assigning the others (never less than the min height of its cells)"
 
+	| newRowHeights expandableRows |
 	newRowHeights := Array new: numRows withAll: 0.
+	expandableRows := self expandableRows.
 	"skip spanned rows (otherwise row will take an spanned row)"
-	morphs 
-		select: [ :each | (each valueOfProperty: #gridConstraints) rowSpan = 1 ]
-		thenDo: [ :each | | row |
-			row := (each valueOfProperty: #gridConstraints) row.
-			newRowHeights 
-				at: row 
-				put: ((newRowHeights at: row) max: (self heightOf: each)) ].
-		
+	morphs select: [ :each | (each valueOfProperty: #gridConstraints) rowSpan = 1 ] thenDo: [ :each |
+		| row height |
+		row := (each valueOfProperty: #gridConstraints) row.
+		height := (expandableRows includes: row) ifTrue: [ self minExpandedHeightOf: each ] ifFalse: [ self heightOf: each ].
+		newRowHeights at: row put: ((newRowHeights at: row) max: height) ].
+
+	self expandRows: expandableRows in: newRowHeights.
 	^ newRowHeights
 ]
 
@@ -266,6 +267,28 @@ SpMorphicGridLayoutComputation >> computeWidgetSizes [
 	columnWidths := self calculateColumnWidths
 ]
 
+{ #category : 'private - computation' }
+SpMorphicGridLayoutComputation >> expandRows: expandableRows in: newRowHeights [
+	"Divide the height that the other rows and the spacing leave between the expandable rows. The rows with the greatest min height come first, because the others share what they leave."
+
+	| remainingHeight |
+	remainingHeight := bounds height - (self layout rowSpacing * (numRows - 1)).
+	remainingHeight := remainingHeight - (((1 to: numRows) copyWithoutAll: expandableRows) sumNumbers: [ :row | newRowHeights at: row ]).
+	(expandableRows sorted: [ :row | newRowHeights at: row ] descending) withIndexDo: [ :row :index |
+		| height |
+		height := (newRowHeights at: row) max: remainingHeight // (expandableRows size - index + 1).
+		newRowHeights at: row put: height.
+		remainingHeight := remainingHeight - height ]
+]
+
+{ #category : 'private - computation' }
+SpMorphicGridLayoutComputation >> expandableRows [
+	"Answer the rows that share the remaining height. A grid that takes the height of its cells, such as a non expanded grid in a vertical box layout, has no remaining height."
+
+	morphs first owner vResizing = #shrinkWrap ifTrue: [ ^ #(  ) ].
+	^ (1 to: numRows) select: [ :row | self isRowExpandable: row ]
+]
+
 { #category : 'accessing' }
 SpMorphicGridLayoutComputation >> extent [
 	"Answer the extent taken by the cells, spacing between them included (without the border)"
@@ -319,6 +342,13 @@ SpMorphicGridLayoutComputation >> isRowExpandable: rowNumber [
 SpMorphicGridLayoutComputation >> layout [
 
 	^ layout
+]
+
+{ #category : 'private' }
+SpMorphicGridLayoutComputation >> minExpandedHeightOf: aMorph [
+	"Answer the height that aMorph needs in an expandable row. A morph fitting its height to its contents, such as a wrapping label, needs all of it."
+
+	^ aMorph fitsHeightToContents ifTrue: [ aMorph height ] ifFalse: [ self minHeightOf: aMorph ]
 ]
 
 { #category : 'private' }

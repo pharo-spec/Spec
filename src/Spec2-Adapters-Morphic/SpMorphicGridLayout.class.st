@@ -173,6 +173,12 @@ SpMorphicGridLayout >> resizingSyle: expand [
 ]
 
 { #category : 'accessing' }
+SpMorphicGridLayout >> rowConstraintsAt: aNumber [
+
+	^ layout rowConstraintsAt: aNumber
+]
+
+{ #category : 'accessing' }
 SpMorphicGridLayout >> rowSpacing [
 
 	^ self layout rowSpacing

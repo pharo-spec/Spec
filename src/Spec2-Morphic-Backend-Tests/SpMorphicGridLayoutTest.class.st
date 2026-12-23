@@ -314,6 +314,140 @@ SpMorphicGridLayoutTest >> testColumnSpacing [
 ]
 
 { #category : 'tests' }
+SpMorphicGridLayoutTest >> testExpandedRowKeepsItsMinHeight [
+	"There is no remaining height for the second row: the first one takes all of it."
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2.
+	self place: morph2 at: 2 @ 2.
+	(self styleMinExtent: 10 @ 30) applyTo: morph2.
+
+	(layout := self newLayout) layout row: 2 expand: true.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 20).
+
+	self assert: label1 bounds equals: (0 @ 0 corner: 50 @ 20).
+	self assert: label2 bounds equals: (0 @ 20 corner: 50 @ 50)
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testExpandedRowKeepsTheHeightOfAWrappingLabel [
+
+	| presenter label text window |
+	presenter := SpPresenter new.
+	presenter layout: (SpGridLayout new
+		 rowSpacing: 5;
+		 row: 1 expand: true;
+		 row: 2 expand: true;
+		 add: (label := presenter newLabel
+			           label: (String loremIpsum: 400);
+			           beWrap;
+			           yourself)
+		 atPoint: 1 @ 1;
+		 add: (text := presenter newText) atPoint: 1 @ 2;
+		 yourself).
+	window := presenter open.
+	[
+		window resize: 300 @ 400.
+		window adapter widget fullBounds.
+		"The label knows its height once it has its width, so the grid needs another layout, as when the window is drawn"
+		presenter adapter widget
+			layoutChanged;
+			fullBounds.
+		self assert: text adapter widget top equals: label adapter widget bottom + 5.
+		self assert: text adapter widget height > 0 ] ensure: [ window close ]
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testExpandedRowShrinksWithThePanel [
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2.
+	self place: morph2 at: 2 @ 2.
+
+	(layout := self newLayout) layout row: 2 expand: true.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 200).
+	self assert: label2 bounds equals: (0 @ 20 corner: 50 @ 200).
+
+	layout layout: panel in: (0 @ 0 corner: 100 @ 100).
+	self assert: label2 bounds equals: (0 @ 20 corner: 50 @ 100)
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testExpandedRowTakesTheRemainingHeight [
+	"
+	+---+----+----+
+	| 5 | 5  | 5  |
+	+---+----+----+
+	| 5 | 20 | 20 |
+	+---+----+----+
+	| 5 | 60 | 60 |
+	+---+----+----+
+	The rows have a spacing of 10.
+	"
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2.
+	self place: morph2 at: 2 @ 2.
+
+	(layout := self newLayout) layout
+		borderWidth: 5;
+		rowSpacing: 10;
+		row: 2 expand: true.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 100).
+
+	self assert: label1 bounds equals: (5 @ 5 corner: 55 @ 25).
+	self assert: morph1 bounds equals: (55 @ 5 corner: 105 @ 25).
+	self assert: label2 bounds equals: (5 @ 35 corner: 55 @ 95).
+	self assert: morph2 bounds equals: (55 @ 35 corner: 105 @ 95)
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testExpandedRowsShareTheHeightLeftByAMinHeight [
+	"The min height of the second row is more than its share, so the first one takes less."
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2.
+	self place: morph2 at: 2 @ 2.
+	(self styleMinExtent: 10 @ 80) applyTo: morph2.
+
+	(layout := self newLayout) layout
+		row: 1 expand: true;
+		row: 2 expand: true.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 100).
+
+	self assert: label1 bounds equals: (0 @ 0 corner: 50 @ 20).
+	self assert: label2 bounds equals: (0 @ 20 corner: 50 @ 100)
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testExpandedRowsShareTheRemainingHeight [
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 1 @ 2.
+	self place: label2 at: 1 @ 3.
+	self place: morph2 at: 1 @ 4.
+
+	(layout := self newLayout) layout
+		row: 1 expand: true;
+		row: 3 expand: true.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 100).
+
+	self assert: label1 bounds equals: (0 @ 0 corner: 50 @ 30).
+	self assert: morph1 bounds equals: (0 @ 30 corner: 50 @ 50).
+	self assert: label2 bounds equals: (0 @ 50 corner: 50 @ 80).
+	self assert: morph2 bounds equals: (0 @ 80 corner: 50 @ 100)
+]
+
+{ #category : 'tests' }
 SpMorphicGridLayoutTest >> testLayoutIn [
 	"This is a meta-test that tries all the others (just to have access to all tests while seeing 
 	 the class. Yes, I know that means all tests are executed twice in CI, but they are fast :)"
