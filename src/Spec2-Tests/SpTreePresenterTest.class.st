@@ -15,9 +15,9 @@ SpTreePresenterTest >> classToTest [
 { #category : 'private' }
 SpTreePresenterTest >> selectedPathAfterOpening: aTree [
 
-	| window |
-	window := aTree open.
-	^ [ aTree selection selectedPath ] ensure: [ window close ]
+	| openedWindow |
+	openedWindow := aTree open.
+	^ [ aTree selection selectedPath ] ensure: [ openedWindow close ]
 ]
 
 { #category : 'tests' }
