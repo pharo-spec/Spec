@@ -90,3 +90,20 @@ SpOverlayLayoutAdapterTest >> testRemoveChildElementRemovesFromAdapter [
 	layout remove: element.
 	self assert: self adapter isEmpty
 ]
+
+{ #category : 'tests' }
+SpOverlayLayoutAdapterTest >> testWrappingAnOpenLabelKeepsItInTheLayout [
+
+	| label |
+	label := SpLabelPresenter new
+		         label: 'A long label that cannot fit on one line in a narrow window';
+		         yourself.
+	layout child: label.
+	self openInstance.
+	self window resize: 150 @ 300.
+
+	label beWrap.
+	backendForTest layOutWindowOf: self.
+
+	self assert: label adapter numberOfLines > 1
+]

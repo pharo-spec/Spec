@@ -220,3 +220,22 @@ SpGridLayoutAdapterTest >> testRowSpanRowNotHomogeneous [
 		equals: (self adapter extentOfChildAt: 1) y
 			+ (self adapter extentOfChildAt: 3) y
 ]
+
+{ #category : 'tests' }
+SpGridLayoutAdapterTest >> testWrappingAnOpenLabelKeepsItInItsCell [
+
+	| label |
+	label := SpLabelPresenter new
+		         label: 'A long label that cannot fit on one line in a narrow window';
+		         yourself.
+	layout
+		add: 'Above' atPoint: 1 @ 1;
+		add: label atPoint: 1 @ 2.
+	self openInstance.
+	self window resize: 150 @ 300.
+
+	label beWrap.
+	backendForTest layOutWindowOf: self.
+
+	self assert: label adapter numberOfLines > 1
+]

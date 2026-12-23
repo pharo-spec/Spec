@@ -165,7 +165,7 @@ SpMorphicLabelAdapter >> numberOfLines [
 { #category : 'updating' }
 SpMorphicLabelAdapter >> replaceWidget [
 	"When the label starts or stops wrapping or being ellipsized, it needs another kind of morph (see #newWidget).
-	 The new widget gets what #adapt: gave the old one, and keeps its layout properties in its owner.
+	 The new widget gets what #adapt: gave the old one, and keeps its layout properties and its constraints in its owner.
 	 Its height is its own: it depends on its lines."
 
 	| oldWidget |
@@ -181,6 +181,7 @@ SpMorphicLabelAdapter >> replaceWidget [
 		minCellSize: oldWidget minCellSize;
 		maxCellSize: oldWidget maxCellSize;
 		presenter: self presenter.
+	#( constraints gridConstraints ) do: [ :name | oldWidget valueOfProperty: name ifPresentDo: [ :constraints | widget setProperty: name toValue: constraints ] ].
 	self applyVisibility.
 	self addKeyBindingsTo: widget.
 	self addEventsTo: widget.
