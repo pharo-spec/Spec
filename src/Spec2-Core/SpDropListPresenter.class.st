@@ -1,8 +1,9 @@
 "
 A presenter to display dropdown lists.
 
-_NOTE: I assume there is a little problem on an empty list, but frankly, who creates an empty drop list?_
+**Obsolete:** `SpDropListPresenter` is superseded by `SpDropDownPresenter` (which supports arbitrary presenters as rows and newer backend capabilities). `SpDropListPresenter` is kept for backwards compatibility with Morphic and is not supported by Toplo; prefer `SpDropDownPresenter` for new code.
 
+_NOTE: I assume there is a little problem on an empty list, but frankly, who creates an empty drop list?_
 "
 Class {
 	#name : 'SpDropListPresenter',
