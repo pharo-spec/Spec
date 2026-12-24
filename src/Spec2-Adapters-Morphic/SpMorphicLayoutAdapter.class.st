@@ -229,6 +229,23 @@ SpMorphicLayoutAdapter >> takeKeyboardFocus [
 		ifNotEmpty: [ :presenters | presenters first takeKeyboardFocus ]
 ]
 
+{ #category : 'releasing' }
+SpMorphicLayoutAdapter >> unsubscribe [
+
+	unsubscribed == true ifTrue: [ ^ self ].
+	super unsubscribe.
+	layout ifNotNil: [
+		layout announcer unsubscribe: self.
+		layout adapter == self ifTrue: [
+			layout children do: [ :each |
+				| child |
+				child := each isSymbol
+					ifTrue: [ layout subpresenterOrLayoutNamed: each of: self presenter ]
+					ifFalse: [ each ].
+				(child respondsTo: #withAdapterDo:) ifTrue: [
+					child withAdapterDo: #unsubscribe ] ] ] ]
+]
+
 { #category : 'updating' }
 SpMorphicLayoutAdapter >> updateBorderWidth [
 

@@ -56,6 +56,72 @@ SpBoxLayoutAdapterTest >> testLayoutCanHaveMoreThanTwoChildren [
 ]
 
 { #category : 'tests' }
+SpBoxLayoutAdapterTest >> testRemoveAndReAddCompositeUnsubscribesOldLayoutAdapters [
+
+	| inner label |
+	inner := SpPresenter new.
+	inner layout: SpBoxLayout newTopToBottom.
+	layout add: inner.
+	self openInstance.
+
+	3 timesRepeat: [
+		layout remove: inner.
+		layout add: inner ].
+
+	self assert: (inner layout announcer subscriptions subscriptions
+		collect: #subscriber as: Set) size equals: 1.
+
+	label := inner newLabel label: 'added once'; yourself.
+	inner layout add: label.
+	self assert: inner adapter children size equals: 1
+]
+
+{ #category : 'tests' }
+SpBoxLayoutAdapterTest >> testRemoveAndReAddListUnsubscribesOldAdapters [
+
+	| list |
+	list := presenter newList items: #( 1 2 3 ); yourself.
+	layout add: list.
+	self openInstance.
+
+	3 timesRepeat: [
+		layout remove: list.
+		layout add: list ].
+
+	self assert: (list announcer subscriptions subscriptions
+		select: [ :each | each subscriber isKindOf: SpAbstractAdapter ]) size equals: 1.
+	self assert: ((list verticalAlignment observablePropertyNamed: #desiredVisibleRow) subscriptions
+		collect: #receiver as: Set) size equals: 1.
+	self assert: (((list selection observablePropertyNamed: #selectedIndex) subscriptions
+		select: [ :each | each receiver isKindOf: SpAbstractAdapter ])
+		collect: #receiver as: Set) size equals: 1
+]
+
+{ #category : 'tests' }
+SpBoxLayoutAdapterTest >> testRemoveAndReAddTreeTableUnsubscribesOldAdapters [
+
+	| tree |
+	tree := presenter newTreeTable
+		addColumn: (SpStringTableColumn evaluated: #printString);
+		roots: #( 1 2 3 );
+		children: [ :each | #() ];
+		yourself.
+	layout add: tree.
+	self openInstance.
+
+	3 timesRepeat: [
+		layout remove: tree.
+		layout add: tree ].
+
+	self assert: (tree announcer subscriptions subscriptions
+		select: [ :each | each subscriber isKindOf: SpAbstractAdapter ]) size equals: 1.
+	self assert: ((tree verticalAlignment observablePropertyNamed: #desiredVisibleRow) subscriptions
+		collect: #receiver as: Set) size equals: 1.
+	self assert: ((tree selection observablePropertyNamed: #selection) subscriptions
+		collect: #receiver as: Set) size equals: 1
+]
+
+{ #category : 'tests' }
 SpBoxLayoutAdapterTest >> testRemoveElementAddedAfterOpenRemovesFromAdapter [
 
 	| element |
