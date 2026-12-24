@@ -194,6 +194,14 @@ SpMenuItemPresenter >> subMenu: aMenuPresenter [
 	subMenu := aMenuPresenter
 ]
 
+{ #category : 'traversal' }
+SpMenuItemPresenter >> traversePresentersDo: aBlock excluding: excludes [
+
+	super traversePresentersDo: aBlock excluding: excludes.
+	subMenu ifNotNil: [ :each |
+		each traversePresentersDo: aBlock excluding: excludes ]
+]
+
 { #category : 'api - events' }
 SpMenuItemPresenter >> whenDescriptionChangedDo: aBlock [ 
 	"Inform when description has changed. 
