@@ -123,10 +123,16 @@ SpSingleSelectionMode >> unselectIndex: anInteger [
 	self selectedIndex = anInteger ifTrue: [ self basicSelectIndex: 0 ]
 ]
 
+{ #category : 'releasing' }
+SpSingleSelectionMode >> unsubscribe: anObject [
+
+	(self observablePropertyNamed: #selectedIndex) unsubscribe: anObject
+]
+
 { #category : 'api - events' }
 SpSingleSelectionMode >> whenChangedDo: aBlock [
 
-	self whenSelectedIndexChangedDo: [ aBlock cull: self ]
+	self whenSelectedIndexChangedDo: (SpSelectionSubscription block: aBlock argument: self)
 ]
 
 { #category : 'api - events' }

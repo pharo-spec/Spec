@@ -57,6 +57,12 @@ SpVerticalAlignment >> lastVisibleRowIndex: anInteger [
 	lastVisibleRowIndex := anInteger
 ]
 
+{ #category : 'releasing' }
+SpVerticalAlignment >> unsubscribe: anObject [
+
+	(self observablePropertyNamed: #desiredVisibleRow) unsubscribe: anObject
+]
+
 { #category : 'initialization' }
 SpVerticalAlignment >> whenChangedDo: aBlockClosure [
 	self property: #desiredVisibleRow whenChangedDo: aBlockClosure

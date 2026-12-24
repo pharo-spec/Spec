@@ -301,6 +301,14 @@ SpAbstractListPresenter >> sortingBlock: aBlock [
 	self model sortingBlock: aBlock
 ]
 
+{ #category : 'releasing' }
+SpAbstractListPresenter >> unsubscribe: anObject [
+
+	super unsubscribe: anObject.
+	selectionMode ifNotNil: [ selectionMode unsubscribe: anObject ].
+	verticalAlignment ifNotNil: [ verticalAlignment unsubscribe: anObject ]
+]
+
 { #category : 'api' }
 SpAbstractListPresenter >> updateItemsKeepingSelection: aCollection [
 	"Update list items keeping current selection. 

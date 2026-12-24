@@ -574,17 +574,19 @@ SpAbstractPresenter >> root [
 
 { #category : 'subscription' }
 SpAbstractPresenter >> unsubscribe: anObject [
-	"Observable slots keep subscriptions to them that can leak if not removed in certain cases."
+	"Observable slots and the presenter announcer keep subscriptions that can leak if not removed."
 	| observableSlots |
-	
-	observableSlots := self class allSlots 
+
+	observableSlots := self class allSlots
 		select: [ :aSlot | aSlot isObservableSlot ].
 
 	observableSlots do: [ :aSlot |
-		| slotValue | 
+		| slotValue |
 		slotValue := aSlot rawRead: self.
-		slotValue ifNotNil: [ 
-			slotValue unsubscribe: anObject ] ]
+		slotValue ifNotNil: [
+			slotValue unsubscribe: anObject ] ].
+
+	self announcer unsubscribe: anObject
 ]
 
 { #category : 'updating' }
