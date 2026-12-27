@@ -134,11 +134,12 @@ SpCommandGroup >> iconProvider: anIconProvider [
 
 { #category : 'accessing' }
 SpCommandGroup >> id [
-	"An identifier made from my name, as a command makes its own (CmUICommand>>#id): 'Edit selection' gives 'editSelection'"
+	"An identifier made from my name, as a command makes its own 
+	 (CmUICommand>>#id): 'Edit selection' gives 'editSelection'"
 
 	^ String streamContents: [ :stream |
 		  | parts |
-		  parts := self name substrings: ' :()'.
+		  parts := (self name ifNil: [ 'unknown' ]) substrings: ' :()'.
 		  stream << parts first asLowercase.
 		  parts allButFirstDo: [ :each | stream << each capitalized ] ]
 ]
