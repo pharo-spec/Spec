@@ -8,7 +8,8 @@ Class {
 	#instVars : [
 		'#entryCompletion => ObservableSlot',
 		'#isPassword => ObservableSlot',
-		'#maxLength => ObservableSlot'
+		'#maxLength => ObservableSlot',
+		'#completion => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Widgets',
 	#package : 'Spec2-Core',
@@ -39,6 +40,21 @@ SpTextInputFieldPresenter >> beText [
 	"Set this input text as a text editor."
 
 	self bePassword: false
+]
+
+{ #category : 'api' }
+SpTextInputFieldPresenter >> completion [
+	"Answer the `SpTextCompletion` used to suggest text while typing, or nil"
+
+	^ completion
+]
+
+{ #category : 'api' }
+SpTextInputFieldPresenter >> completion: aTextCompletion [
+	"Set the `SpTextCompletion` used to suggest text while typing (nil to suggest nothing). 
+	 Unlike `entryCompletion:`, it does not depend on the backend."
+
+	completion := aTextCompletion
 ]
 
 { #category : 'api' }
@@ -126,6 +142,17 @@ SpTextInputFieldPresenter >> updateText [
 	"Update text but applying lenght constraints"
 	
 	self text: self text.
+]
+
+{ #category : 'api - events' }
+SpTextInputFieldPresenter >> whenCompletionChangedDo: aBlock [
+	"Inform when completion property has changed. 
+	 `aBlock` has three optional arguments: 
+	 - new value
+	 - old value
+	 - the announcement triggering this action"
+
+	self property: #completion whenChangedDo: aBlock
 ]
 
 { #category : 'api - events' }

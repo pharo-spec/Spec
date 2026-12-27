@@ -96,6 +96,16 @@ SpTextInputFieldPresenterTest >> testTextIsSet [
 ]
 
 { #category : 'tests' }
+SpTextInputFieldPresenterTest >> testWhenCompletionChangesRaisesSingleEvent [
+
+	self
+		assertWith: [ :times | times = 1 ]
+		timesRaisedEvent: #whenCompletionChangedDo:
+		inPresenter: presenter
+		whenDoing: [ presenter completion: SpTextCompletion new ]
+]
+
+{ #category : 'tests' }
 SpTextInputFieldPresenterTest >> testWhenPlaceholderChangesRaisesSingleEvent [
 
 	self
