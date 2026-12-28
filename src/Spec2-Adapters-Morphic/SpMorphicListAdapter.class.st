@@ -158,6 +158,15 @@ SpMorphicListAdapter >> refreshList [
 ]
 
 { #category : 'widget API' }
+SpMorphicListAdapter >> refreshWidgetDisplay [
+	"The items are the same, so I keep the selection, the scroll position and the search."
+
+	self widget
+		columns: { self newListColumn };
+		refresh
+]
+
+{ #category : 'widget API' }
 SpMorphicListAdapter >> refreshWidgetHeaderTitle [
 	
 	self hasHeaderTitle 
@@ -189,6 +198,7 @@ SpMorphicListAdapter >> refreshWidgetList [
 { #category : 'widget API' }
 SpMorphicListAdapter >> refreshWidgetSelection [
 	| rowIndexes |
+	self widget setMultipleSelection: self presenter isMultipleSelection.
 	rowIndexes := self presenter selection selectedIndexes.
 	rowIndexes = self widget selectedIndexes
 		ifTrue: [ ^ self ].

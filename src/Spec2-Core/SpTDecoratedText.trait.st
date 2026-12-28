@@ -31,7 +31,8 @@ SpTDecoratedText >> displayBackgroundColor: aBlock [
 	 `aBlock` receives an argument (the model element) and should answer an instance of Color. 
 	 NOTE: This may be not working at the moment :("
 
-	backgroundColorAction := aBlock
+	backgroundColorAction := aBlock.
+	self displayChanged
 ]
 
 { #category : 'api' }
@@ -45,7 +46,13 @@ SpTDecoratedText >> displayBold: aBlock [
 	"If `aBlock` answer true, the cell will be displayed in bold.
 	 `aBlock` receives one argument (the model element)."
 
-	boldAction := aBlock
+	boldAction := aBlock.
+	self displayChanged
+]
+
+{ #category : 'private' }
+SpTDecoratedText >> displayChanged [
+	"Hook. I am sent when one of my display blocks is replaced, so that an open widget can follow it."
 ]
 
 { #category : 'api' }
@@ -59,7 +66,8 @@ SpTDecoratedText >> displayColor: aBlock [
 	"Changes the font color of cells of the column. 
 	 `aBlock` receives an argument (the model element) and should answer an instance of Color."
 
-	colorAction := aBlock
+	colorAction := aBlock.
+	self displayChanged
 ]
 
 { #category : 'api' }
@@ -73,7 +81,8 @@ SpTDecoratedText >> displayItalic: aBlock [
 	"If `aBlock` answer true, the cell will be displayed in italic.
 	 `aBlock` receives one argument (the model element)."
 
-	italicAction := aBlock
+	italicAction := aBlock.
+	self displayChanged
 ]
 
 { #category : 'api' }
@@ -87,7 +96,8 @@ SpTDecoratedText >> displayStrikethrough: aBlock [
 	"If `aBlock` answer true, the cell will be displayed strikethrough.
 	 `aBlock` receives one argument (the model element)."
 
-	striketroughAction := aBlock
+	striketroughAction := aBlock.
+	self displayChanged
 ]
 
 { #category : 'api' }
@@ -101,5 +111,6 @@ SpTDecoratedText >> displayUnderline: aBlock [
 	"If `aBlock` answer true, the cell will be displayed underlined.
 	 `aBlock` receives one argument (the model element)."
 
-	underlineAction := aBlock
+	underlineAction := aBlock.
+	self displayChanged
 ]
