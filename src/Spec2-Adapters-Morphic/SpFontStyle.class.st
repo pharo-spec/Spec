@@ -368,7 +368,7 @@ SpFontStyle >> withCachedFontDo: aBlock [
 
 	self class fontCache 
 		detect: [ :each | 
-			each familyName = self name 
+			each familyName = self calculateFontName 
 				and: [ each pointSize = self calculateFontSize 
 				and: [ each isBold = self isBold
 				and: [ each isItalic = self isItalic ] ] ] ]

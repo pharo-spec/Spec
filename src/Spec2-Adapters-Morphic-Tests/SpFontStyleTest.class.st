@@ -67,6 +67,27 @@ SpFontStyleTest >> testFontWithOnlyItalicIsTheDefaultFontInItalic [
 ]
 
 { #category : 'tests' }
+SpFontStyleTest >> testFontWithoutNameIsNotMixedInTheCacheWithAFontOfNilName [
+
+	| nilNameFont font |
+	"The cache is weak: the variable keeps this font in it"
+	nilNameFont := SpFontStyle new
+		               name: nil;
+		               size: 13;
+		               bold: true;
+		               definedFont.
+
+	font := SpFontStyle new
+		        predefinedFont: #code;
+		        size: 13;
+		        bold: true;
+		        definedFont.
+
+	self assert: nilNameFont familyName isNil.
+	self assert: font familyName equals: StandardFonts codeFont familyName
+]
+
+{ #category : 'tests' }
 SpFontStyleTest >> testFontWithoutSizeHasTheDefaultSize [
 
 	| font |
