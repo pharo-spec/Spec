@@ -5,7 +5,7 @@ Font properties control how a component (morph) with font will draw the text.
 I keep this properties: 
 
 - name: The font name (it needs to be available in the list of fonts, e.g. ""Source Code Pro"") 
-- size: The font point size.
+- size: The font point size. It is optional: without it, a font given by its name has the size of the default font.
 - bold: Font is bold? (boolean, default """"false"""")
 - italic: Font is italic? (boolean, default """"false"""")
 
@@ -170,7 +170,7 @@ SpFontStyle >> calculateDefinedFont [
 SpFontStyle >> calculateFontName [
 	| var |
 	
-	var := self nameVariable.
+	var := self nameVariable ifNil: [ ^ self obtainPredefinedFont familyName ].
 	^ var isEnvironmentVariable 
 		ifTrue: [ var familyName ] 
 		ifFalse: [ var value ]
@@ -182,12 +182,11 @@ SpFontStyle >> calculateFontSize [
 	self sizeVariable ifNotNil: [ :aVariable |
 		aVariable value ifNotNil: [ 
 			^ self scaledSize ] ].
-	self nameVariable isEnvironmentVariable ifTrue: [ 
-		^ self nameVariable pointSize ].
-	self hasPredefinedFont ifTrue: [ 
-		^ self obtainPredefinedFont pointSize ].
+	self nameVariable ifNotNil: [ :aVariable |
+		aVariable isEnvironmentVariable ifTrue: [ 
+			^ aVariable pointSize ] ].
 
-	^ nil
+	^ self obtainPredefinedFont pointSize
 ]
 
 { #category : 'accessing' }
@@ -320,7 +319,9 @@ SpFontStyle >> nameVariable [
 
 { #category : 'private' }
 SpFontStyle >> obtainPredefinedFont [
+	"Answer the default font when the style does not name a predefined one."
 
+	self hasPredefinedFont ifFalse: [ ^ StandardFonts defaultFont ].
 	^ StandardFonts perform: (self predefinedFont value, 'Font') asSymbol
 ]
 
@@ -368,7 +369,7 @@ SpFontStyle >> withCachedFontDo: aBlock [
 	self class fontCache 
 		detect: [ :each | 
 			each familyName = self name 
-				and: [ each pointSize = self scaledSize 
+				and: [ each pointSize = self calculateFontSize 
 				and: [ each isBold = self isBold
 				and: [ each isItalic = self isItalic ] ] ] ]
 		ifFound: aBlock

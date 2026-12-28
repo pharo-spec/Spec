@@ -209,7 +209,7 @@ Font properties control how a component (morph) with font will draw the text.
 I keep this properties: 
 
 - name: The font name (it needs to be available in the list of fonts, e.g. "Source Code Pro") 
-- size: The font point size.
+- size: The font point size. It is optional: without it, a font given by its name has the size of the default font.
 - bold: Font is bold? (boolean, default **false**)
 - italic: Font is italic? (boolean, default **false**)
 
