@@ -104,6 +104,62 @@ SpMorphicBoxLayoutTest >> testBeHomogeneous [
 ]
 
 { #category : 'tests' }
+SpMorphicBoxLayoutTest >> testBeHomogeneousIgnoresVisibleChildWithDisableTableLayoutHorizontal [
+
+	| layout panel box last |
+	layout := SpBoxLayout newHorizontal
+		          beHomogeneous;
+		          yourself.
+	panel := Morph new
+		         layoutPolicy: (SpMorphicBoxChildLayout new specLayout: layout);
+		         listDirection: #leftToRight;
+		         hResizing: #spaceFill;
+		         vResizing: #spaceFill;
+		         addMorphBack: (Morph new disableTableLayout: true);
+		         addMorphBack: Morph new;
+		         addMorphBack: (last := Morph new);
+		         yourself.
+	box := Morph new
+		       layoutPolicy: (SpMorphicBoxLayout new specLayout: layout);
+		       listDirection: #leftToRight;
+		       addMorphBack: panel;
+		       addMorphBack: (Morph new extent: 0 @ 0);
+		       bounds: (0 @ 0 extent: 300 @ 100);
+		       yourself.
+	box fullBounds.
+	"two children share the box, and the last one is in the middle of the second half"
+	self assert: last center x equals: 225
+]
+
+{ #category : 'tests' }
+SpMorphicBoxLayoutTest >> testBeHomogeneousIgnoresVisibleChildWithDisableTableLayoutVertical [
+
+	| layout panel box last |
+	layout := SpBoxLayout newVertical
+		          beHomogeneous;
+		          yourself.
+	panel := Morph new
+		         layoutPolicy: (SpMorphicBoxChildLayout new specLayout: layout);
+		         listDirection: #topToBottom;
+		         hResizing: #spaceFill;
+		         vResizing: #spaceFill;
+		         addMorphBack: (Morph new disableTableLayout: true);
+		         addMorphBack: Morph new;
+		         addMorphBack: (last := Morph new);
+		         yourself.
+	box := Morph new
+		       layoutPolicy: (SpMorphicBoxLayout new specLayout: layout);
+		       listDirection: #topToBottom;
+		       addMorphBack: panel;
+		       addMorphBack: (Morph new extent: 0 @ 0);
+		       bounds: (0 @ 0 extent: 100 @ 300);
+		       yourself.
+	box fullBounds.
+	"two children share the box, and the last one is in the middle of the second half"
+	self assert: last center y equals: 225
+]
+
+{ #category : 'tests' }
 SpMorphicBoxLayoutTest >> testBeHomogeneousWorksWhenContractingWindow [
 
 	| presenter p1 p2 p3 windowWidth presenterWidth width1 width2 width3 initialWindowWidth |
