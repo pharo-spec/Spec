@@ -41,6 +41,10 @@ SpMorphicTextInputFieldAdapter >> buildWidget [
 		maxLength: self presenter maxLength;
 		yourself.
 
+	self presenter completion ifNotNil: [ :completion | 
+		self setCompletion: completion to: newWidget ].
+	self presenter whenCompletionChangedDo: [ :completion | 
+		self setCompletion: completion to: newWidget ].
 	self presenter selectionInterval 
 		ifNotEmpty: [ :anInterval | self selectionInterval: anInterval on: newWidget ]
 		ifEmpty: [ 
@@ -89,6 +93,19 @@ SpMorphicTextInputFieldAdapter >> entryCompletion [
 ]
 
 { #category : 'private' }
+SpMorphicTextInputFieldAdapter >> entryCompletionFor: aTextCompletion [
+
+	| typed |
+	typed := ''.
+	^ EntryCompletion new
+		  dataSourceBlock: [ :text |
+				  typed := text asString.
+				  aTextCompletion itemsFor: typed ];
+		  chooseBlock: [ :item | aTextCompletion choose: item after: typed in: self presenter ];
+		  yourself
+]
+
+{ #category : 'private' }
 SpMorphicTextInputFieldAdapter >> eventHandlerReceiver: aWidget [
 
 	^ aWidget textArea
@@ -111,6 +128,19 @@ SpMorphicTextInputFieldAdapter >> hasKeyboardFocus [
 SpMorphicTextInputFieldAdapter >> isPassword [
 	
 	^ self widget font isKindOf: FixedFaceFont
+]
+
+{ #category : 'private' }
+SpMorphicTextInputFieldAdapter >> setCompletion: aTextCompletion to: aWidget [
+	"The widget makes the choose block show the chosen item alone first, which asks for suggestions again: 
+	 put back the block that only sets the completed text."
+
+	| entryCompletion chooseBlock |
+	aTextCompletion ifNil: [ ^ aWidget entryCompletion: nil ].
+	entryCompletion := self entryCompletionFor: aTextCompletion.
+	chooseBlock := entryCompletion chooseBlock.
+	aWidget entryCompletion: entryCompletion.
+	entryCompletion chooseBlock: chooseBlock
 ]
 
 { #category : 'private' }

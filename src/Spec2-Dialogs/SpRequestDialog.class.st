@@ -111,6 +111,13 @@ SpRequestDialog >> beText [
 	textInput beText
 ]
 
+{ #category : 'api' }
+SpRequestDialog >> completion: aTextCompletion [
+	"Set the `SpTextCompletion` used to suggest answers while typing"
+
+	textInput completion: aTextCompletion
+]
+
 { #category : 'initialization' }
 SpRequestDialog >> connectPresenters [ 
 
