@@ -27,6 +27,13 @@ SpAbstractBackendForTest >> emulateClick: mouseButtonCode onTest: anAdapterTest 
 	self waitUntilUIRedrawed
 ]
 
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> extentShownByImage: anAdapter [
+	"Answer the extent of the picture we see in an image, with the part that does not fit in its widget."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 SpAbstractBackendForTest >> layOutWindowOf: aTest [
 	"Hook. I lay out the window of aTest, as the UI would, so that its widgets have their final bounds."

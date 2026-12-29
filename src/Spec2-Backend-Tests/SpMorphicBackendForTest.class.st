@@ -129,6 +129,12 @@ SpMorphicBackendForTest >> drawAndLayOut: aMorph [
 		fullBounds
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> extentShownByImage: anAdapter [
+
+	^ anAdapter widget scaledImage extent
+]
+
 { #category : 'initialization' }
 SpMorphicBackendForTest >> initialize [
 	super initialize.
