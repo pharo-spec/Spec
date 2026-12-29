@@ -231,6 +231,7 @@ SpTreeListViewPresenter >> initialize [
 	super initialize.
 
 	childrenBlock := [ :item | #() ].
+	roots := #().
 	
 	self beSingleSelection.
 	self activateOnDoubleClick.
