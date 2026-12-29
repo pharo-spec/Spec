@@ -43,7 +43,8 @@ SpMorphicToolbarButtonAdapter >> enabled: aBoolean [
 { #category : 'execution' }
 SpMorphicToolbarButtonAdapter >> execute [
 
-	self presenter action cull: self presenter
+	self presenter action ifNotNil: [ :action | 
+		action cull: self presenter ]
 ]
 
 { #category : 'execution' }
