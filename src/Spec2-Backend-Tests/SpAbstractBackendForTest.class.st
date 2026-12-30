@@ -14,8 +14,29 @@ SpAbstractBackendForTest >> boundsOf: anAdapter [
 ]
 
 { #category : 'accessing' }
+SpAbstractBackendForTest >> colorOfCodeStyle: aSymbol [
+	"Answer the color of a kind of code element, such as #self, #number or #comment, in the current theme."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> colorOfText: anAdapter at: anIndex [
+	"Answer the color of the character that we see at anIndex in a text widget."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
 SpAbstractBackendForTest >> colorShownByLabel: anAdapter [
 	"Answer the color of the text we see in a label."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> columnTitlesOf: anAdapter [
+	"Answer the titles of the columns of a table, in their order, even when the table hides its headers."
 
 	^ self subclassResponsibility
 ]
@@ -65,6 +86,20 @@ SpAbstractBackendForTest >> layOutWindowOf: aTest [
 { #category : 'accessing' }
 SpAbstractBackendForTest >> linesShownByLabel: anAdapter [
 	"Answer the lines we see in a label that wraps, from top to bottom. Each word must fit in the width of the label: a backend can keep the parts of a broken word together."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> numberOfRedoableChangesOf: anAdapter [
+	"Answer how many undone changes of its text a user can redo in a text widget."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> numberOfUndoableChangesOf: anAdapter [
+	"Answer how many changes of its text a user can undo in a text widget."
 
 	^ self subclassResponsibility
 ]

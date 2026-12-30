@@ -58,17 +58,16 @@ SpAthensAdapterTest >> testPresentersBlockReceivesAthensCanvas [
 
 { #category : 'tests' }
 SpAthensAdapterTest >> testResizeMakesCanvasResize [
-	| extent |
-	
-	self presenter drawBlock: [ :canvas |
-		extent := canvas surface extent ].
+	"The difference between two sizes does not depend on the border and the title bar: some backends count them in the size of a window, others do not."
+
+	| extent largeExtent |
+	self presenter drawBlock: [ :canvas | extent := canvas surface extent ].
 	self openInstance.
-	self presenter window resize: 500@500.
+	self presenter window resize: 500 @ 500.
 	backendForTest waitUntilUIRedrawed.
-	self assert: extent x > 100. 
-	self assert: extent y > 100.	
-	self presenter window resize: 100@100.
+	largeExtent := extent.
+	self presenter window resize: 100 @ 100.
 	backendForTest waitUntilUIRedrawed.
-	self assert: extent x < 100. 
-	self assert: extent y < 100.
+	self assert: extent > (0 @ 0).
+	self assert: largeExtent - extent equals: 400 @ 400
 ]

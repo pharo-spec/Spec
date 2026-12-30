@@ -26,10 +26,9 @@ SpTableCommonPropertiestTest >> testAddColumnInPresenterAddsItToWidget [
 
 	| newColumn |
 	newColumn := SpStringTableColumn title: 'Hex' evaluated: #hex.
-	self presenter
-		addColumn: newColumn.
+	self presenter addColumn: newColumn.
 
-	self assert: self adapter columns last id equals: newColumn title
+	self assert: (backendForTest columnTitlesOf: self adapter) last equals: newColumn title
 ]
 
 { #category : 'tests' }

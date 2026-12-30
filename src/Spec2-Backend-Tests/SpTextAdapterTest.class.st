@@ -88,34 +88,29 @@ SpTextAdapterTest >> testRightClickShowsMenu [
 
 { #category : 'tests' }
 SpTextAdapterTest >> testSettingTextManuallyAffectsTheUndoManager [
-	| undoManager |
 
 	self openInstance.
 	presenter text: 'one'.
 
-	undoManager := presenter adapter widget textArea editingState undoManager.	
-	self deny: undoManager hasNext.
-	self assert: undoManager hasPrevious
+	self assert: (backendForTest numberOfRedoableChangesOf: self adapter) equals: 0.
+	self assert: (backendForTest numberOfUndoableChangesOf: self adapter) equals: 1
 ]
 
 { #category : 'tests' }
 SpTextAdapterTest >> testSettingTextManuallyClearsTheUndoManager [
-	| undoManager |
 
 	self openInstance.
 	presenter text: 'one'.
 
 	"setting affect the undo manager"
-	presenter 
+	presenter
 		type: 'two';
 		type: 'three'.
 
 	presenter text: 'four'.
 
-	undoManager := presenter adapter widget textArea editingState undoManager.	
-	self deny: undoManager hasNext.
-	self assert: undoManager hasPrevious.
-	self assert: undoManager size equals: 1
+	self assert: (backendForTest numberOfRedoableChangesOf: self adapter) equals: 0.
+	self assert: (backendForTest numberOfUndoableChangesOf: self adapter) equals: 1
 ]
 
 { #category : 'tests' }
@@ -130,15 +125,13 @@ SpTextAdapterTest >> testTextIsAlwaysString [
 
 { #category : 'tests' }
 SpTextAdapterTest >> testWithoutUndoRedoHistory [
-	| undoManager |
 
 	presenter withoutUndoRedoHistory.
 	self openInstance.
 	presenter text: 'one'.
 	presenter type: 'two'.
 	presenter type: 'three'.
-	
-	undoManager := presenter adapter widget textArea editingState undoManager.	
-	self deny: undoManager hasNext.
-	self deny: undoManager hasPrevious
+
+	self assert: (backendForTest numberOfRedoableChangesOf: self adapter) equals: 0.
+	self assert: (backendForTest numberOfUndoableChangesOf: self adapter) equals: 0
 ]

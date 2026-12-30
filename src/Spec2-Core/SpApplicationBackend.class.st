@@ -125,6 +125,15 @@ SpApplicationBackend >> resetAdapterBindings [
 ]
 
 { #category : 'running' }
+SpApplicationBackend >> runInUIProcess: aBlock [
+	"Evaluate aBlock in the process that lays out and draws the windows, wait until it is finished, and answer its value. So this process does not touch the windows that aBlock uses.
+	aBlock must handle its own errors: with some backends, they are signaled in the UI process and not in the process of the sender.
+	By default, I evaluate aBlock in the active process. A backend redefines me when another process draws its windows."
+
+	^ aBlock value
+]
+
+{ #category : 'running' }
 SpApplicationBackend >> runOn: anApplication [
 
 	^ anApplication start

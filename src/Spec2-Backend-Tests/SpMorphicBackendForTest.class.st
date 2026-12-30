@@ -91,9 +91,34 @@ SpMorphicBackendForTest >> clickFirstRowAndColumn: anAdapter [
 ]
 
 { #category : 'accessing' }
+SpMorphicBackendForTest >> colorOfCodeStyle: aSymbol [
+
+	^ self colorOfTextAttributes: (SHRBTextStyler initialTextAttributes at: aSymbol)
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> colorOfText: anAdapter at: anIndex [
+
+	^ self colorOfTextAttributes: (anAdapter textWithStyle attributesAt: anIndex)
+]
+
+{ #category : 'private' }
+SpMorphicBackendForTest >> colorOfTextAttributes: attributes [
+	"A text without a color attribute has the color of its widget: I answer nil."
+
+	^ attributes detect: [ :attribute | attribute class = TextColor ] ifFound: [ :attribute | attribute color ] ifNone: [ nil ]
+]
+
+{ #category : 'accessing' }
 SpMorphicBackendForTest >> colorShownByLabel: anAdapter [
 
 	^ (self stringMorphOf: anAdapter) stringColor
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> columnTitlesOf: anAdapter [
+
+	^ anAdapter columns collect: [ :column | column id ] as: Array
 ]
 
 { #category : 'asserting' }
@@ -175,6 +200,20 @@ SpMorphicBackendForTest >> linesShownByLabel: anAdapter [
 	| widget |
 	widget := anAdapter widget.
 	^ widget paragraph lines collect: [ :line | widget text string copyFrom: line first to: line last ]
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> numberOfRedoableChangesOf: anAdapter [
+
+	| undoManager |
+	undoManager := self undoManagerOf: anAdapter.
+	^ undoManager size - undoManager index
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> numberOfUndoableChangesOf: anAdapter [
+
+	^ (self undoManagerOf: anAdapter) index
 ]
 
 { #category : 'opening' }
@@ -265,4 +304,10 @@ SpMorphicBackendForTest >> textsInFirstRowOf: anAdapter [
 	textMorphs := firstRow allMorphs select: [ :each | each isKindOf: StringMorph ].
 	fromLeftToRight := textMorphs sorted: [ :one :another | one left <= another left ].
 	^ fromLeftToRight collect: [ :each | self textShownBy: each ]
+]
+
+{ #category : 'private' }
+SpMorphicBackendForTest >> undoManagerOf: anAdapter [
+
+	^ anAdapter widget textArea editingState undoManager
 ]
