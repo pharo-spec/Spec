@@ -1,7 +1,9 @@
 "
-I am a trait for test cases that use widgets. I run each test in the Morphic UI process, to avoid concurrency issues.
+I am a trait for test cases that use widgets. I run each test in the UI process of the default backend of Spec, to avoid concurrency issues.
 
 Outside this process, the UI process lays out and draws the windows of a test while the test uses them, so the test can fail randomly. It happens on the CI, where the tests do not run in the UI process.
+
+The tests of Morphic use me too, so they need Morphic as the default backend: with another one, they do not run in the Morphic UI process.
 "
 Trait {
 	#name : 'SpTUIProcessRunner',
@@ -13,17 +15,13 @@ Trait {
 { #category : 'running' }
 SpTUIProcessRunner >> run [
 
-	| result |
-	self runInUIProcess: [ result := self runInCurrentProcess ].
-	^ result
+	^ self runInUIProcess: [ self runInCurrentProcess ]
 ]
 
 { #category : 'running' }
 SpTUIProcessRunner >> run: aResult [
 
-	| result |
-	self runInUIProcess: [ result := self runInCurrentProcess: aResult ].
-	^ result
+	^ self runInUIProcess: [ self runInCurrentProcess: aResult ]
 ]
 
 { #category : 'private' }
@@ -42,13 +40,6 @@ SpTUIProcessRunner >> runInCurrentProcess: aResult [
 
 { #category : 'private' }
 SpTUIProcessRunner >> runInUIProcess: aBlock [
-	"I do not ask the UI process to `UIManager default` because it does not know it in a headless image, such as on the CI. But the Morphic UI process runs there too, and would lay out the windows of the test while the test is doing it."
 
-	| uiProcess finished |
-	uiProcess := MorphicUIManager uiProcess.
-	(uiProcess isNil or: [ uiProcess isTerminated or: [ uiProcess == Processor activeProcess ] ]) ifTrue: [ ^ aBlock value ].
-
-	finished := Semaphore new.
-	self currentWorld defer: [ aBlock ensure: [ finished signal ] ].
-	finished wait
+	^ (SpApplicationBackend findBackendNamed: SpApplication defaultBackendName) runInUIProcess: aBlock
 ]

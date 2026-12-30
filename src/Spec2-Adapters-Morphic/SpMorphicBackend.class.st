@@ -92,6 +92,12 @@ SpMorphicBackend >> inform: aString action: aBlock [
 		            cr ] ]
 ]
 
+{ #category : 'testing' }
+SpMorphicBackend >> isRunningInUIProcess [
+
+	^ MorphicUIManager uiProcess == Processor activeProcess
+]
+
 { #category : 'accessing' }
 SpMorphicBackend >> listClass [
 
@@ -114,6 +120,36 @@ SpMorphicBackend >> notifyInfo: aSpecNotification [
 	GrowlMorph 
 		openWithLabel: 'Information' 
 		contents: aSpecNotification message
+]
+
+{ #category : 'running' }
+SpMorphicBackend >> runInUIProcess: aBlock [
+	"A busy UI process can be late, but not by one minute."
+
+	^ self runInUIProcess: aBlock startingWithin: 1 minute
+]
+
+{ #category : 'running' }
+SpMorphicBackend >> runInUIProcess: aBlock startingWithin: aDuration [
+	"Raise an error if the UI process does not start aBlock within aDuration, because it can be blocked. aBlock is then never evaluated. Once started, aBlock can take as long as it needs.
+	I do not use `UIManager default` because it does not know the UI process in a headless image, such as on the CI. But this process runs there too, and lays out the windows."
+
+	| uiProcess finished result isStartedOrCancelled |
+	uiProcess := MorphicUIManager uiProcess.
+	(uiProcess isNil or: [ uiProcess isTerminated or: [ self isRunningInUIProcess ] ]) ifTrue: [ ^ aBlock value ].
+
+	finished := Semaphore new.
+	"Both processes read this variable and set it without a message send in between, so they cannot both see false."
+	isStartedOrCancelled := false.
+	self currentWorld defer: [
+		isStartedOrCancelled ifFalse: [
+			isStartedOrCancelled := true.
+			[ result := aBlock value ] ensure: [ finished signal ] ] ].
+	[ finished waitTimeoutMilliseconds: aDuration asMilliSeconds ] whileTrue: [
+		isStartedOrCancelled ifFalse: [
+			isStartedOrCancelled := true.
+			^ self error: 'The UI process did not start the block in ' , aDuration humanReadablePrintString ] ].
+	^ result
 ]
 
 { #category : 'display' }
