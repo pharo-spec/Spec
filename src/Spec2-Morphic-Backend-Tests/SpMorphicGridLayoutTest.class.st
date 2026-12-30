@@ -314,6 +314,44 @@ SpMorphicGridLayoutTest >> testColumnSpacing [
 ]
 
 { #category : 'tests' }
+SpMorphicGridLayoutTest >> testColumnSpacingOfAnExpandedColumnStaysInsideTheGrid [
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2 span: 2 @ 1.
+	panel removeMorph: morph2.
+
+	(layout := self newLayout) layout
+		columnSpacing: 10;
+		column: 2 expand: true.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 100).
+
+	self assert: label1 bounds equals: (0 @ 0 corner: 50 @ 20).
+	self assert: morph1 bounds equals: (60 @ 0 corner: 100 @ 20).
+	self assert: label2 bounds equals: (0 @ 20 corner: 100 @ 40)
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testColumnSpacingOfHomogeneousColumnsStaysInsideTheGrid [
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 2 @ 1.
+	self place: label2 at: 1 @ 2 span: 2 @ 1.
+	panel removeMorph: morph2.
+
+	(layout := self newLayout) layout
+		beColumnHomogeneous;
+		columnSpacing: 10.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 100).
+
+	self assert: label1 bounds equals: (0 @ 0 corner: 45 @ 20).
+	self assert: morph1 bounds equals: (55 @ 0 corner: 100 @ 20).
+	self assert: label2 bounds equals: (0 @ 20 corner: 100 @ 40)
+]
+
+{ #category : 'tests' }
 SpMorphicGridLayoutTest >> testExpandedRowKeepsItsMinHeight [
 	"There is no remaining height for the second row: the first one takes all of it."
 
@@ -524,6 +562,25 @@ SpMorphicGridLayoutTest >> testRowSpacing [
 	self assert: morph1 bounds equals: (50@0 corner: 100@20).
 	self assert: label2 bounds equals: (0@25 corner: 50@45).
 	self assert: morph2 bounds equals: (50@25 corner: 100@45)
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testRowSpacingOfHomogeneousRowsStaysInsideTheGrid [
+
+	| layout |
+	self place: label1 at: 1 @ 1.
+	self place: morph1 at: 1 @ 2.
+	self place: label2 at: 2 @ 1 span: 1 @ 2.
+	panel removeMorph: morph2.
+
+	(layout := self newLayout) layout
+		beRowHomogeneous;
+		rowSpacing: 10.
+	layout layout: panel in: (0 @ 0 corner: 100 @ 100).
+
+	self assert: label1 bounds equals: (0 @ 0 corner: 50 @ 45).
+	self assert: morph1 bounds equals: (0 @ 55 corner: 50 @ 100).
+	self assert: label2 bounds equals: (50 @ 0 corner: 100 @ 100)
 ]
 
 { #category : 'tests' }
