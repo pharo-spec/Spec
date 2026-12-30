@@ -332,3 +332,9 @@ SpAbstractEasyPresenter >> whenSelectionChangedDo: aBlock [
 	
 	contentView whenSelectionChangedDo: aBlock
 ]
+
+{ #category : 'private - deferring' }
+SpAbstractEasyPresenter >> withAdapterPerformOrDefer: aFullBlockClosure [
+
+	^ contentView withAdapterPerformOrDefer: aFullBlockClosure
+]

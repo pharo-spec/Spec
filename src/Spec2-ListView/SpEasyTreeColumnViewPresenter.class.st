@@ -181,9 +181,3 @@ SpEasyTreeColumnViewPresenter >> whenIsResizableChangedDo: aBlock [
 
 	contentView whenIsResizableChangedDo: aBlock
 ]
-
-{ #category : 'private - deferring' }
-SpEasyTreeColumnViewPresenter >> withAdapterPerformOrDefer: aFullBlockClosure [
-
-	^ contentView withAdapterPerformOrDefer: aFullBlockClosure
-]
