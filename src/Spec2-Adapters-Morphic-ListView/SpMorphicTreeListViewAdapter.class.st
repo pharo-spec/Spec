@@ -84,6 +84,14 @@ SpMorphicTreeListViewAdapter >> newDataSource [
 		yourself
 ]
 
+{ #category : 'updating' }
+SpMorphicTreeListViewAdapter >> refreshList [
+
+	self widget columns ifNotEmpty: [ :columns |
+		columns first model title: self presenter headerTitle ].
+	self refreshTree
+]
+
 { #category : 'api - selection' }
 SpMorphicTreeListViewAdapter >> selectedRowPresenter [
 	| item exposedRows |
