@@ -12,7 +12,7 @@ Class {
 		'#entity => ObservableSlot',
 		'#selectEntity',
 		'#possibleEntities => ObservableSlot',
-		'#displaySymbol',
+		'#displaySymbol => ObservableSlot',
 		'#entityText',
 		'#selectDialog => ObservableSlot',
 		'#placeholder => ObservableSlot'
