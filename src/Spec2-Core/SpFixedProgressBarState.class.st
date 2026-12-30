@@ -38,6 +38,7 @@ SpFixedProgressBarState class >> value: aNumber [
 SpFixedProgressBarState >> initialize [
 
 	super initialize.
+	self class initializeSlots: self.
 	value := 0
 ]
 

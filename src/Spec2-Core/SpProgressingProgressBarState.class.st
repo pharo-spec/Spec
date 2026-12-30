@@ -24,8 +24,8 @@ Class {
 	#name : 'SpProgressingProgressBarState',
 	#superclass : 'SpProgressBarState',
 	#instVars : [
-		'refreshDelay',
-		'progression',
+		'#refreshDelay',
+		'#progression',
 		'#currentValue => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Utils',
@@ -55,6 +55,7 @@ SpProgressingProgressBarState >> currentValue: aNumber [
 SpProgressingProgressBarState >> initialize [
 
 	super initialize.
+	self class initializeSlots: self.
 	currentValue := 0
 ]
 
