@@ -14,3 +14,7 @@ SpStubTextInputFieldAdapter >> buildWidget [
 
 	^ SpStubTextInputFieldView new
 ]
+
+{ #category : 'protocol' }
+SpStubTextInputFieldAdapter >> takeKeyboardFocusWithoutSelecting [
+]

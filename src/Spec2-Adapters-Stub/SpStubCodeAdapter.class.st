@@ -11,3 +11,21 @@ SpStubCodeAdapter >> buildWidget [
 
 	^ SpStubCodeView new
 ]
+
+{ #category : 'protocol' }
+SpStubCodeAdapter >> insertPopoverAfterCurrentSelection: aPresenter style: styleName [
+]
+
+{ #category : 'accessing' }
+SpStubCodeAdapter >> interactionModel: anObject [
+]
+
+{ #category : 'protocol' }
+SpStubCodeAdapter >> refreshStyling [
+]
+
+{ #category : 'protocol' }
+SpStubCodeAdapter >> userActionDuring: aBlock [
+
+	^ aBlock value
+]
