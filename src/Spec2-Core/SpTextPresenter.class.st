@@ -7,6 +7,7 @@ Class {
 	#traits : 'SpTHaveWrappingScrollBars',
 	#classTraits : 'SpTHaveWrappingScrollBars classTrait',
 	#instVars : [
+		'#cursorPosition => ObservableSlot',
 		'#scrollValue => ObservableSlot',
 		'#editionContextMenu => ObservableSlot',
 		'#wrapWord => ObservableSlot',
@@ -244,6 +245,12 @@ SpTextPresenter >> scrollValue: aPoint [
 	"Set the scroll position"
 
 	^ scrollValue := aPoint
+]
+
+{ #category : 'private' }
+SpTextPresenter >> updateCursorPosition: aPoint [
+
+	cursorPosition := aPoint
 ]
 
 { #category : 'api - events' }

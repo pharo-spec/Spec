@@ -141,3 +141,18 @@ lines'.
 	presenter selectLine.
 	self assert: presenter selectionInterval equals: (17 to: 29)
 ]
+
+{ #category : 'tests' }
+SpTextPresenterTest >> testWhenCursorPositionChangedDo [
+
+	| positions |
+	positions := OrderedCollection new.
+	presenter text: 'line1', String cr, 'line2'.
+	presenter whenCursorPositionChangedDo: [ :aPoint | positions add: aPoint ].
+	self openInstance.
+
+	presenter cursorPositionIndex: 1.
+	presenter cursorPositionIndex: 8.
+
+	self assert: positions asArray equals: { 1 @ 1. 2 @ 2 }
+]
