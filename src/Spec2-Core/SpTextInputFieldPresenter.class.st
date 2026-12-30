@@ -121,7 +121,6 @@ SpTextInputFieldPresenter >> takeKeyboardFocusWithoutSelecting [
 	"Causes this presenter to have the keyboard focus for the window it's inside. 
 	 Unlike `takeKeyboardFocus` this method will not select the text inside."
 
-	self flag: #MorphicMissing.
 	self withAdapterDo: [ :anAdapter | 
 		anAdapter takeKeyboardFocusWithoutSelecting ]
 ]

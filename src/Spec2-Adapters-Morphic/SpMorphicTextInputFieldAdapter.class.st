@@ -149,6 +149,12 @@ SpMorphicTextInputFieldAdapter >> setEditable: aBoolean to: aWidget [
 	aWidget textArea readOnly: aBoolean not
 ]
 
+{ #category : 'protocol' }
+SpMorphicTextInputFieldAdapter >> takeKeyboardFocusWithoutSelecting [
+
+	self takeKeyboardFocus
+]
+
 { #category : 'accessing' }
 SpMorphicTextInputFieldAdapter >> text: aString [
 
