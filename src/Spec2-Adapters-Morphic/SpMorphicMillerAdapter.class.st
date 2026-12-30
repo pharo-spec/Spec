@@ -58,6 +58,12 @@ SpMorphicMillerAdapter >> basicAdd: aPresenter constraints: constraints to: aPan
 ]
 
 { #category : 'accessing' }
+SpMorphicMillerAdapter >> children [
+
+	^ self childrenWidgets
+]
+
+{ #category : 'accessing' }
 SpMorphicMillerAdapter >> childrenWidgets [
 	
 	^ innerWidget submorphs
