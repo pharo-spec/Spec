@@ -66,6 +66,7 @@ SpMorphicMenuBarAdapter >> buildWidget [
 		hResizing: #spaceFill;
 		vResizing: #spaceFill;
 		height: 24 * self currentWorld displayScaleFactor;
+		minHeight: 24 * self currentWorld displayScaleFactor;
 		yourself.
 
 	self menuGroups doWithIndex: [ :aGroup :index | 

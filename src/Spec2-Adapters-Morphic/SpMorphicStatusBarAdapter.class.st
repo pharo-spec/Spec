@@ -42,6 +42,7 @@ SpMorphicStatusBarAdapter >> buildWidget [
 		              vResizing: #spaceFill;
 		              cellInset: self class defaultItemSeparation;
 		              height: self class defaultHeight;
+		              minHeight: self class defaultHeight;
 		              yourself.
 
 	self addModelTo: panelMorph.
