@@ -14,3 +14,7 @@ SpStubButtonAdapter >> buildWidget [
 
 	^ SpStubButtonView new
 ]
+
+{ #category : 'updating' }
+SpStubButtonAdapter >> updateMenu [
+]

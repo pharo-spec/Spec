@@ -14,3 +14,11 @@ SpStubMenuAdapter >> buildWidget [
 
 	^ SpStubMenuView new
 ]
+
+{ #category : 'protocol' }
+SpStubMenuAdapter >> openAt: aPosition [
+]
+
+{ #category : 'protocol' }
+SpStubMenuAdapter >> openAtPointer [
+]
