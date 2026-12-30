@@ -178,6 +178,14 @@ SpMorphicWindowAdapter >> isTopWindow [
 	^ false
 ]
 
+{ #category : 'focus handling' }
+SpMorphicWindowAdapter >> lastPresenterFocused [
+
+	^ self presenter allPresentersInFocusOrder
+		detect: [ :each | each hasKeyboardFocus ]
+		ifNone: [ nil ]
+]
+
 { #category : 'spec protocol' }
 SpMorphicWindowAdapter >> maximize [
 
