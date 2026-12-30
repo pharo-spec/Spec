@@ -175,6 +175,13 @@ SpAbstractAdapterTest >> testVisibilityWithBlockThatReturnsFalse [
 ]
 
 { #category : 'accessing' }
+SpAbstractAdapterTest >> textThatNeverFits [
+	"Answer a text that is wider than any window."
+
+	^ String streamContents: [ :stream | 20 timesRepeat: [ stream nextPutAll: 'a text too long for any window ' ] ]
+]
+
+{ #category : 'accessing' }
 SpAbstractAdapterTest >> widget [
 
 	^ self adapter widget

@@ -90,6 +90,12 @@ SpMorphicBackendForTest >> clickFirstRowAndColumn: anAdapter [
 
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> colorShownByLabel: anAdapter [
+
+	^ (self stringMorphOf: anAdapter) stringColor
+]
+
 { #category : 'asserting' }
 SpMorphicBackendForTest >> denyHasHeader: anAdapter [ 
 
@@ -135,6 +141,19 @@ SpMorphicBackendForTest >> extentShownByImage: anAdapter [
 	^ anAdapter widget scaledImage extent
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> fontFamilyShownByLabel: anAdapter [
+	"A logical font keeps the name that was asked, even when the image does not have this font: the real font is the one that draws."
+
+	^ (self stringMorphOf: anAdapter) fontToUse realFont familyName
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> fontSizeShownByLabel: anAdapter [
+
+	^ (self stringMorphOf: anAdapter) fontToUse pixelSize
+]
+
 { #category : 'initialization' }
 SpMorphicBackendForTest >> initialize [
 	super initialize.
@@ -148,6 +167,14 @@ SpMorphicBackendForTest >> layOutWindowOf: aTest [
 	aTest window adapter widget fullBounds.
 	self waitUntilUIRedrawed.
 	aTest window adapter widget fullBounds
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> linesShownByLabel: anAdapter [
+
+	| widget |
+	widget := anAdapter widget.
+	^ widget paragraph lines collect: [ :line | widget text string copyFrom: line first to: line last ]
 ]
 
 { #category : 'opening' }
@@ -165,6 +192,20 @@ SpMorphicBackendForTest >> runTest: aBlock [
 	app := SpApplication new.
 	app useBackend: #Morphic.
 	aBlock value
+]
+
+{ #category : 'private' }
+SpMorphicBackendForTest >> stringMorphOf: anAdapter [
+	"A wrapping label has its look in the attributes of its text. A StringMorph reads them from the first character."
+
+	| widget |
+	widget := anAdapter widget.
+	widget isTextMorph ifFalse: [ ^ widget ].
+	^ StringMorph new
+		  color: widget color;
+		  font: widget font;
+		  contents: widget text;
+		  yourself
 ]
 
 { #category : 'accessing' }
@@ -189,7 +230,13 @@ SpMorphicBackendForTest >> stylesOf: aStringMorph [
 { #category : 'accessing' }
 SpMorphicBackendForTest >> stylesShownByLabel: anAdapter [
 
-	^ self stylesOf: anAdapter widget
+	^ self stylesOf: (self stringMorphOf: anAdapter)
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> textBottomShownByLabel: anAdapter [
+
+	^ anAdapter widget paragraph lines last bottom
 ]
 
 { #category : 'private' }

@@ -46,6 +46,42 @@ SpBoxLayoutAdapterTest >> testAddElementAfterOpenAddsToAdapter [
 ]
 
 { #category : 'tests' }
+SpBoxLayoutAdapterTest >> testAlignCenterPlacesAnElementInTheMiddle [
+
+	| label distance |
+	label := SpLabelPresenter new
+		         label: 'Text';
+		         yourself.
+	layout
+		vAlignCenter;
+		hAlignCenter;
+		add: label expand: false.
+	self openInstance.
+	backendForTest layOutWindowOf: self.
+
+	distance := (backendForTest boundsOf: label adapter) center - (backendForTest boundsOf: self adapter) center.
+	self assert: distance x abs <= 1.
+	self assert: distance y abs <= 1
+]
+
+{ #category : 'tests' }
+SpBoxLayoutAdapterTest >> testAlignEndPlacesAnElementInTheBottomRightCorner [
+
+	| label |
+	label := SpLabelPresenter new
+		         label: 'Text';
+		         yourself.
+	layout
+		vAlignEnd;
+		hAlignEnd;
+		add: label expand: false.
+	self openInstance.
+	backendForTest layOutWindowOf: self.
+
+	self assert: (backendForTest boundsOf: label adapter) bottomRight equals: (backendForTest boundsOf: self adapter) bottomRight
+]
+
+{ #category : 'tests' }
 SpBoxLayoutAdapterTest >> testLayoutCanHaveMoreThanTwoChildren [
 
 	layout add: SpButtonPresenter new.

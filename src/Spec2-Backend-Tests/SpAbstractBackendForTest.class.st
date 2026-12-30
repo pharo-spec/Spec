@@ -13,6 +13,13 @@ SpAbstractBackendForTest >> boundsOf: anAdapter [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> colorShownByLabel: anAdapter [
+	"Answer the color of the text we see in a label."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 SpAbstractBackendForTest >> emulateClick: mouseButtonCode onTest: anAdapterTest [ 
 
@@ -34,11 +41,32 @@ SpAbstractBackendForTest >> extentShownByImage: anAdapter [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> fontFamilyShownByLabel: anAdapter [
+	"Answer the name of the font family that draws the text of a label."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> fontSizeShownByLabel: anAdapter [
+	"Answer the size of the text we see in a label, in pixels."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 SpAbstractBackendForTest >> layOutWindowOf: aTest [
 	"Hook. I lay out the window of aTest, as the UI would, so that its widgets have their final bounds."
 
 	self waitUntilUIRedrawed
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> linesShownByLabel: anAdapter [
+	"Answer the lines we see in a label that wraps, from top to bottom. Each word must fit in the width of the label: a backend can keep the parts of a broken word together."
+
+	^ self subclassResponsibility
 ]
 
 { #category : 'accessing' }
@@ -51,6 +79,13 @@ SpAbstractBackendForTest >> stylesInFirstRowOf: anAdapter [
 { #category : 'accessing' }
 SpAbstractBackendForTest >> stylesShownByLabel: anAdapter [
 	"Answer a set of the styles of the text we see in a label: #bold, #italic, #strikethrough and #underline."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> textBottomShownByLabel: anAdapter [
+	"Answer where the last line of a label that wraps ends, in the coordinates of #boundsOf:. It is under the bottom of the label when the label is too low for its text."
 
 	^ self subclassResponsibility
 ]
