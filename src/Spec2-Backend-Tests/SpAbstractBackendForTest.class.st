@@ -20,6 +20,13 @@ SpAbstractBackendForTest >> colorShownByLabel: anAdapter [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> columnTitlesOf: anAdapter [
+	"Answer the titles of the columns of a table, in their order, even when the table hides its headers."
+
+	^ self subclassResponsibility
+]
+
 { #category : 'testing' }
 SpAbstractBackendForTest >> emulateClick: mouseButtonCode onTest: anAdapterTest [ 
 

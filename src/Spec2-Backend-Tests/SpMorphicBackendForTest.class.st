@@ -96,6 +96,12 @@ SpMorphicBackendForTest >> colorShownByLabel: anAdapter [
 	^ (self stringMorphOf: anAdapter) stringColor
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> columnTitlesOf: anAdapter [
+
+	^ anAdapter columns collect: [ :column | column id ] as: Array
+]
+
 { #category : 'asserting' }
 SpMorphicBackendForTest >> denyHasHeader: anAdapter [ 
 
