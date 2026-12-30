@@ -91,6 +91,25 @@ SpMorphicBackendForTest >> clickFirstRowAndColumn: anAdapter [
 ]
 
 { #category : 'accessing' }
+SpMorphicBackendForTest >> colorOfCodeStyle: aSymbol [
+
+	^ self colorOfTextAttributes: (SHRBTextStyler initialTextAttributes at: aSymbol)
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> colorOfText: anAdapter at: anIndex [
+
+	^ self colorOfTextAttributes: (anAdapter textWithStyle attributesAt: anIndex)
+]
+
+{ #category : 'private' }
+SpMorphicBackendForTest >> colorOfTextAttributes: attributes [
+	"A text without a color attribute has the color of its widget: I answer nil."
+
+	^ attributes detect: [ :attribute | attribute class = TextColor ] ifFound: [ :attribute | attribute color ] ifNone: [ nil ]
+]
+
+{ #category : 'accessing' }
 SpMorphicBackendForTest >> colorShownByLabel: anAdapter [
 
 	^ (self stringMorphOf: anAdapter) stringColor

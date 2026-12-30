@@ -14,6 +14,20 @@ SpAbstractBackendForTest >> boundsOf: anAdapter [
 ]
 
 { #category : 'accessing' }
+SpAbstractBackendForTest >> colorOfCodeStyle: aSymbol [
+	"Answer the color of a kind of code element, such as #self, #number or #comment, in the current theme."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> colorOfText: anAdapter at: anIndex [
+	"Answer the color of the character that we see at anIndex in a text widget."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
 SpAbstractBackendForTest >> colorShownByLabel: anAdapter [
 	"Answer the color of the text we see in a label."
 
