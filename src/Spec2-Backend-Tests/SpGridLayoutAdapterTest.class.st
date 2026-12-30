@@ -120,10 +120,7 @@ SpGridLayoutAdapterTest >> testColumnSpanColumnHomogeneous [
 
 	self openInstance.
 
-	self
-		assert: (self adapter extentOfChildAt: 1) x
-		equals: (self adapter extentOfChildAt: 2) x
-			+ (self adapter extentOfChildAt: 3) x
+	self assert: (self adapter extentOfChildAt: 1) x equals: (self adapter extentOfChildAt: 2) x + (self adapter extentOfChildAt: 3) x + layout columnSpacing
 ]
 
 { #category : 'tests' }
@@ -137,14 +134,10 @@ SpGridLayoutAdapterTest >> testColumnSpanColumnNotHomogeneous [
 
 	self openInstance.
 
-	"the first column width is equal to the sum of two columns"
-	self
-		assert: (self adapter extentOfChildAt: 1) x
-		equals: (self adapter extentOfChildAt: 2) x
-			+ (self adapter extentOfChildAt: 3) x.
+	"the width of the first widget is the sum of the two columns and of the spacing between them"
+	self assert: (self adapter extentOfChildAt: 1) x equals: (self adapter extentOfChildAt: 2) x + (self adapter extentOfChildAt: 3) x + layout columnSpacing.
 	"the first column still needs to be smaller than the first"
-	self assert: (self adapter extentOfChildAt: 2) x
-		< (self adapter extentOfChildAt: 3) x
+	self assert: (self adapter extentOfChildAt: 2) x < (self adapter extentOfChildAt: 3) x
 ]
 
 { #category : 'tests' }
@@ -189,17 +182,15 @@ SpGridLayoutAdapterTest >> testRowSpanRowHomogeneous [
 	layout
 		beRowHomogeneous;
 		add: 'Test 1' atPoint: 1 @ 1;
-		add: (presenter newButton extent: 40 @ 40; yourself)
-		atPoint: 2 @ 1
-		span: 1 @ 2;
+		add: (presenter newButton
+			 extent: 40 @ 40;
+			 yourself)
+		atPoint: 2 @ 1 span: 1 @ 2;
 		add: 'Test 2' atPoint: 1 @ 2.
 
 	self openInstance.
 
-	self
-		assert: (self adapter extentOfChildAt: 2) y
-		equals: (self adapter extentOfChildAt: 1) y
-			+ (self adapter extentOfChildAt: 3) y
+	self assert: (self adapter extentOfChildAt: 2) y equals: (self adapter extentOfChildAt: 1) y + (self adapter extentOfChildAt: 3) y + layout rowSpacing
 ]
 
 { #category : 'tests' }
@@ -208,17 +199,15 @@ SpGridLayoutAdapterTest >> testRowSpanRowNotHomogeneous [
 	layout
 		beRowNotHomogeneous;
 		add: 'Test 1' atPoint: 1 @ 1;
-		add: (presenter newButton extent: 40 @ 40; yourself)
-		atPoint: 2 @ 1
-		span: 1 @ 2;
+		add: (presenter newButton
+			 extent: 40 @ 40;
+			 yourself)
+		atPoint: 2 @ 1 span: 1 @ 2;
 		add: 'Test 2' atPoint: 1 @ 2.
 
 	self openInstance.
 
-	self
-		assert: (self adapter extentOfChildAt: 2) y
-		equals: (self adapter extentOfChildAt: 1) y
-			+ (self adapter extentOfChildAt: 3) y
+	self assert: (self adapter extentOfChildAt: 2) y equals: (self adapter extentOfChildAt: 1) y + (self adapter extentOfChildAt: 3) y + layout rowSpacing
 ]
 
 { #category : 'tests' }

@@ -50,16 +50,30 @@ SpMorphicGridLayoutComputation >> allGridConstraints [
 			ifAbsent: [ self error: 'Constraints not defined for ', each asString ] ]
 ]
 
+{ #category : 'private' }
+SpMorphicGridLayoutComputation >> availableHeight [
+	"Answer the height that the rows can take: the spacing between them is not for them."
+
+	^ bounds height - (self layout rowSpacing * (numRows - 1))
+]
+
+{ #category : 'private' }
+SpMorphicGridLayoutComputation >> availableWidth [
+	"Answer the width that the columns can take: the spacing between them is not for them."
+
+	^ bounds width - (self layout columnSpacing * (numColumns - 1))
+]
+
 { #category : 'private - computation' }
 SpMorphicGridLayoutComputation >> baseColumnWidth [
 
-	^ (bounds width / numColumns) asInteger
+	^ (self availableWidth / numColumns) asInteger
 ]
 
 { #category : 'private - computation' }
 SpMorphicGridLayoutComputation >> baseRowHeight [
 
-	^ (bounds height / numRows) asInteger
+	^ (self availableHeight / numRows) asInteger
 ]
 
 { #category : 'private - computation' }
@@ -73,32 +87,30 @@ SpMorphicGridLayoutComputation >> calculateColumnWidths [
 { #category : 'private - computation' }
 SpMorphicGridLayoutComputation >> calculateHomogeneousColumnWidths [
 	"Columns are homogeneous. 
-	 - width will be bounds width/numColumns UNLESS there is a column with a min width bigger 
+	 - width will be the available width/numColumns UNLESS there is a column with a min width bigger 
 	   than that number.
-	 - if min width > bounds width/numColumns, then all columns becomw width = min width (to 
+	 - if min width > available width/numColumns, then all columns become width = min width (to 
 		make them homogeneous)"
-	| columnWidth |	
 
+	| columnWidth |
 	columnWidth := 0.
-	morphs do: [ :each | 
-		columnWidth := columnWidth max: (self minWidthOf: each) ].
-	
+	morphs do: [ :each | columnWidth := columnWidth max: (self minWidthOf: each) ].
+
 	^ Array new: numColumns withAll: (self baseColumnWidth max: columnWidth)
 ]
 
 { #category : 'private - computation' }
 SpMorphicGridLayoutComputation >> calculateHomogeneousRowHeights [
 	"Rows are homogeneous. 
-	 - height will be bounds height/numRows UNLESS there is a row with a min height bigger 
+	 - height will be the available height/numRows UNLESS there is a row with a min height bigger 
 	   than that number
-	 - if min height > bounds height/numRows, then all rows become height = min height (to 
+	 - if min height > available height/numRows, then all rows become height = min height (to 
 		make them homogeneous)"
-	| rowHeight |
 
+	| rowHeight |
 	rowHeight := 0.
-	morphs do: [ :each | 
-		rowHeight := rowHeight max: (self minHeightOf: each) ].
-	
+	morphs do: [ :each | rowHeight := rowHeight max: (self minHeightOf: each) ].
+
 	^ Array new: numRows withAll: (self baseRowHeight max: rowHeight)
 ]
 
@@ -108,34 +120,26 @@ SpMorphicGridLayoutComputation >> calculateNotHomogeneousColumnWidths [
 	 - the max width of cells of that column. EXCEPT if
 	 - the column is expandable, in which case, they will receive the remaining width 
 	   after assigning the others (a minimum if there is no remaining place)"
-	| newColumnWidths expandables |
 
+	| newColumnWidths expandables |
 	newColumnWidths := Array new: numColumns withAll: 0.
-	
+
 	"Assign non expandable values, 
 	 skip spanned columns (otherwise column will take an spanned width)"
-	morphs 
-		select: [ :each | (each valueOfProperty: #gridConstraints) columnSpan = 1 ]
-		thenDo: [ :each | | column |
-			column := (each valueOfProperty: #gridConstraints) column.
-			(self isColumnExpandable: column) ifFalse: [ 
-				newColumnWidths 
-					at: column
-					put: ((newColumnWidths at: column) max: (self widthOf: each))] ].
-		
+	morphs select: [ :each | (each valueOfProperty: #gridConstraints) columnSpan = 1 ] thenDo: [ :each |
+		| column |
+		column := (each valueOfProperty: #gridConstraints) column.
+		(self isColumnExpandable: column) ifFalse: [ newColumnWidths at: column put: ((newColumnWidths at: column) max: (self widthOf: each)) ] ].
+
 	"now I count the zeroes, if there are remaining means we need to assign the remaining 
 	 width (divided between the remaining)"
 	expandables := newColumnWidths count: [ :each | each isZero ].
-	expandables > 0 ifTrue: [ | width accumulatedWidth |
-		accumulatedWidth := (newColumnWidths reject: [ :each | each isZero ]) 
-			ifNotEmpty: [ :nonZeroWidths | nonZeroWidths sum ]
-			ifEmpty: [ 0 ]. 
-		width := ((bounds width - accumulatedWidth) / expandables) asInteger.
-		newColumnWidths := newColumnWidths collect: [ :each | 
-			each = 0 
-				ifTrue: [ width ]
-				ifFalse: [ each ] ] ].
-		
+	expandables > 0 ifTrue: [
+		| width accumulatedWidth |
+		accumulatedWidth := (newColumnWidths reject: [ :each | each isZero ]) ifNotEmpty: [ :nonZeroWidths | nonZeroWidths sum ] ifEmpty: [ 0 ].
+		width := (self availableWidth - accumulatedWidth max: 0) // expandables.
+		newColumnWidths := newColumnWidths collect: [ :each | each = 0 ifTrue: [ width ] ifFalse: [ each ] ] ].
+
 	^ newColumnWidths
 ]
 
@@ -194,21 +198,14 @@ SpMorphicGridLayoutComputation >> columnWidths [
 
 { #category : 'private - computation' }
 SpMorphicGridLayoutComputation >> computeCellExtents [
-	"Calculate cell extents"
+	"Calculate cell extents. A widget that spans several cells also takes the spacing between them."
 
 	cellExtents := SmallDictionary new.
-	self allGridConstraints do: [ :constraint | | width height |
-		width := (columnWidths 
-			copyFrom: constraint column 
-			to: constraint column + constraint columnSpan - 1) 
-			sum.
-		height := (rowHeights 
-			copyFrom: constraint row 
-			to: constraint row + constraint rowSpan - 1) 
-			sum.
-		cellExtents 
-			at: constraint position 
-			put: width@height ]
+	self allGridConstraints do: [ :constraint |
+		| width height |
+		width := (columnWidths copyFrom: constraint column to: constraint column + constraint columnSpan - 1) sum + (self layout columnSpacing * (constraint columnSpan - 1)).
+		height := (rowHeights copyFrom: constraint row to: constraint row + constraint rowSpan - 1) sum + (self layout rowSpacing * (constraint rowSpan - 1)).
+		cellExtents at: constraint position put: width @ height ]
 ]
 
 { #category : 'private - computation' }
@@ -272,8 +269,7 @@ SpMorphicGridLayoutComputation >> expandRows: expandableRows in: newRowHeights [
 	"Divide the height that the other rows and the spacing leave between the expandable rows. The rows with the greatest min height come first, because the others share what they leave."
 
 	| remainingHeight |
-	remainingHeight := bounds height - (self layout rowSpacing * (numRows - 1)).
-	remainingHeight := remainingHeight - (((1 to: numRows) copyWithoutAll: expandableRows) sumNumbers: [ :row | newRowHeights at: row ]).
+	remainingHeight := self availableHeight - (((1 to: numRows) copyWithoutAll: expandableRows) sumNumbers: [ :row | newRowHeights at: row ]).
 	(expandableRows sorted: [ :row | newRowHeights at: row ] descending) withIndexDo: [ :row :index |
 		| height |
 		height := (newRowHeights at: row) max: remainingHeight // (expandableRows size - index + 1).
