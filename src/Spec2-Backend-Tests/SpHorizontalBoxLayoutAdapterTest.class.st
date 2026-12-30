@@ -146,3 +146,36 @@ SpHorizontalBoxLayoutAdapterTest >> testAddingElementsToFixedWidthLayoutDoesNotI
 	nestedLayout remove: secondButton.
 	self assert: layoutWidget width equals: fixedWidth
 ]
+
+{ #category : 'tests' }
+SpHorizontalBoxLayoutAdapterTest >> testEllipsizedLabelsShareTheWidthOfTheLayout [
+
+	2 timesRepeat: [
+		layout add: (SpLabelPresenter new
+			 label: self textThatNeverFits;
+			 beEllipsized;
+			 yourself) ].
+	self openInstance.
+	backendForTest layOutWindowOf: self.
+
+	layout children do: [ :label |
+		| shownText |
+		shownText := backendForTest textShownByLabel: label adapter.
+		self assert: (shownText endsWith: '...').
+		self deny: shownText equals: '...' ]
+]
+
+{ #category : 'tests' }
+SpHorizontalBoxLayoutAdapterTest >> testWrappingLabelThatDoesNotExpandIsVisible [
+
+	| label |
+	label := SpLabelPresenter new
+		         label: 'Text';
+		         beWrap;
+		         yourself.
+	layout add: label expand: false.
+	self openInstance.
+	backendForTest layOutWindowOf: self.
+
+	self assert: (backendForTest boundsOf: label adapter) area > 0
+]

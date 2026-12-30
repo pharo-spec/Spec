@@ -76,6 +76,19 @@ SpScrollableLayoutAdapterTest >> testLayoutWithChildIsNotEmpty [
 ]
 
 { #category : 'tests' }
+SpScrollableLayoutAdapterTest >> testLongLabelWrapsInTheWidthOfTheLayout [
+
+	| label |
+	label := SpLabelPresenter new
+		         label: (String new: 1000 withAll: $w) , ' ' , (String new: 1000 withAll: $w);
+		         beWrap;
+		         yourself.
+	layout child: label.
+	self openInstance.
+	self assert: label adapter numberOfLines > 2
+]
+
+{ #category : 'tests' }
 SpScrollableLayoutAdapterTest >> testRemoveChildAddedAfterOpenRemovesFromAdapter [
 
 	| element |

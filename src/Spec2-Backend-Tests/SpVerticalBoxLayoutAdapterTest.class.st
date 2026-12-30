@@ -154,6 +154,45 @@ SpVerticalBoxLayoutAdapterTest >> testAddingElementsToFixedHeightLayoutDoesNotIm
 ]
 
 { #category : 'tests' }
+SpVerticalBoxLayoutAdapterTest >> testEmptyWrappingLabelIsAsHighAsALine [
+
+	| label heightWhenEmpty |
+	label := SpLabelPresenter new
+		         beWrap;
+		         yourself.
+	layout add: label expand: false.
+	self openInstance.
+	self layOutWindow.
+	heightWhenEmpty := (backendForTest boundsOf: label adapter) height.
+
+	label label: 'Text'.
+	self layOutWindow.
+
+	self assert: heightWhenEmpty equals: (backendForTest boundsOf: label adapter) height
+]
+
+{ #category : 'tests' }
+SpVerticalBoxLayoutAdapterTest >> testNestedRowIsAsHighAsTheLinesOfItsWrappingLabel [
+	"The button is lower than the label: it must not give its height to the row."
+
+	| label row |
+	label := SpLabelPresenter new
+		         label: self textThatNeverFits;
+		         beWrap;
+		         yourself.
+	row := SpBoxLayout newLeftToRight
+		       add: label;
+		       add: SpButtonPresenter new expand: false;
+		       yourself.
+	layout add: row expand: false.
+	self openInstance.
+	self layOutWindow.
+
+	self assert: label adapter numberOfLines > 1.
+	self assert: (backendForTest boundsOf: row adapter) bottom >= (backendForTest textBottomShownByLabel: label adapter)
+]
+
+{ #category : 'tests' }
 SpVerticalBoxLayoutAdapterTest >> testWrappingLabelInNestedRowKeepsTheElementBelowNextToIt [
 	"As message dialogs lay out their icon and message: the wrapping label is in a left-to-right row, and that row does not expand."
 
