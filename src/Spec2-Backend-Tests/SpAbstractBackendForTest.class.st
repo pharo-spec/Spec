@@ -77,6 +77,20 @@ SpAbstractBackendForTest >> linesShownByLabel: anAdapter [
 ]
 
 { #category : 'accessing' }
+SpAbstractBackendForTest >> numberOfRedoableChangesOf: anAdapter [
+	"Answer how many undone changes of its text a user can redo in a text widget."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
+SpAbstractBackendForTest >> numberOfUndoableChangesOf: anAdapter [
+	"Answer how many changes of its text a user can undo in a text widget."
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing' }
 SpAbstractBackendForTest >> stylesInFirstRowOf: anAdapter [
 	"Answer a set of the styles of the first text we see in the first row of a list, a table or a tree: #bold, #italic, #strikethrough and #underline."
 

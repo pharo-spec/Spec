@@ -183,6 +183,20 @@ SpMorphicBackendForTest >> linesShownByLabel: anAdapter [
 	^ widget paragraph lines collect: [ :line | widget text string copyFrom: line first to: line last ]
 ]
 
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> numberOfRedoableChangesOf: anAdapter [
+
+	| undoManager |
+	undoManager := self undoManagerOf: anAdapter.
+	^ undoManager size - undoManager index
+]
+
+{ #category : 'accessing' }
+SpMorphicBackendForTest >> numberOfUndoableChangesOf: anAdapter [
+
+	^ (self undoManagerOf: anAdapter) index
+]
+
 { #category : 'opening' }
 SpMorphicBackendForTest >> openInstanceOf: aTest [
 
@@ -271,4 +285,10 @@ SpMorphicBackendForTest >> textsInFirstRowOf: anAdapter [
 	textMorphs := firstRow allMorphs select: [ :each | each isKindOf: StringMorph ].
 	fromLeftToRight := textMorphs sorted: [ :one :another | one left <= another left ].
 	^ fromLeftToRight collect: [ :each | self textShownBy: each ]
+]
+
+{ #category : 'private' }
+SpMorphicBackendForTest >> undoManagerOf: anAdapter [
+
+	^ anAdapter widget textArea editingState undoManager
 ]
