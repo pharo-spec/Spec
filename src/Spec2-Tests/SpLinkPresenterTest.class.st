@@ -37,6 +37,14 @@ SpLinkPresenterTest >> testLabelIsUrlByDefault [
 ]
 
 { #category : 'tests' }
+SpLinkPresenterTest >> testUrl [
+
+	self assert: presenter url isNil.
+	presenter url: 'https://pharo.org'.
+	self assert: presenter url equals: 'https://pharo.org'
+]
+
+{ #category : 'tests' }
 SpLinkPresenterTest >> testWhenActionChangedDo [
 	| count result |
 	count := 0.
@@ -60,6 +68,19 @@ SpLinkPresenterTest >> testWhenLabelChangedDo [
 			result := label ].
 	presenter label: 'Test'.
 	self assert: result equals: 'Test'.
+	self assert: count equals: 1
+]
+
+{ #category : 'tests' }
+SpLinkPresenterTest >> testWhenUrlChangedDo [
+
+	| count result |
+	count := 0.
+	presenter whenUrlChangedDo: [ :aUrl |
+		count := count + 1.
+		result := aUrl ].
+	presenter url: 'https://pharo.org'.
+	self assert: result equals: 'https://pharo.org'.
 	self assert: count equals: 1
 ]
 

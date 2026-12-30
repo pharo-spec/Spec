@@ -13,7 +13,8 @@ Class {
 	#instVars : [
 		'#label => ObservableSlot',
 		'#action => ObservableSlot',
-		'#wrap => ObservableSlot'
+		'#wrap => ObservableSlot',
+		'#url => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Widgets',
 	#package : 'Spec2-Core',
@@ -109,12 +110,20 @@ SpLinkPresenter >> performAction [
 ]
 
 { #category : 'api' }
+SpLinkPresenter >> url [
+	"Answer the url to open when link is pressed."
+
+	^ url
+]
+
+{ #category : 'api' }
 SpLinkPresenter >> url: aString [
 	"Set the url to open when link is pressed. Also, it sets action (See `SpLinkPresenter>>#action:` 
 	 to open an external browser to the url.
 	 If there is no label selected (See `SpLinkPresenter>>#label:`, it sets it to the value 
 	 of `aString`."
 
+	url := aString.
 	self action: [ WebBrowser openOn: aString ].
 	self label ifNil: [ self label: aString ]
 ]
@@ -143,7 +152,7 @@ SpLinkPresenter >> whenLabelChangedDo: aBlock [
 
 { #category : 'api - events' }
 SpLinkPresenter >> whenUrlChangedDo: aBlock [
-	"Inform when label state has changed. 
+	"Inform when url has changed. 
 	 `aBlock` has three optional arguments: 
 	 - new value
 	 - old value
