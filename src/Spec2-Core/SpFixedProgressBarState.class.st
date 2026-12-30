@@ -20,7 +20,7 @@ Class {
 	#name : 'SpFixedProgressBarState',
 	#superclass : 'SpProgressBarState',
 	#instVars : [
-		'value'
+		'#value => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Utils',
 	#package : 'Spec2-Core',

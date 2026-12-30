@@ -26,7 +26,7 @@ Class {
 	#instVars : [
 		'refreshDelay',
 		'progression',
-		'currentValue'
+		'#currentValue => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Utils',
 	#package : 'Spec2-Core',
@@ -76,4 +76,10 @@ SpProgressingProgressBarState >> refreshDelay [
 { #category : 'accessing' }
 SpProgressingProgressBarState >> refreshDelay: aDelay [
 	refreshDelay := aDelay
+]
+
+{ #category : 'api - events' }
+SpProgressingProgressBarState >> whenValueChangedDo: aBlock [
+
+	self property: #currentValue whenChangedDo: aBlock
 ]
