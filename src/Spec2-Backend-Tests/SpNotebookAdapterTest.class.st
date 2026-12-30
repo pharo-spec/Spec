@@ -112,17 +112,17 @@ SpNotebookAdapterTest >> testSelectedPage [
 { #category : 'tests' }
 SpNotebookAdapterTest >> testSelectingPageShouldAnnounceChangeEvent [
 
-	| change |
-	self adapter widget tabSelectorMorph selectedIndex: 1.
-	self adapter widget announcer
-		when: SpNotebookPageChanged
-		do: [ :ann | change := ann ]
-		for: self.
+	| selectedPage previousPage |
+	self assert: self adapter selectedPageName equals: 'Mock'.
+	presenter whenSelectedPageChangedDo: [ :newPage :oldPage |
+		selectedPage := newPage.
+		previousPage := oldPage ].
 
-	self adapter widget tabSelectorMorph selectedIndex: 2.
+	self adapter clickTab: 2.
 
-	self assert: change oldPage model title equals: 'Mock'.
-	self assert: change page model title equals: 'Mock2'
+	self assert: self adapter selectedPageName equals: 'Mock2'.
+	self assert: previousPage title equals: 'Mock'.
+	self assert: selectedPage title equals: 'Mock2'
 ]
 
 { #category : 'tests' }
@@ -139,6 +139,7 @@ SpNotebookAdapterTest >> testSelectingPageShouldAnnounceChangeEventWithNoInitial
 	presenter selectPageIndex: 1.
 	changed := false.
 	"this should trigger the page change"
-	self widget updatePageIndex: 2 oldIndex: 1.
+	self adapter clickTab: 2.
+	self assert: self adapter selectedPageName equals: 'Mock2'.
 	self assert: changed
 ]
