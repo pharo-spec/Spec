@@ -71,3 +71,48 @@ SpActionTest >> testDynamicIconNameEvaluatesBlockWithContext [
 	action context: false.
 	self assert: action dynamicIconName equals: #smallOk
 ]
+
+{ #category : 'tests' }
+SpActionTest >> testToggleButtonUpdatesLabelAndIconOnClick [
+
+	| action button |
+	action := SpAction newName: 'Reviewed' iconName: #smallOk action: [ ].
+	action
+		iconProvider: self;
+		beToggleButton;
+		dynamicName: [
+			action state
+				ifTrue: [ 'Unmark' ]
+				ifFalse: [ 'Reviewed' ] ];
+		dynamicIconName: [
+			action state
+				ifTrue: [ #smallUndo ]
+				ifFalse: [ #smallOk ] ].
+
+	button := action buildPresenter.
+	self assert: button label equals: 'Reviewed'.
+	self assert: button icon equals: (self iconNamed: #smallOk).
+
+	button click.
+	self assert: button label equals: 'Unmark'.
+	self assert: button icon equals: (self iconNamed: #smallUndo).
+
+	button click.
+	self assert: button label equals: 'Reviewed'.
+	self assert: button icon equals: (self iconNamed: #smallOk)
+]
+
+{ #category : 'tests' }
+SpActionTest >> testToolbarButtonUsesDynamicNameAndDynamicIconName [
+
+	| action button |
+	action := SpAction newName: 'Reviewed' action: [ ].
+	action
+		iconProvider: self;
+		dynamicName: [ 'Unmark' ];
+		dynamicIconName: [ #smallUndo ].
+
+	button := action buildPresenter.
+	self assert: button label equals: 'Unmark'.
+	self assert: button icon equals: (self iconNamed: #smallUndo)
+]

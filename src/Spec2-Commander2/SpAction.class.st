@@ -104,16 +104,21 @@ SpAction >> beShortcutOnly [
 SpAction >> beToggleButton [
 
 	self state: false.
-	self buildPresenterBlock: [ :specCommand | 
-		SpToolbarToggleButtonPresenter new
-			label: specCommand name;
+	self buildPresenterBlock: [ :specCommand |
+		| button |
+		button := SpToolbarToggleButtonPresenter new.
+		button
+			label: specCommand dynamicName;
 			help: specCommand description;
-			in: [ :button | 
-				specCommand hasIcon
-					ifTrue: [ button icon: specCommand icon ] ];
+			in: [ :aButton |
+				specCommand dynamicIcon ifNotNil: [ :anIcon |
+					aButton icon: anIcon ] ];
 			action: [
 				self toggleState.
-				specCommand execute ];
+				specCommand execute.
+				button
+					label: specCommand dynamicName;
+					icon: specCommand dynamicIcon ];
 			enabled: specCommand canBeExecuted;
 			yourself ]
 ]
