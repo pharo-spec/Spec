@@ -88,7 +88,14 @@ SpMorphicTreeListViewAdapter >> newDataSource [
 SpMorphicTreeListViewAdapter >> refreshList [
 
 	self widget columns ifNotEmpty: [ :columns |
-		columns first model title: self presenter headerTitle ].
+		self isShowingColumnHeaders
+			ifTrue: [
+				columns first model title: self presenter headerTitle.
+				self widget showColumnHeaders ]
+			ifFalse: [
+				columns first model title: nil.
+				self widget hideColumnHeaders ] ].
+	self widget dataSource headersByColumn removeAll.
 	self refreshTree
 ]
 
