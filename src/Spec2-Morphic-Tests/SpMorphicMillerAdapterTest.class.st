@@ -5,6 +5,12 @@ Class {
 	#package : 'Spec2-Morphic-Tests'
 }
 
+{ #category : 'accessing' }
+SpMorphicMillerAdapterTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'tests' }
 SpMorphicMillerAdapterTest >> testChildrenReturnsChildMorphs [
 

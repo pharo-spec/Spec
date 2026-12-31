@@ -1,8 +1,8 @@
 Class {
 	#name : 'SpListSelectionPresenterTest',
 	#superclass : 'SpSmokeTest',
-	#category : 'Spec2-Tests-Examples',
-	#package : 'Spec2-Tests',
+	#category : 'Spec2-Code-Tests-Examples',
+	#package : 'Spec2-Code-Tests',
 	#tag : 'Examples'
 }
 

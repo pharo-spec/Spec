@@ -49,7 +49,7 @@ SpDemoImagePresenter >> initializePresenters [
 	image2 := self newImage.
 
 	image1 image: (self iconNamed: #pharo).
-	image2 image: self currentWorld submorphs last form
+	image2 image: (self currentWorld submorphs ifEmpty: [ { self currentWorld } ]) last imageForm
 ]
 
 { #category : 'option list presenter' }

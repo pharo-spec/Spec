@@ -9,8 +9,8 @@ Class {
 		'sourceText',
 		'messages'
 	],
-	#category : 'Spec2-Examples-Demo-Other',
-	#package : 'Spec2-Examples',
+	#category : 'Spec2-Code-Examples-Demo-Other',
+	#package : 'Spec2-Code-Examples',
 	#tag : 'Demo-Other'
 }
 

@@ -4,7 +4,7 @@ This is deprecated class because the original class ListSelectionModel was renam
 Class {
 	#name : 'SpListSelectionModel',
 	#superclass : 'SpListSelectionPresenter',
-	#category : 'Spec2-Examples-Deprecated',
-	#package : 'Spec2-Examples',
+	#category : 'Spec2-Code-Examples-Deprecated',
+	#package : 'Spec2-Code-Examples',
 	#tag : 'Deprecated'
 }

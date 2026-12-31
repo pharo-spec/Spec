@@ -41,7 +41,7 @@ SpSmokeTest >> testExample [
 					'Broken class example: ' , self classToTest asString
 						,
 							'
-' , e signalerContext shortStack ]
+' , e signalerContext stackTraceString ]
 ]
 
 { #category : 'tests' }
@@ -56,5 +56,5 @@ SpSmokeTest >> testOpen [
 					'Broken class simple instance: ' , self classToTest asString
 						,
 							'
-' , e signalerContext shortStack ]
+' , e signalerContext stackTraceString ]
 ]

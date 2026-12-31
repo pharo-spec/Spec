@@ -23,6 +23,6 @@ SpDemoTest >> testSmokeTestForDemoPages [
 			do: [ :e | 
 				self fail: 'Broken demo page: ' , demoPage asString , '
 
-' , e signalerContext shortStack ] ] ensure: [ 
+' , e signalerContext stackTraceString ] ] ensure: [ 
 			window ifNotNil: [ :aWindow | aWindow close ] ] ]
 ]

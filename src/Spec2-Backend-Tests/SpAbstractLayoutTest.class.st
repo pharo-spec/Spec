@@ -18,6 +18,12 @@ SpAbstractLayoutTest class >> isAbstract [
 	^ self = SpAbstractLayoutTest
 ]
 
+{ #category : 'accessing' }
+SpAbstractLayoutTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'testing' }
 SpAbstractLayoutTest class >> testParameters [
 	^ ParametrizedTestMatrix new

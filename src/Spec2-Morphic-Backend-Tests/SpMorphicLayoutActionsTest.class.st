@@ -43,12 +43,18 @@ Class {
 { #category : 'helpers' }
 SpMorphicLayoutActionsTest >> ctrlJEvent [
 
-	^ KMDispatcherTest new
-		  eventKey: $j
-		  alt: false
-		  ctrl: true
-		  command: false
-		  shift: false
+	| ctrl |
+	ctrl := 16.
+	^ KeyboardEvent new
+		  setType: #keystroke
+		  buttons: ctrl
+		  position: 0 @ 0
+		  keyValue: $j asInteger
+		  charCode: $j asInteger
+		  hand: nil
+		  stamp: Time now;
+		  key: (KeyboardKey fromCharacter: $j);
+		  yourself
 ]
 
 { #category : 'helpers' }

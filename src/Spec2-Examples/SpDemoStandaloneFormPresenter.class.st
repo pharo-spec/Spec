@@ -155,7 +155,7 @@ SpDemoStandaloneFormPresenter >> initializePresenters [
 
 	checkboxInput := self newCheckBox state: true.
 
-	dateInput := self instantiate: SpDatePresenter.
+	dateInput := self instantiate: (self class environment at: #SpDatePresenter).
 	dateInput display: [ :item | item yyyymmdd ].
 
 	maleButton := self newRadioButton label: 'male'.

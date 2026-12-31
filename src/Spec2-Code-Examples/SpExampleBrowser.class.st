@@ -11,8 +11,8 @@ Class {
 		'runButton',
 		'browseButton'
 	],
-	#category : 'Spec2-Examples-ExampleBrowser',
-	#package : 'Spec2-Examples',
+	#category : 'Spec2-Code-Examples-ExampleBrowser',
+	#package : 'Spec2-Code-Examples',
 	#tag : 'ExampleBrowser'
 }
 

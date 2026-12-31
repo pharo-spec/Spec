@@ -11,6 +11,12 @@ Class {
 	#tag : 'Utils'
 }
 
+{ #category : 'accessing' }
+SpBaseTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'running' }
 SpBaseTest >> application [
 	self flag: #MorphicReference. 
