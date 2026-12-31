@@ -16,6 +16,11 @@ SpStubListAdapter >> buildWidget [
 ]
 
 { #category : 'factory' }
+SpStubListAdapter >> refreshWidgetHeaderTitle [
+
+]
+
+{ #category : 'factory' }
 SpStubListAdapter >> refreshWidgetList [
 
 ]
