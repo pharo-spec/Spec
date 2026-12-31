@@ -98,16 +98,17 @@ SpStyle class >> defaultStyleSheetData [
 		Geometry { #width: 150, #minHeight: 125, #hResizing: true, #vResizing: true },
 		.rows4 [ Geometry { #minHeight: 80, #height: 80 } ],
 		.rows8 [ Geometry { #minHeight: 160, #height: 160 } ] ],
-	.slider [ Geometry { #width: 150, #hResizing: true } ],
+	.slider [ Geometry { #width: 150, #minHeight: 25, #hResizing: true } ],
 	.actionBar [  
 		Container { #borderWidth: 0, #padding: 5 },
-		Geometry { #width: 150, #height: 30, #hResizing: true, #vResizing: false }
+		Geometry { #width: 150, #height: 30, #minHeight: 30, #hResizing: true, #vResizing: false }
 	],
 	.buttonBar [  
 		Container { #borderWidth: 0, #padding: 0 },
-		Geometry { #width: 150, #height: 30, #hResizing: true, #vResizing: false }
+		Geometry { #width: 150, #height: 30, #minHeight: 30, #hResizing: true, #vResizing: false }
 	],
-	.menuBar [ Geometry { #width: 150, #hResizing: true } ],
+	.menuBar [ Geometry { #width: 150, #minHeight: 25, #hResizing: true } ],
+	.statusBar [ Geometry { #minHeight: 25 } ],
 	.actionButton [
 		Geometry { #width: 70, #height: 24, #hResizing: false },
 		.showIcon [ Geometry { #width: 25 } ]

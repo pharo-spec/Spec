@@ -15,11 +15,19 @@ SpMorphicToolbarAdapter >> addModelTo: toolBarMorph [
 	toolBarMorph
 		displayMode: self presenter displayMode;
 		height: self presenter displayMode height;
+		minHeight: self presenter displayMode height;
 		setBalloonText: self presenter help.
 
 	self presenter whenItemsChangeDo: [ self updateItems: toolBarMorph ].
 
 	self updateItems: toolBarMorph
+]
+
+{ #category : 'styling' }
+SpMorphicToolbarAdapter >> applyStyle: aMorph [
+
+	super applyStyle: aMorph.
+	aMorph minHeight: (aMorph minHeight min: aMorph height)
 ]
 
 { #category : 'factory' }
