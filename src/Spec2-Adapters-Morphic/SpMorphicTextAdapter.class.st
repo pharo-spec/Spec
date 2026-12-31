@@ -94,6 +94,10 @@ SpMorphicTextAdapter >> buildWidget [
 		self setEditable: value to: newWidget ].
 	self presenter whenWrapWordChangedDo: [ :value | 
 		self setWrapWord: value to: newWidget ].
+	newWidget textArea announcer
+		when: RubSelectionChanged
+		send: #cursorPositionChanged:
+		to: self.
 	
 	^ newWidget
 ]
@@ -138,6 +142,14 @@ SpMorphicTextAdapter >> cursorPosition [
 	^ self widgetDo: [ :w |
 		w textArea selectionStart
 			ifNotNil: [ :sel | self linePositionOf: sel ] ]
+]
+
+{ #category : 'private' }
+SpMorphicTextAdapter >> cursorPositionChanged: aRubSelectionChanged [
+
+	self presenter cursorPositionChangedTo:
+		(aRubSelectionChanged textArea selectionStart
+			ifNotNil: [ :sel | self linePositionOf: sel ])
 ]
 
 { #category : 'widget API' }
