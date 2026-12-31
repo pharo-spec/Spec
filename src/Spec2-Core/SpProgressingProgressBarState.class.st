@@ -81,6 +81,8 @@ SpProgressingProgressBarState >> refreshDelay: aDelay [
 
 { #category : 'api - events' }
 SpProgressingProgressBarState >> whenValueChangedDo: aBlock [
+	"Subscribe to progression value changes.
+	Note: once the progress bar is shown, #currentValue is updated from a forked background process, so aBlock executes outside the UI process."
 
 	self property: #currentValue whenChangedDo: aBlock
 ]
