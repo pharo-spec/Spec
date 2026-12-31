@@ -107,7 +107,7 @@ SpWindowMorph >> taskbarTask [
 	^ taskbarTask
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpWindowMorph >> viewType [
 
 	^ self presenter presenter viewType
