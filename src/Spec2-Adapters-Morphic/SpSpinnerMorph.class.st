@@ -61,7 +61,10 @@ SpSpinnerMorph >> initialize [
 		vResizing: #rigid;
 		hResizing: #rigid.
 
-	self addMorph: transformationMorph
+	self
+		minWidth: transformationMorph width;
+		minHeight: transformationMorph height;
+		addMorph: transformationMorph
 ]
 
 { #category : 'initialization' }
