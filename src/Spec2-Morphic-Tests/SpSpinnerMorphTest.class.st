@@ -9,9 +9,12 @@ Class {
 SpSpinnerMorphTest >> testMinExtentRespectsSpinnerExtent [
 
 	| morph |
-	morph := SpSpinnerMorph new.
-	self assert: morph minExtent x >= morph extent x.
-	self assert: morph minExtent y >= morph extent y
+	morph := SpSpinnerMorph new
+		hResizing: #spaceFill;
+		vResizing: #spaceFill;
+		yourself.
+	self assert: morph minExtent x >= SpSpinnerMorph spinnerForm width.
+	self assert: morph minExtent y >= SpSpinnerMorph spinnerForm height
 ]
 
 { #category : 'tests' }
