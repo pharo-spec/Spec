@@ -24,9 +24,10 @@ SpWorldPresenter class >> defaultLayout [
 SpWorldPresenter class >> setUpWorld [
 
 	self currentWorld changeProportionalLayout.
-	self currentWorld submorphs do: [:e | e delete ].
- 
- 	(Smalltalk at: #PolymorphSystemSettings) 
+	self currentWorld submorphs do: [ :e | e delete ].
+	self currentWorld == super currentWorld ifFalse: [ ^ self ].
+
+	(Smalltalk at: #PolymorphSystemSettings) 
 		perform: #desktopColor: 
 		with: self currentWorld theme backgroundColor.
  	"((Smalltalk at: #UITheme) perform: #currentSettings) perform: #windowColor: with: (Color r: 0.745 g: 0.745 b: 0.745)."

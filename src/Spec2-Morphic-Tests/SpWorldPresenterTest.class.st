@@ -28,6 +28,7 @@ SpWorldPresenterTest >> setUp [
 SpWorldPresenterTest >> tearDown [
 
 	worldMorph delete.
+	SpTestWorldPresenter reset.
 	super tearDown
 ]
 
@@ -58,6 +59,26 @@ SpWorldPresenterTest >> testOpenPresenterInWorldDisplayToolbarDoesNotHidePresent
 	self
 		assert: presentersIntersection = (0 @ 0 extent: 0 @ 0)
 		description: 'toolbar should not intersect with presenter when opening in world'
+]
+
+{ #category : 'tests' }
+SpWorldPresenterTest >> testOpenPresenterInWorldDoesNotChangeGlobalImageSettings [
+
+	| originalShowTaskbar originalDesktopColor buttonPresenter |
+	originalShowTaskbar := TaskbarMorph showTaskbar.
+	originalDesktopColor := PolymorphSystemSettings desktopColor.
+	[
+		TaskbarMorph showTaskbar: true.
+		PolymorphSystemSettings desktopColor: Color red.
+
+		buttonPresenter := (application instantiate: SpButtonPresenter) label: 'test'.
+		(SpTestWorldPresenter presenter: buttonPresenter) open.
+
+		self assert: TaskbarMorph showTaskbar.
+		self assert: PolymorphSystemSettings desktopColor equals: Color red ]
+		ensure: [
+			TaskbarMorph showTaskbar: originalShowTaskbar.
+			PolymorphSystemSettings desktopColor: originalDesktopColor ]
 ]
 
 { #category : 'tests' }
