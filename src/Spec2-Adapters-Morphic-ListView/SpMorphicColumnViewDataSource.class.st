@@ -10,16 +10,18 @@ Class {
 
 { #category : 'accessing' }
 SpMorphicColumnViewDataSource >> cellColumn: column row: rowIndex [
-	| cell contentPresenter contentMorph |
+	| cell contentPresenter contentMorph element |
 
 	cell := FTCellMorph new.
+	element := self elementAt: rowIndex.
 
 	contentPresenter := column setupAction value: self model.	
 	column bindAction 
 		value: contentPresenter
-		value: (self elementAt: rowIndex).
+		value: element.
 		
 	contentMorph := contentPresenter build.
+	contentMorph setProperty: #columnItemModel toValue: element.
 
 	"register for height"
 	rowHeights at: rowIndex put: contentMorph height.

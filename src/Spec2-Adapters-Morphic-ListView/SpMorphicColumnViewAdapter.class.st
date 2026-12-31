@@ -67,6 +67,23 @@ SpMorphicColumnViewAdapter >> newDataSource [
 		yourself
 ]
 
+{ #category : 'api - selection' }
+SpMorphicColumnViewAdapter >> selectedRowPresenter [
+	| item exposedRows |
+
+	item := self presenter selectedItem.
+	item ifNil: [ ^ nil ].
+	exposedRows := self widget container submorphs
+		select: [ :each | each class = FTTableRowMorph ].
+	^ exposedRows
+		detect: [ :each |
+			| morph |
+			morph := each submorphs first submorphs last.
+			(morph valueOfProperty: #columnItemModel ifAbsent: [ nil ]) = item ]
+		ifFound: [ :aRow | aRow submorphs first submorphs last presenter ]
+		ifNone: [ nil ]
+]
+
 { #category : 'enumerating' }
 SpMorphicColumnViewAdapter >> traversePresentersDo: aBlock excluding: aSet [
 	| exposedRows |
