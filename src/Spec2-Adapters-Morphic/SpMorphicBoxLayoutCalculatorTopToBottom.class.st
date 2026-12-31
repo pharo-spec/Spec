@@ -14,7 +14,7 @@ SpMorphicBoxLayoutCalculatorTopToBottom >> calculateCellFor: aMorph [
  	| sizeX props sizeY cell |
 	
 	props := aMorph layoutProperties ifNil:[aMorph].
-	props disableTableLayout ifTrue:[ ^ self ].
+	props disableTableLayout ifTrue:[ ^ aMorph extent ].
 	
 	number := number + 1.
 	cell := LayoutCell new target: aMorph.

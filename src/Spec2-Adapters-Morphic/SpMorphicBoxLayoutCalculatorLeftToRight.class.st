@@ -14,7 +14,7 @@ SpMorphicBoxLayoutCalculatorLeftToRight >> calculateCellFor: aMorph [
  	| sizeY sizeX props cell minExtent homogeneousWidth |
 
 	props := aMorph layoutProperties ifNil: [ aMorph ].
-	props disableTableLayout ifTrue: [ ^ self ].
+	props disableTableLayout ifTrue: [ ^ aMorph extent ].
 	
 	number := number + 1.
 	cell := LayoutCell new target: aMorph.

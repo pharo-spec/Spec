@@ -21,7 +21,7 @@ SpMorphicBaseBoxLayout >> applyHorizontalHomogeneousLayout: aMorph in: aRect [
 	aMorph submorphs size = 2 ifFalse: [ 
 		self error: 'It does not looks like a spec box panel' ].
 	
-	allMorphs := aMorph submorphs flatCollect: [ :each | each submorphs ].
+	allMorphs := aMorph submorphs flatCollect: [ :each | each submorphs reject: #disableTableLayout ].
 	elementWidth := (aRect width - (self borderWidth * 2) - (self spacing * (allMorphs size - 1)) / (allMorphs size max: 1)) floor.
 
 	allMorphs do: [ :each | 
@@ -35,7 +35,7 @@ SpMorphicBaseBoxLayout >> applyVerticalHomogeneousLayout: aMorph in: aRect [
 	aMorph submorphs size = 2 ifFalse: [ 
 		self error: 'It does not looks like a spec box panel' ].
 	
-	allMorphs := aMorph submorphs flatCollect: [ :each | each submorphs ].
+	allMorphs := aMorph submorphs flatCollect: [ :each | each submorphs reject: #disableTableLayout ].
 	elementHeight := (aRect height 
 		- (self borderWidth * 2) 
 		- (self spacing * (allMorphs size - 1)) / (allMorphs size max: 1)) floor.
