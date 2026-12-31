@@ -86,8 +86,7 @@ SpMorphicTreeTableDataSource >> collapsePaths: aCollectionOfPaths [
 SpMorphicTreeTableDataSource >> expandPath: aPath [
 
 	self expandPath: aPath root: self rootItem children.
-	self tableRefresh.
-	self model selection selectPath: aPath
+	self tableRefresh
 ]
 
 { #category : 'accessing' }
