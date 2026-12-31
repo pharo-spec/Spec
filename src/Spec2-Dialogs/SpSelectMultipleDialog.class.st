@@ -152,6 +152,7 @@ SpSelectMultipleDialog >> displayIcon: aBlock [
 SpSelectMultipleDialog >> initialize [
 
 	selectedItems := OrderedCollection new.
+	display := [ :item | item asStringOrText ].
 	super initialize
 ]
 
@@ -161,7 +162,8 @@ SpSelectMultipleDialog >> initializePresenters [
 	super initializePresenters.
 	table1 := self newTable
 		          beResizable;
-		          yourself
+		          yourself.
+	self refreshTable
 ]
 
 { #category : 'accessing' }
