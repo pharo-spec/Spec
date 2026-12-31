@@ -45,9 +45,12 @@ SpMorphicBaseTextAdapter >> acceptAllowed [
 SpMorphicBaseTextAdapter >> addKeyBindingsTo: aMorph [
 
 	super addKeyBindingsTo: aMorph.
-	self 
-		bindKeyCombination: Character escape asKeyCombination 
-		toAction: [ :target :morph :event | self bubbleUpEvent: event ]
+	"The categories of a morph are searched after its direct key bindings, so an Escape shortcut of the presenter comes first."
+	aMorph attachKeymapCategory: (KMCategory new
+		addKeymapEntry: (KMKeymap
+			shortcut: Character escape asKeyCombination
+			action: [ :target :morph :event | self bubbleUpEvent: event ]);
+		yourself)
 ]
 
 { #category : 'accessing' }

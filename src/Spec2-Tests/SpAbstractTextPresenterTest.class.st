@@ -122,6 +122,47 @@ SpAbstractTextPresenterTest >> testCursorPositionIndex [
 ]
 
 { #category : 'tests' }
+SpAbstractTextPresenterTest >> testEscapeShortcutOfATextInputIsAlwaysRun [
+	"Many windows, because a wrong choice between two bindings of Escape can depend on their hashes."
+
+	| count |
+	count := 0.
+	20 timesRepeat: [
+		| textInput |
+		textInput := self classToTest new.
+		textInput addShortcutWith: [ :action | action
+			shortcutKey: Character escape asKeyCombination;
+			action: [ count := count + 1 ] ].
+		window := textInput open.
+		textInput adapter
+			keyDown: Character escape asciiValue
+			shift: false
+			meta: false
+			control: false
+			option: false.
+		window close ].
+
+	self assert: count equals: 20
+]
+
+{ #category : 'tests' }
+SpAbstractTextPresenterTest >> testEscapeWithoutShortcutClosesTheDialog [
+
+	window := presenter asDialogWindow.
+	window open.
+
+	self textInputAdapter
+		keyDown: Character escape asciiValue
+		shift: false
+		meta: false
+		control: false
+		option: false.
+
+	self deny: window isOpen.
+	self assert: window isCancelled
+]
+
+{ #category : 'tests' }
 SpAbstractTextPresenterTest >> testPlaceholderIsSet [
 
 	presenter placeholder: 'enter something...'.
