@@ -129,16 +129,6 @@ SpMenuPresenter >> defaultGroup [
 		defaultGroup ]
 ]
 
-{ #category : 'api' }
-SpMenuPresenter >> fillWith: anActionGroup [
-	"fills this menu with the actions comming from the action group"
-
-	groups removeAll.
-	SpActionMenuPresenterBuilder new
-		menuPresenter: self;
-		visit: anActionGroup
-]
-
 { #category : 'api - building' }
 SpMenuPresenter >> fromSpec: aSpec [
 	| grps subgroup |

@@ -25,19 +25,6 @@ SpMenuButtonPresenter class >> documentFactoryMethodSelector [
 	^ #newMenuButton
 ]
 
-{ #category : 'api' }
-SpMenuButtonPresenter >> fillWith: anActionGroup [ 
-	| menuPresenter |
-	
-	menuPresenter := self newMenu.
-	SpActionMenuPresenterBuilder new
-		menuPresenter: menuPresenter;
-		visit: anActionGroup.
-		
-	self menu: menuPresenter
-	
-]
-
 { #category : 'initialization' }
 SpMenuButtonPresenter >> initialize [
 

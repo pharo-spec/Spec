@@ -55,12 +55,6 @@ SpMillerPaginatorPresenter >> millerListPresenter [
 	^ millerList
 ]
 
-{ #category : 'private' }
-SpMillerPaginatorPresenter >> newPaginator [
-		
-	^ self instantiate: SpPaginatorPresenter
-]
-
 { #category : 'api' }
 SpMillerPaginatorPresenter >> pages [
 

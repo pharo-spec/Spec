@@ -17,23 +17,6 @@ Class {
 	#tag : 'Widgets-Table'
 }
 
-{ #category : 'examples' }
-SpGeneratorListModel class >> example [
-	| items generator |
-
-	items := ($a to: $z) asArray.
-	generator := Generator on: [ :g | items do: [ :each | 
-		each newLineTrace.
-		g yield: each asUppercase ] ].
-
-	SpEasyListViewPresenter new 
-		model: (self new 
-			generator: generator;
-			yourself);
-		open.
-
-]
-
 { #category : 'instance creation' }
 SpGeneratorListModel class >> on: aBlock [ 
 

@@ -165,14 +165,6 @@ SpTextPresenter >> doTextSelectAndPaste [
 ]
 
 { #category : 'private' }
-SpTextPresenter >> editionCommandsGroup [
-
-	^ SpRecursiveContextSetter 
-		visit: (self class buildEditionCommandsGroupFor: self defaultCommandsContext) 
-		toSetContext: self defaultCommandsContext
-]
-
-{ #category : 'private' }
 SpTextPresenter >> editionContextKeyBindings [
 
 	^ self editionCommandsGroup asKMCategory

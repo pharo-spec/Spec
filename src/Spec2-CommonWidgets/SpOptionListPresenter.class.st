@@ -22,11 +22,6 @@ Class {
 	#tag : 'Core'
 }
 
-{ #category : 'examples' }
-SpOptionListPresenter class >> example [
-	^ SpOptionListExample example
-]
-
 { #category : 'testing' }
 SpOptionListPresenter class >> isAbstract [
 		

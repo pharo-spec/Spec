@@ -32,15 +32,6 @@ SpTActionContainer >> actions: anActionGroup [
 ]
 
 { #category : 'api - actions' }
-SpTActionContainer >> actionsWith: aBlock [
-	| actionGroup |
-
-	actionGroup := SpActionGroup new beRoot.
-	aBlock value: actionGroup.
-	self actions: actionGroup
-]
-
-{ #category : 'api - actions' }
 SpTActionContainer >> addAction: aSpCommand [
 	"WARNING. Defining action in presenters that are not able to grab the keyboard focus 
 	 is mostly useless (because they will never have the focus to answer to). 
@@ -62,20 +53,6 @@ SpTActionContainer >> addActionGroup: aCommandGroup [
 ]
 
 { #category : 'api - actions' }
-SpTActionContainer >> addActionGroupWith: aBlock [
-	"WARNING. Defining action in presenters that are not able to grab the keyboard focus 
-	 is mostly useless (because they will never have the focus to answer to). 
-	 Shortcut actions, however, can be installed and they will be available in children 
-	 presenters when they are focused."
-	| commandGroup |
-
-	commandGroup := SpActionGroup new.	
-	commandGroup beDisplayedAsGroup.
-	aBlock value: commandGroup.
-	self actions: commandGroup
-]
-
-{ #category : 'api - actions' }
 SpTActionContainer >> addActionWith: aBlock [
 
 	self ensureActions addActionWith: aBlock
@@ -89,24 +66,6 @@ SpTActionContainer >> addShortcutWith: aBlock [
 	 presenters when they are focused."
 
 	self ensureActions addShortcutWith: aBlock
-]
-
-{ #category : 'private - actions' }
-SpTActionContainer >> ensureActions [
-
-	^ userActionGroup ifNil: [
-		userActionGroup := SpActionGroup new 
-			name: #userActionGroup;
-			beRoot ]
-]
-
-{ #category : 'private - actions' }
-SpTActionContainer >> ensureInternalActions [
-
-	^ internalActionGroup ifNil: [
-		internalActionGroup := SpActionGroup new 
-			name: #internalActionGroup;
-			beRoot ]
 ]
 
 { #category : 'initialization' }
