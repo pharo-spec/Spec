@@ -1046,7 +1046,7 @@ SpPresenter >> update [
 SpPresenter >> updatePresenter [
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 SpPresenter >> viewType [
 	
 	^ self class
