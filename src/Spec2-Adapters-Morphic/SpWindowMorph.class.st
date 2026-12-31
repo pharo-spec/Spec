@@ -106,3 +106,9 @@ SpWindowMorph >> taskbarTask [
 
 	^ taskbarTask
 ]
+
+{ #category : 'accessing' }
+SpWindowMorph >> viewType [
+
+	^ self presenter presenter viewType
+]
