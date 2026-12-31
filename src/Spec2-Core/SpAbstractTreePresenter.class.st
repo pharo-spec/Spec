@@ -687,7 +687,7 @@ SpAbstractTreePresenter >> whenSelectionChangedDo: aBlock [
 	 - old value
 	 - the announcement triggering this action"
 	
-	self selection whenChangedDo: (SpSelectionSubscription block: aBlock argument: selectionMode)
+	self selection whenChangedDo: (SpSelectionSubscription block: aBlock argumentBlock: [ selectionMode ])
 ]
 
 { #category : 'api - events' }

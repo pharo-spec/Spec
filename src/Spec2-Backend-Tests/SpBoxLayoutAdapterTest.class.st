@@ -56,6 +56,92 @@ SpBoxLayoutAdapterTest >> testLayoutCanHaveMoreThanTwoChildren [
 ]
 
 { #category : 'tests' }
+SpBoxLayoutAdapterTest >> testMovingChildToAnotherContainerAndRemovingOldContainerKeepsChildSubscribed [
+
+	| oldContainer newContainer tree |
+	tree := presenter newTree
+		roots: #( #a #b );
+		children: [ :each | #() ];
+		yourself.
+	oldContainer := SpPresenter new
+		layout: (SpBoxLayout newTopToBottom add: tree; yourself);
+		yourself.
+	newContainer := SpPresenter new
+		layout: SpBoxLayout newTopToBottom;
+		yourself.
+	layout add: oldContainer; add: newContainer.
+	self openInstance.
+
+	tree needRebuild: false.
+	newContainer layout add: tree.
+	layout remove: oldContainer.
+
+	tree selectPath: #( 2 ).
+	self assert: tree adapter widget selectedIndexes equals: #( 2 ).
+	tree roots: #( #x #y #z ).
+	self assert: tree adapter widget dataSource numberOfRows equals: 3
+]
+
+{ #category : 'tests' }
+SpBoxLayoutAdapterTest >> testSwitchingLayoutWithNeedRebuildFalseKeepsChildSubscribed [
+
+	| tree secondLayout |
+	tree := presenter newTree
+		roots: #( #a #b );
+		children: [ :each | #() ];
+		yourself.
+	layout add: tree.
+	self openInstance.
+
+	tree needRebuild: false.
+	secondLayout := SpBoxLayout newTopToBottom add: tree; yourself.
+	presenter layout: secondLayout.
+	presenter build.
+
+	tree selectPath: #( 2 ).
+	self assert: tree adapter widget selectedIndexes equals: #( 2 ).
+	tree roots: #( #x #y #z ).
+	self assert: tree adapter widget dataSource numberOfRows equals: 3
+]
+
+{ #category : 'tests' }
+SpBoxLayoutAdapterTest >> testTreeSelectionCallbackReceivesMultipleSelectionModeAfterSwitch [
+
+	| tree receivedMode |
+	tree := presenter newTree
+		roots: #( #a #b #c );
+		children: [ :each | #() ];
+		yourself.
+	receivedMode := nil.
+	tree whenSelectionChangedDo: [ :mode | receivedMode := mode ].
+	tree beMultipleSelection.
+	tree selectPaths: #( #( 1 ) #( 2 ) ).
+
+	self assert: receivedMode == tree selection.
+	self assert: receivedMode isMultipleSelection.
+	self assert: receivedMode selectedItems equals: #( #a #b )
+]
+
+{ #category : 'tests' }
+SpBoxLayoutAdapterTest >> testUpdateOnOpenPresenterKeepsChildTreeSubscribed [
+
+	| tree |
+	tree := presenter newTree
+		roots: #( #a #b );
+		children: [ :each | #() ];
+		yourself.
+	layout add: tree.
+	self openInstance.
+
+	presenter update.
+
+	tree selectPath: #( 2 ).
+	self assert: tree adapter widget selectedIndexes equals: #( 2 ).
+	tree roots: #( #x #y #z ).
+	self assert: tree adapter widget dataSource numberOfRows equals: 3
+]
+
+{ #category : 'tests' }
 SpBoxLayoutAdapterTest >> testRemoveAndReAddCompositeUnsubscribesOldLayoutAdapters [
 
 	| inner label |

@@ -176,7 +176,7 @@ SpExecutableLayout >> buildAdapterFor: aPresenter bindings: bindings [
 		
 	adapter adapterWasBuilt.
 	
-	oldAdapter ifNotNil: [ oldAdapter unsubscribe ].
+	(oldAdapter notNil and: [ oldAdapter ~~ adapter ]) ifTrue: [ oldAdapter unsubscribe ].
 
 	^ adapter
 ]

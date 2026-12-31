@@ -1,12 +1,12 @@
 "
-I wrap a subscription block for a selection mode so that firing passes the selection mode as the argument while preserving the original block's receiver for #unsubscribe:.
+I wrap a subscription block for a selection mode so that firing passes the current selection mode as the argument while preserving the original block's receiver for #unsubscribe:.
 "
 Class {
 	#name : 'SpSelectionSubscription',
 	#superclass : 'Object',
 	#instVars : [
 		'block',
-		'argument'
+		'argumentBlock'
 	],
 	#category : 'Spec2-Core-Widgets-Table',
 	#package : 'Spec2-Core',
@@ -16,16 +16,22 @@ Class {
 { #category : 'instance creation' }
 SpSelectionSubscription class >> block: aBlock argument: anObject [
 
+	^ self block: aBlock argumentBlock: [ anObject ]
+]
+
+{ #category : 'instance creation' }
+SpSelectionSubscription class >> block: aBlock argumentBlock: anArgumentBlock [
+
 	^ self new
 		block: aBlock;
-		argument: anObject;
+		argumentBlock: anArgumentBlock;
 		yourself
 ]
 
 { #category : 'accessing' }
-SpSelectionSubscription >> argument: anObject [
+SpSelectionSubscription >> argumentBlock: aBlock [
 
-	argument := anObject
+	argumentBlock := aBlock
 ]
 
 { #category : 'accessing' }
@@ -37,7 +43,7 @@ SpSelectionSubscription >> block: aBlock [
 { #category : 'evaluating' }
 SpSelectionSubscription >> cull: firstArg cull: secondArg [
 
-	^ block cull: argument
+	^ block cull: argumentBlock value
 ]
 
 { #category : 'accessing' }

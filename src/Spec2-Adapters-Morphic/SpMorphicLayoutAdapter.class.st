@@ -243,7 +243,9 @@ SpMorphicLayoutAdapter >> unsubscribe [
 					ifTrue: [ layout subpresenterOrLayoutNamed: each of: self presenter ]
 					ifFalse: [ each ].
 				(child respondsTo: #withAdapterDo:) ifTrue: [
-					child withAdapterDo: #unsubscribe ] ] ] ]
+					child withAdapterDo: [ :childAdapter |
+						(childAdapter widget notNil and: [ childAdapter widget hasOwner: self widget ])
+							ifTrue: [ childAdapter unsubscribe ] ] ] ] ] ]
 ]
 
 { #category : 'updating' }
