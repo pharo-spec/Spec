@@ -156,6 +156,14 @@ SpAbstractAdapter >> presenter [
 	^ model
 ]
 
+{ #category : 'widget API' }
+SpAbstractAdapter >> refreshWidgetDisplay [
+	"Sent when a list shows the same items in another way.
+	 By default I refresh the whole list. An adapter can override me to also keep the scroll position."
+
+	self refreshWidgetList
+]
+
 { #category : 'private' }
 SpAbstractAdapter >> replaceLayoutWith: aLayout [
 	

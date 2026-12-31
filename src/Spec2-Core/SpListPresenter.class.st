@@ -75,6 +75,20 @@ SpListPresenter >> display: aBlock [
 ]
 
 { #category : 'api' }
+SpListPresenter >> displayAlignment: aBlock [
+	"aBlock must return an instance of `SpColumnAlignment`"
+
+	super displayAlignment: aBlock.
+	self displayChanged
+]
+
+{ #category : 'private' }
+SpListPresenter >> displayChanged [
+
+	self withAdapterDo: [ :anAdapter | anAdapter refreshWidgetDisplay ]
+]
+
+{ #category : 'api' }
 SpListPresenter >> displayIcon [
 	"Return the block used to return an icon that will be displayed in the list"
 
@@ -168,8 +182,8 @@ SpListPresenter >> registerEvents [
 	self 
 		property: #autoDeselect 
 		whenChangedDo: [ :aBoolean | self changed: #autoDeselect: with: {aBoolean} ].
-	self whenDisplayChangedDo: [ 
-		self withAdapterDo: [ :anAdapter | anAdapter refreshWidgetList ] ].
+	self whenDisplayChangedDo: [ self displayChanged ].
+	self whenIconsChangedDo: [ self displayChanged ].
 	self 
 		property: #headerTitle 
 		whenChangedDo: [ 
@@ -193,6 +207,14 @@ SpListPresenter >> scrollToIndex: anIndex [
 	"Scroll the receiver to the element whose index is anIndex."
 
 	self adapter widget scrollToIndex: anIndex
+]
+
+{ #category : 'api - selection' }
+SpListPresenter >> selectionMode: aMode [
+	"The new mode starts without any selected item, so what was selected is lost."
+
+	super selectionMode: aMode.
+	self withAdapterDo: [ :anAdapter | anAdapter refreshWidgetSelection ]
 ]
 
 { #category : 'api' }
