@@ -119,12 +119,14 @@ SpPaginatorMorph >> initialize [
 
 	self class initializeSlots: self.
 	super initialize.
-	self 
+	self
 		vResizing: #shrinkWrap;
-		hResizing: #shrinkWrap.
+		hResizing: #shrinkWrap;
+		minHeight: self class defaultHeight.
 
 	self addMorphBack: (selectionMorph := self newSelectionMorph).
 	self addMorphBack: (pagesMorph := self newPagesMorph).
+	self height: self class defaultHeight.
 	
 	self numberOfPagesShown: self class defaultNumberOfPagesShown.
 	"We select the first page first"

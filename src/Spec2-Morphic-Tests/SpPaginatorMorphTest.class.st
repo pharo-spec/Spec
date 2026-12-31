@@ -30,6 +30,13 @@ SpPaginatorMorphTest >> tearDown [
 ]
 
 { #category : 'tests' }
+SpPaginatorMorphTest >> testMinExtentRespectsDefaultHeight [
+
+	self assert: morph minExtent y equals: SpPaginatorMorph defaultHeight.
+	self assert: morph height equals: SpPaginatorMorph defaultHeight
+]
+
+{ #category : 'tests' }
 SpPaginatorMorphTest >> testPageMorphBorderColorUsesPaginatorSelectionColor [
 
 	| pageMorph contentMorph |
