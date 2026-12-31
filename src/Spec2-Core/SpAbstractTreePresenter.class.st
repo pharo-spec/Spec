@@ -101,8 +101,9 @@ SpAbstractTreePresenter >> children: aBlock [
 
 { #category : 'private' }
 SpAbstractTreePresenter >> childrenFor: anObject [ 
+	"Answer an array: a path gives the index of each child, and a collection such as a Set has no indexes."
 
-	^ self children value: anObject
+	^ (self children value: anObject) asArray
 ]
 
 { #category : 'simulation' }

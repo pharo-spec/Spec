@@ -34,6 +34,32 @@ SpToolbarToggleButtonPresenterTest >> testBecomeUnselectedWhenToggledAndSelected
 ]
 
 { #category : 'tests' }
+SpToolbarToggleButtonPresenterTest >> testClickChangesTheStateBeforeTheActionRuns [
+
+	| toggleButton stateInAction |
+	stateInAction := false.
+	toggleButton := SpToolbarToggleButtonPresenter new.
+	toggleButton action: [ stateInAction := toggleButton state ].
+
+	toggleButton click.
+
+	self assert: stateInAction
+]
+
+{ #category : 'tests' }
+SpToolbarToggleButtonPresenterTest >> testClickWithoutActionTogglesTheButton [
+
+	| toggleButton |
+	toggleButton := SpToolbarToggleButtonPresenter new.
+
+	toggleButton click.
+	self assert: toggleButton isSelected.
+
+	toggleButton click.
+	self deny: toggleButton isSelected
+]
+
+{ #category : 'tests' }
 SpToolbarToggleButtonPresenterTest >> testSelectedBlockExecutedWhenBecomeSelected [
 
 	| toggleButton selectedBlockExecuted |

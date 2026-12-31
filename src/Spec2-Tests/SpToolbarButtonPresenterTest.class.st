@@ -30,3 +30,14 @@ SpToolbarButtonPresenterTest >> testClickDoesNotExecuteActionWhenButtonIsDisable
 	presenter click.
 	self assert: actionExecuted
 ]
+
+{ #category : 'tests' }
+SpToolbarButtonPresenterTest >> testExecuteWithoutActionDoesNothing [
+
+	self openInstance.
+
+	"It must not fail"
+	presenter execute.
+
+	self assert: presenter action isNil
+]

@@ -96,7 +96,7 @@ SpToolbarToggleButtonPresenter >> isSelected [
 { #category : 'private' }
 SpToolbarToggleButtonPresenter >> performAction [
 	
-	self action cull: self state
+	self execute: self state not
 ]
 
 { #category : 'private' }

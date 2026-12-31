@@ -161,6 +161,17 @@ SpAbstractTreePresenterTest >> testExpandAtPathExpandsTheNode [
 ]
 
 { #category : 'tests' }
+SpAbstractTreePresenterTest >> testExpandPathWhenChildrenAreASet [
+
+	presenter children: [ :aNumber | aNumber < 100 ifTrue: [ { (aNumber * 10). (aNumber * 10 + 1) } asSet ] ifFalse: [ Set new ] ].
+	self openInstance.
+
+	presenter expandPath: #( 1 2 ).
+
+	self assert: (presenter isExpanded: #( 1 2 ))
+]
+
+{ #category : 'tests' }
 SpAbstractTreePresenterTest >> testExpandPaths [
 
 	self openInstance.
@@ -275,6 +286,30 @@ SpAbstractTreePresenterTest >> testSelectAll [
 			   373 374 375 376 377 378 379 380 38 380 381 382 383 384 385 386
 			   387 388 389 390 39 390 391 392 393 394 395 396 397 398 399 400
 			   40 400 401 402 403 404 405 406 407 408 409 410 )
+]
+
+{ #category : 'tests' }
+SpAbstractTreePresenterTest >> testSelectItemWhenChildrenAreASet [
+
+	presenter children: [ :aNumber | aNumber < 100 ifTrue: [ { (aNumber * 10). (aNumber * 10 + 1) } asSet ] ifFalse: [ Set new ] ].
+	presenter selectItem: 101.
+	self assert: presenter selectedItem equals: 101.
+
+	self openInstance.
+	self assert: presenter selectedItem equals: 101
+]
+
+{ #category : 'tests' }
+SpAbstractTreePresenterTest >> testSelectPathWhenChildrenAreASet [
+
+	| children |
+	children := #( apple pear plum ) asSet.
+	presenter children: [ :item | item = 1 ifTrue: [ children ] ifFalse: [ #(  ) ] ].
+	self openInstance.
+
+	children asArray withIndexDo: [ :child :index |
+		presenter selectPath: { 1. index }.
+		self assert: presenter selectedItem equals: child ]
 ]
 
 { #category : 'tests' }
