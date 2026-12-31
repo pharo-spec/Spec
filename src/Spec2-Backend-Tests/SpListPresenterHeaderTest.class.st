@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpListPresenterHeaderTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#category : 'Spec2-Backend-Tests-Base',
 	#package : 'Spec2-Backend-Tests',
 	#tag : 'Base'

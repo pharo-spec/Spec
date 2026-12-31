@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpApplicationWithLocaleTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#category : 'Spec2-Morphic-Backend-Tests-Localization',
 	#package : 'Spec2-Morphic-Backend-Tests',
 	#tag : 'Localization'

@@ -3,7 +3,7 @@ A SpecAbstractWidgetLayoutTest is a test class for testing the behavior of SpecA
 "
 Class {
 	#name : 'SpAbstractWidgetLayoutTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#category : 'Spec2-Tests-Layout',
 	#package : 'Spec2-Tests',
 	#tag : 'Layout'

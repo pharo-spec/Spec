@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpMorphicPanedLayoutTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'instance'
 	],
