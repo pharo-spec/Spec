@@ -21,6 +21,45 @@ SpTreePresenterTest >> selectedPathAfterOpening: aTree [
 ]
 
 { #category : 'tests' }
+SpTreePresenterTest >> testExpandAllPreservesSelectedNestedPath [
+
+	| tree openedWindow |
+	tree := self treeExpandingRoots: true.
+	openedWindow := tree open.
+	[
+		tree selectPath: #( 1 2 ).
+		tree expandAll.
+		self assert: tree selection selectedPath equals: #( 1 2 ) ]
+		ensure: [ openedWindow close ]
+]
+
+{ #category : 'tests' }
+SpTreePresenterTest >> testExpandPathOnAlreadyExpandedRowPreservesSelectedNestedPath [
+
+	| tree openedWindow |
+	tree := self treeExpandingRoots: true.
+	openedWindow := tree open.
+	[
+		tree selectPath: #( 1 2 ).
+		tree expandPath: #( 1 ).
+		self assert: tree selection selectedPath equals: #( 1 2 ) ]
+		ensure: [ openedWindow close ]
+]
+
+{ #category : 'tests' }
+SpTreePresenterTest >> testExpandPathsPreservesSelectedNestedPath [
+
+	| tree openedWindow |
+	tree := self treeExpandingRoots: true.
+	openedWindow := tree open.
+	[
+		tree selectPath: #( 1 2 ).
+		tree expandPaths: #( #( 1 ) ).
+		self assert: tree selection selectedPath equals: #( 1 2 ) ]
+		ensure: [ openedWindow close ]
+]
+
+{ #category : 'tests' }
 SpTreePresenterTest >> testNestedPathSelectedBeforeOpeningACollapsedTreeIsKept [
 
 	| tree |

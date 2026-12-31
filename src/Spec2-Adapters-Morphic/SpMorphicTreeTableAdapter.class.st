@@ -213,16 +213,15 @@ SpMorphicTreeTableAdapter >> ensureAtLeastOneColumnIn: tableMorph [
 { #category : 'accessing' }
 SpMorphicTreeTableAdapter >> expandAll [
 
-	self suspendSelectionEventsDuring: [
-		widget dataSource expandAll.
-		self presenter selection isEmpty ifFalse: [
-			self updateSelectionOf: widget ] ]
+	self expandPreservingSelectionDuring: [
+		widget dataSource expandAll ]
 ]
 
 { #category : 'accessing' }
-SpMorphicTreeTableAdapter >> expandPath: anArray [  
+SpMorphicTreeTableAdapter >> expandPath: anArray [
 
-	widget dataSource expandPath: anArray
+	self expandPreservingSelectionDuring: [
+		widget dataSource expandPath: anArray ]
 ]
 
 { #category : 'accessing' }
@@ -231,23 +230,28 @@ SpMorphicTreeTableAdapter >> expandPaths: aCollectionOfPaths [
 
 	| expandedItems |
 	expandedItems := (aCollectionOfPaths collect: [ :each | (widget dataSource itemAtPath: each) ifNotNil: [ :item | item data ] ]) reject: [ :each | each isNil ].
-	self suspendSelectionEventsDuring: [
-		widget dataSource expandPaths: aCollectionOfPaths.
-		self presenter selection isEmpty ifFalse: [
-			self updateSelectionOf: widget ] ].
+	self expandPreservingSelectionDuring: [
+		widget dataSource expandPaths: aCollectionOfPaths ].
 	self presenter announce: (SpTreeExpansionChanged new
 			 expanded: true;
 			 items: expandedItems;
 			 yourself)
 ]
 
+{ #category : 'private' }
+SpMorphicTreeTableAdapter >> expandPreservingSelectionDuring: aBlock [
+
+	self suspendSelectionEventsDuring: [
+		aBlock value.
+		self presenter selection isEmpty ifFalse: [
+			self updateSelectionOf: widget ] ]
+]
+
 { #category : 'accessing' }
 SpMorphicTreeTableAdapter >> expandRoots [
 
-	self suspendSelectionEventsDuring: [
-		widget dataSource expandRoots.
-		self presenter selection isEmpty ifFalse: [
-			self updateSelectionOf: widget ] ]
+	self expandPreservingSelectionDuring: [
+		widget dataSource expandRoots ]
 ]
 
 { #category : 'testing' }
