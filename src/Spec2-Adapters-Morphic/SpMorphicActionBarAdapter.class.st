@@ -52,10 +52,7 @@ SpMorphicActionBarAdapter >> buildWidget [
 	
 	"Using a toolbar morph because is more or less the same, it just change 
 	 the kind of elements it can have inside (which are just buttons)"
-	panelMorph := SpToolbarMorph new
-		height: self class defaultHeight;
-		minHeight: self class defaultHeight;
-		yourself.
+	panelMorph := SpToolbarMorph new.
 	self addModelTo: panelMorph.
 	
 	^ panelMorph

@@ -23,6 +23,13 @@ SpMorphicToolbarAdapter >> addModelTo: toolBarMorph [
 	self updateItems: toolBarMorph
 ]
 
+{ #category : 'styling' }
+SpMorphicToolbarAdapter >> applyStyle: aMorph [
+
+	super applyStyle: aMorph.
+	aMorph minHeight: (aMorph minHeight min: aMorph height)
+]
+
 { #category : 'factory' }
 SpMorphicToolbarAdapter >> buildWidget [
 

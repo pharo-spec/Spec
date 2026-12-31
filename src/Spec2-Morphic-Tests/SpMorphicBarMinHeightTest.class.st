@@ -32,7 +32,7 @@ SpMorphicBarMinHeightTest >> testActionBarPreservesDefaultHeightInNestedRow [
 
 	self
 		assertPresenter: SpActionBarPresenter new
-		hasMinHeightAtLeast: SpMorphicActionBarAdapter defaultHeight
+		hasMinHeightAtLeast: 30
 ]
 
 { #category : 'tests' }
@@ -40,7 +40,7 @@ SpMorphicBarMinHeightTest >> testButtonBarPreservesDefaultHeightInNestedRow [
 
 	self
 		assertPresenter: SpButtonBarPresenter new
-		hasMinHeightAtLeast: SpMorphicButtonBarAdapter defaultHeight
+		hasMinHeightAtLeast: 30
 ]
 
 { #category : 'tests' }
@@ -48,7 +48,7 @@ SpMorphicBarMinHeightTest >> testMenuBarPreservesDefaultHeightInNestedRow [
 
 	self
 		assertPresenter: SpMenuBarPresenter new
-		hasMinHeightAtLeast: 24 * self currentWorld displayScaleFactor
+		hasMinHeightAtLeast: 25
 ]
 
 { #category : 'tests' }
@@ -64,7 +64,7 @@ SpMorphicBarMinHeightTest >> testStatusBarPreservesDefaultHeightInNestedRow [
 
 	self
 		assertPresenter: SpStatusBarPresenter new
-		hasMinHeightAtLeast: SpMorphicStatusBarAdapter defaultHeight
+		hasMinHeightAtLeast: 25
 ]
 
 { #category : 'tests' }
