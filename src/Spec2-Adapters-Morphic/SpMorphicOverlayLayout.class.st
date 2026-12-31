@@ -100,3 +100,20 @@ SpMorphicOverlayLayout >> layoutOverlay: overlayMorph in: layoutBounds [
 	newBounds := (layoutBounds origin + (x@y)) extent: newExtent.		
 	overlayMorph bounds: newBounds
 ]
+
+{ #category : 'layout' }
+SpMorphicOverlayLayout >> minExtentOf: aMorph in: newBounds [
+	"Answer the minimal extent of visible children in the directions where aMorph shrink wraps (for example a non expanded overlay layout in a vertical box layout), and 0 in the others so children that report their current bounds as minExtent do not prevent aMorph from shrinking in spaceFill directions."
+
+	| min |
+	(aMorph hResizing = #shrinkWrap or: [ aMorph vResizing = #shrinkWrap ])
+		ifFalse: [ ^ 0 @ 0 ].
+
+	min := 0 @ 0.
+	aMorph submorphsDo: [ :eachMorph |
+		eachMorph visible ifTrue: [
+			min := min max: eachMorph minExtent ] ].
+
+	^ (aMorph hResizing = #shrinkWrap ifTrue: [ min x ] ifFalse: [ 0 ])
+		@ (aMorph vResizing = #shrinkWrap ifTrue: [ min y ] ifFalse: [ 0 ])
+]
