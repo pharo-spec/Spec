@@ -128,6 +128,7 @@ SpStyle class >> defaultStyleSheetData [
 		.lines4 [ Geometry { #minHeight: 80, #height: 80 } ],
 		.lines8 [ Geometry { #minHeight: 160, #height: 160 } ] ],
 	.textInputField [ Geometry { #height: 24, #minHeight: 24 } ],
+	.searchInputField [ Geometry { #height: 24, #minHeight: 24 } ],
 	.textSearchField [ Geometry { #height: 24, #minHeight: 24 } ],
 	.textDisabled [ Draw { #backgroundColor: EnvironmentColor(#window) } ],
 	.code [ Font { #name: EnvironmentFont(#code) } ], 
