@@ -53,3 +53,14 @@ SpTextInputFieldAdapterTest >> testPresenterTextIsSetInWidget [
 	presenter text: 'something'.
 	self assert: self adapter getText equals: 'something'
 ]
+
+{ #category : 'tests' }
+SpTextInputFieldAdapterTest >> testTakeKeyboardFocusWithoutSelectingDoesNotSelectText [
+
+	presenter text: 'hello'.
+	self openInstance.
+
+	presenter takeKeyboardFocusWithoutSelecting.
+
+	self assert: presenter adapter selectionInterval isEmpty
+]
