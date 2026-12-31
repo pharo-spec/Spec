@@ -10,14 +10,23 @@ BaselineOfSpecCore >> baseline: spec [
 	<baseline>
 	
 	spec for: #common do: [ 
+		"Projects of Pharo. Named without a repository, they come from the Pharo version"
+		spec
+			baseline: 'Commander2' with: [ spec loads: #('ui') ];
+			baseline: 'MorphicDesktop';
+			baseline: 'MorphicWidgets';
+			baseline: 'NewValueHolder' with: [ spec loads: #('core') ];
+			baseline: 'Refactoring' with: [ spec loads: #('Core') ];
+			baseline: 'Slot' with: [ spec loads: #('core') ];
+			baseline: 'SUnit' with: [ spec loads: #('Core') ].
 		spec
 			"Core"
-			package: 'Spec2-Layout';
-			package: 'Spec2-Core' with: [ spec requires: #('Spec2-Layout') ];
+			package: 'Spec2-Layout' with: [ spec requires: #('Commander2' 'MorphicDesktop' 'MorphicWidgets' 'NewValueHolder' 'Slot') ];
+			package: 'Spec2-Core' with: [ spec requires: #('Spec2-Layout' 'Spec2-Commands') ];
 			package: 'Spec2-Dialogs' with: [ spec requires: #('Spec2-Core') ];
-			package: 'Spec2-Dialogs-Tests' with: [ spec requires: #('Spec2-Dialogs') ];
+			package: 'Spec2-Dialogs-Tests' with: [ spec requires: #('Spec2-Dialogs' 'Spec2-Tests') ];
 			package: 'Spec2-CommandLine' with: [ spec requires: #('Spec2-Core') ];
-			package: 'Spec2-Commands';
+			package: 'Spec2-Commands' with: [ spec requires: #('Commander2') ];
 			package: 'Spec2-Transmission' with: [ spec requires: #('Spec2-Core') ];
 			package: 'Spec2-Interactions' with: [ spec requires: #('Spec2-Core') ];
 			package: 'Spec2-Commander2' with: [ spec requires: #('Spec2-Core' 'Spec2-Interactions') ];
@@ -32,13 +41,14 @@ BaselineOfSpecCore >> baseline: spec [
 			package: 'Spec2-CommonWidgets-Tests' with: [ spec requires: #('Spec2-CommonWidgets' 'Spec2-Tests') ];
 			"Tests"			
 			package: 'Spec2-Adapters-Stub' with: [ spec requires: #('Spec2-Core') ];
-			package: 'Spec2-Commander2-Tests' with: [ spec requires: #('Spec2-Commander2') ];
-			package: 'Spec2-Tests' with: [ spec requires: #('Spec2-Core' 'Spec2-Examples' 'Spec2-Dialogs-Tests') ];
+			package: 'Spec2-Commander2-Tests' with: [ spec requires: #('Spec2-Commander2' 'Spec2-Tests') ];
+			package: 'Spec2-Tests' with: [ spec requires: #('Spec2-Core' 'Spec2-Examples') ];
 			package: 'Spec2-ListView-Tests' with: [ spec requires: #('Spec2-ListView' 'Spec2-Tests') ];
-			package: 'Spec2-Code-Tests' with: [ spec requires: #('Spec2-Tests' 'Spec2-Code') ];
+			package: 'Spec2-Code-Tests' with: [ spec requires: #('Spec2-Tests' 'Spec2-Code' 'Spec2-Code-Examples') ];
 			package: 'Spec2-Code-Diff-Tests' with: [ spec requires: #('Spec2-Tests' 'Spec2-Code-Diff') ];
 			"Examples"
-			package: 'Spec2-Examples' with: [ spec requires: #('Spec2-CommonWidgets') ];
+			package: 'Spec2-Examples' with: [ spec requires: #('Spec2-CommonWidgets' 'Refactoring') ];
+			package: 'Spec2-Code-Examples' with: [ spec requires: #('Spec2-Code' 'Spec2-Examples') ];
 			package: 'Spec2-Commander2-ContactBook' with: [ spec requires: #('Spec2-Commander2') ];
 			package: 'Spec2-Commander2-ContactBook-Extensions' with: [ spec requires: #('Spec2-Commander2-ContactBook') ]
 	].
@@ -54,13 +64,13 @@ BaselineOfSpecCore >> baseline: spec [
 		'Spec2-ListView'  
 		'Spec2-Interactions' 
 		'Spec2-Commander2' ).
-	spec group: 'Code' with: #('Core' 'Spec2-Code-Commands' 'Spec2-Code' 'Spec2-Code-Diff').
+	spec group: 'Code' with: #('Core' 'Spec2-Code-Commands' 'Spec2-Code' 'Spec2-Code-Diff' 'Spec2-Code-Examples').
 	spec group: 'CodeTests' with: #('Spec2-Code-Tests' 'Spec2-Code-Diff-Tests').
 	spec group: 'Support' with: #('Core' 'Spec2-Examples').
-	spec group: 'Tests' with: #('Core' 'Spec2-Tests' 'Spec2-Commander2-Tests' 'Spec2-ListView-Tests').
+	spec group: 'Tests' with: #('Core' 'Spec2-Tests' 'Spec2-Dialogs-Tests' 'Spec2-Commander2-Tests' 'Spec2-ListView-Tests').
 	spec group: 'SupportTests' with: #('Support').
 	spec group: 'Base' with: #('Core' 'Support').
-	spec group: 'BaseTests' with: #('Spec2-Tests' 'SupportTests').
+	spec group: 'BaseTests' with: #('Spec2-Tests' 'Spec2-Dialogs-Tests' 'SupportTests').
 	
 	spec group: 'default' with: #('Base' 'BaseTests' 'Code' 'CodeTests').
 ]

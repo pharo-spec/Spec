@@ -14,19 +14,29 @@ BaselineOfSpec2 >> baseline: spec [
 		self specCore: spec.
 		self specCoreCode: spec.
 	
+		"Projects of Pharo. Named without a repository, they come from the Pharo version"
+		spec
+			baseline: 'Athens' with: [ spec loads: #('Cairo-core') ];
+			baseline: 'AthensMorphic' with: [ spec loads: #('Core') ];
+			baseline: 'Fuel' with: [ spec loads: #('Core') ];
+			baseline: 'MorphicWidgets' with: [ spec loads: #('default' 'Tool-Diff' 'Morphic-Testing-Support') ];
+			baseline: 'Shout' with: [ spec loads: #('Core') ];
+			baseline: 'StonExtensions' with: [ spec loads: #('Core') ];
+			baseline: 'Traits' with: [ spec loads: #('core-traits') ].
+
 		spec
 			"Core"
-			package: 'Spec2-Adapters-Morphic' with: [ spec requires: #('SpecCore') ];
+			package: 'Spec2-Adapters-Morphic' with: [ spec requires: #('SpecCore' 'Athens' 'AthensMorphic' 'MorphicWidgets' 'StonExtensions' 'Traits') ];
 			package: 'Spec2-Adapters-Morphic-ListView' with: [ spec requires: #('SpecCore' 'Spec2-Adapters-Morphic') ];
 			package: 'Spec2-Code-Morphic' with: [ spec requires: #('Spec2-Adapters-Morphic') ];
 			package: 'Spec2-Code-Diff-Morphic' with: [ spec requires: #('Spec2-Adapters-Morphic') ];
 			package: 'Spec2-Morphic' with: [ spec requires: #('Spec2-Adapters-Morphic') ];
 			"Tests"
 			package: 'Spec2-Morphic-Examples' with: [ spec requires: #('Spec2-Morphic') ];
-			package: 'Spec2-Backend-Tests' with: [ spec requires: #('SpecCore' 'Spec2-Adapters-Morphic') ];
+			package: 'Spec2-Backend-Tests' with: [ spec requires: #('SpecCore' 'Spec2-Adapters-Morphic' 'Shout') ];
 			package: 'Spec2-Morphic-Backend-Tests' with: [ spec requires: #('Spec2-Adapters-Morphic' 'Spec2-Backend-Tests') ];
-			package: 'Spec2-Adapters-Morphic-Tests' with: [ spec requires: #('Spec2-Backend-Tests') ];
-			package: 'Spec2-Morphic-Tests' with: [ spec requires: #('Spec2-Morphic' 'Spec2-Backend-Tests') ];
+			package: 'Spec2-Adapters-Morphic-Tests' with: [ spec requires: #('Spec2-Backend-Tests' 'Fuel') ];
+			package: 'Spec2-Morphic-Tests' with: [ spec requires: #('Spec2-Morphic' 'Spec2-Morphic-Examples' 'Spec2-Backend-Tests') ];
 			package: 'Spec2-Code-Backend-Tests' with: [ spec requires: #('Spec2-Backend-Tests') ];
 			"alexandrie"
 			package: 'Spec2-Alexandrie' with: [ spec requires: #('SpecCore') ];
