@@ -37,7 +37,7 @@ jobs:
       # The projects of Pharo named in the baselines come from the commit of the image
       - name: Load Spec
         working-directory: iso
-        run: ./pharo iso.image metacello install --strict --signalErrorOnWarning tonel://../src Spec2 --groups Tests
+        run: ./pharo iso.image metacello install --strict --signalErrorOnWarning tonel://../src Spec2 --groups Tests,CodeTests
       - name: Run Tests
         working-directory: iso
         run: ./pharo iso.image test --junit-xml-output --deprecations-as-errors --fail-on-failure --stage-name Spec-ISO 'Spec2-.*'
