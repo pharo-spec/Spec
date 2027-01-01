@@ -5,12 +5,6 @@ Class {
 	#package : 'Spec2-Adapters-Morphic-Tests'
 }
 
-{ #category : 'accessing' }
-SpWindowSimulateOpenModalTest class >> resources [
-
-	^ { SpWorldResource }
-]
-
 { #category : 'tests' }
 SpWindowSimulateOpenModalTest >> testSimulateSimpleOpenModal [
 	| dialog presenter |

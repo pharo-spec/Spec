@@ -5,12 +5,6 @@ Class {
 	#package : 'Spec2-Morphic-Tests'
 }
 
-{ #category : 'accessing' }
-SpMorphicSearchInputFieldAdapterTest class >> resources [
-
-	^ { SpWorldResource }
-]
-
 { #category : 'tests' }
 SpMorphicSearchInputFieldAdapterTest >> testSearchInputFieldDoesNotCollapseInNestedHorizontalRow [
 

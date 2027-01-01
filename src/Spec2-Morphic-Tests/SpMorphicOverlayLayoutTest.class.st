@@ -5,12 +5,6 @@ Class {
 	#package : 'Spec2-Morphic-Tests'
 }
 
-{ #category : 'accessing' }
-SpMorphicOverlayLayoutTest class >> resources [
-
-	^ { SpWorldResource }
-]
-
 { #category : 'tests' }
 SpMorphicOverlayLayoutTest >> testMinExtentOfInRespectsShrinkWrapDirections [
 
