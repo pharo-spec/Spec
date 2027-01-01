@@ -33,12 +33,20 @@ SpStubWindowAdapter >> buildWidget [
 	^ SpStubWindowView new
 ]
 
+{ #category : 'protocol' }
+SpStubWindowAdapter >> centeredRelativeTo: aWindowPresenter [
+]
+
 { #category : 'factory' }
 SpStubWindowAdapter >> close [
 ]
 
 { #category : 'factory' }
 SpStubWindowAdapter >> delete [
+]
+
+{ #category : 'protocol' }
+SpStubWindowAdapter >> moveTo: aPoint [
 ]
 
 { #category : 'factory' }
@@ -51,6 +59,10 @@ SpStubWindowAdapter >> open [
 SpStubWindowAdapter >> openWithDeferredAction: aBlock [
 
 	self presenter windowIsOpened
+]
+
+{ #category : 'protocol' }
+SpStubWindowAdapter >> resize: aPoint [
 ]
 
 { #category : 'factory' }
