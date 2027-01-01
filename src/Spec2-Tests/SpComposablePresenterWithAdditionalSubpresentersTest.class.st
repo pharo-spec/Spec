@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpComposablePresenterWithAdditionalSubpresentersTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'application'
 	],

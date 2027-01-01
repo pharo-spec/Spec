@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpMorphicOverlayLayoutTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#category : 'Spec2-Morphic-Tests',
 	#package : 'Spec2-Morphic-Tests'
 }

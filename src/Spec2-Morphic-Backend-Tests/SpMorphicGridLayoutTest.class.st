@@ -1,6 +1,6 @@
 Class {
 	#name : 'SpMorphicGridLayoutTest',
-	#superclass : 'TestCase',
+	#superclass : 'SpBaseTest',
 	#instVars : [
 		'label1',
 		'morph1',
