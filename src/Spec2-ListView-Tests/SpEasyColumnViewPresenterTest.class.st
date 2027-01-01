@@ -33,6 +33,18 @@ SpEasyColumnViewPresenterTest >> testEasyColumnViewAnswersItsColumns [
 	self assert: (presenter columns collect: [ :each | each title ] as: Array) equals: #( 'Name' )
 ]
 
+{ #category : 'tests' }
+SpEasyColumnViewPresenterTest >> testSelectFirstSelectsTheItemStartingWithTheText [
+
+	presenter
+		enableSearch;
+		items: #( 'one' 'two' 'three' ).
+
+	presenter selectFirst: 'th'.
+
+	self assert: presenter selectedItem equals: 'three'
+]
+
 { #category : 'tests - smoke' }
 SpEasyColumnViewPresenterTest >> testSetSortingBlockBeforeItems [
 
