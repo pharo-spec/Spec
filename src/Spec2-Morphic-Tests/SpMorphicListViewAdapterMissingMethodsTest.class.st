@@ -8,7 +8,7 @@ Class {
 { #category : 'tests' }
 SpMorphicListViewAdapterMissingMethodsTest >> testColumnViewSelectedRowPresenterReturnsSelectedPresenter [
 
-	| columnView window rowPresenter |
+	| columnView widget rowPresenter |
 	columnView := SpColumnViewPresenter new
 		addColumn: (SpColumnViewColumn new
 			title: 'Col';
@@ -18,50 +18,47 @@ SpMorphicListViewAdapterMissingMethodsTest >> testColumnViewSelectedRowPresenter
 		items: #('one' 'two');
 		yourself.
 
-	window := columnView open.
-	[
-		window adapter widget imageForm.
-		columnView selectIndex: 2.
-		rowPresenter := columnView selectedRowPresenter.
-		self assert: rowPresenter isNotNil.
-		self assert: rowPresenter label equals: 'two' ]
-		ensure: [ window close ]
+	widget := columnView build.
+	widget extent: 300 @ 200.
+	widget imageForm.
+	columnView selectIndex: 2.
+	rowPresenter := columnView selectedRowPresenter.
+	self assert: rowPresenter isNotNil.
+	self assert: rowPresenter label equals: 'two'
 ]
 
 { #category : 'tests' }
 SpMorphicListViewAdapterMissingMethodsTest >> testTreeListViewHeaderTitleChangeUpdatesDrawnHeaderAndVisibility [
 
-	| treeListView window widget headerRow |
+	| treeListView widget headerRow |
 	treeListView := SpTreeListViewPresenter new
 		roots: #('a' 'b');
 		children: [ :x | #() ];
 		yourself.
 
-	window := treeListView open.
-	[
-		widget := treeListView adapter widget.
-		window adapter widget imageForm.
-		self deny: widget isShowColumnHeaders.
-		self assert: (widget container submorphs noneSatisfy: [ :m | m class = FTTableHeaderRowMorph ]).
+	widget := treeListView build.
+	widget extent: 300 @ 200.
+	widget imageForm.
+	self deny: widget isShowColumnHeaders.
+	self assert: (widget container submorphs noneSatisfy: [ :m | m class = FTTableHeaderRowMorph ]).
 
-		"Setting a title after opening shows the header with the drawn title"
-		treeListView headerTitle: 'Old'.
-		window adapter widget imageForm.
-		self assert: widget isShowColumnHeaders.
-		headerRow := widget container submorphs detect: [ :m | m class = FTTableHeaderRowMorph ].
-		self assert: (headerRow submorphs first submorphs first contents) equals: 'Old'.
+	"Setting a title after building shows the header with the drawn title"
+	treeListView headerTitle: 'Old'.
+	widget imageForm.
+	self assert: widget isShowColumnHeaders.
+	headerRow := widget container submorphs detect: [ :m | m class = FTTableHeaderRowMorph ].
+	self assert: (headerRow submorphs first submorphs first contents) equals: 'Old'.
 
-		"Updating the title redraws the header with the new title"
-		treeListView headerTitle: 'New'.
-		window adapter widget imageForm.
-		self assert: widget isShowColumnHeaders.
-		headerRow := widget container submorphs detect: [ :m | m class = FTTableHeaderRowMorph ].
-		self assert: (headerRow submorphs first submorphs first contents) equals: 'New'.
+	"Updating the title redraws the header with the new title"
+	treeListView headerTitle: 'New'.
+	widget imageForm.
+	self assert: widget isShowColumnHeaders.
+	headerRow := widget container submorphs detect: [ :m | m class = FTTableHeaderRowMorph ].
+	self assert: (headerRow submorphs first submorphs first contents) equals: 'New'.
 
-		"Setting the title to nil hides the header again"
-		treeListView headerTitle: nil.
-		window adapter widget imageForm.
-		self deny: widget isShowColumnHeaders.
-		self assert: (widget container submorphs noneSatisfy: [ :m | m class = FTTableHeaderRowMorph ]) ]
-		ensure: [ window close ]
+	"Setting the title to nil hides the header again"
+	treeListView headerTitle: nil.
+	widget imageForm.
+	self deny: widget isShowColumnHeaders.
+	self assert: (widget container submorphs noneSatisfy: [ :m | m class = FTTableHeaderRowMorph ])
 ]
