@@ -135,7 +135,7 @@ SpInformUserDialog >> message: aString [
 { #category : 'initialization' }
 SpInformUserDialog >> reset [
 
-	self label: ''.
+	self message: ''.
 	
 ]
 

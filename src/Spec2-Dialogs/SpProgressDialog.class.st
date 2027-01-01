@@ -26,7 +26,7 @@ SpProgressDialog class >> exampleInformUserDuring [
 		informUserDuring: [ :bar | 
 			1 to: 10 do: [ :index | 
 				bar 
-					label: ('Step {1}...' format: { index });
+					message: ('Step {1}...' format: { index });
 					progressPercent: index * 10.
 				1 second wait ] ]
 ]
@@ -117,7 +117,7 @@ SpProgressDialog >> progressPercent: aNumber [
 { #category : 'initialization' }
 SpProgressDialog >> reset [
 
-	self label: ''.
+	self message: ''.
 	self max: 1.0.
 	self progress: 0.0.
 	
