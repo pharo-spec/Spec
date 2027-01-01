@@ -48,6 +48,21 @@ SpMorphicLinkAdapterTest >> testBeWrapKeepsTheKeyboardFocus [
 ]
 
 { #category : 'tests' }
+SpMorphicLinkAdapterTest >> testTheMouseKeepsTheColorOfADisabledLink [
+
+	| widget |
+	link enabled: false.
+	widget := link adapter widget.
+
+	widget mouseEnter: MouseMoveEvent new.
+	self assert: widget color equals: link adapter theme disabledTextColor.
+	link adapter clicked.
+	self assert: widget color equals: link adapter theme disabledTextColor.
+	widget mouseLeave: MouseMoveEvent new.
+	self assert: widget color equals: link adapter theme disabledTextColor
+]
+
+{ #category : 'tests' }
 SpMorphicLinkAdapterTest >> testTypingDoesNotEditAWrappingLink [
 
 	link beWrap.
