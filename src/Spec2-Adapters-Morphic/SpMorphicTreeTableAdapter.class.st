@@ -323,6 +323,12 @@ SpMorphicTreeTableAdapter >> refreshTree [
 	self widget refresh
 ]
 
+{ #category : 'widget API' }
+SpMorphicTreeTableAdapter >> refreshWidgetSelection [
+
+	self updateSelectionOf: self widget
+]
+
 { #category : 'factory' }
 SpMorphicTreeTableAdapter >> registerColumnsChangedEventTo: tableMorph [
 	

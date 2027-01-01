@@ -112,3 +112,19 @@ SpDropListAdapterTest >> testSettingNilResetsSelection [
 	self assert: self presenter selectedItem equals: nil.
 	self assert: self adapter selectedIndexes isEmpty
 ]
+
+{ #category : 'tests' }
+SpDropListAdapterTest >> testUpdateItemsKeepingSelection [
+
+	| isAnnounced |
+	presenter selectItem: 30.
+	self openInstance.
+	isAnnounced := false.
+	presenter whenSelectionChangedDo: [ isAnnounced := true ].
+
+	presenter defer: [ presenter updateItemsKeepingSelection: #( 5 10 20 30 ) ].
+
+	self assert: self adapter selectedIndexes asArray equals: #( 4 ).
+	self assert: presenter selectedItem equals: 30.
+	self deny: isAnnounced
+]

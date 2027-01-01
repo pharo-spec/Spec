@@ -160,3 +160,19 @@ SpAbstractTreeTableAdapterTest >> testStartsWithoutSelection [
 
 	self assert: self adapter selectedItem equals: nil.
 ]
+
+{ #category : 'tests' }
+SpAbstractTreeTableAdapterTest >> testUpdateRootsKeepingSelection [
+
+	| isAnnounced |
+	presenter selectPath: #( 3 ).
+	self openInstance.
+	isAnnounced := false.
+	presenter whenSelectionChangedDo: [ isAnnounced := true ].
+
+	presenter defer: [ presenter updateRootsKeepingSelection: #( 0 1 2 3 ) ].
+
+	self assert: self adapter selectedPaths equals: #( #( 4 ) ).
+	self assert: presenter selectedItem equals: 3.
+	self deny: isAnnounced
+]

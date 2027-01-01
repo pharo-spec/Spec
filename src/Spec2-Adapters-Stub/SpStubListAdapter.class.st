@@ -24,8 +24,3 @@ SpStubListAdapter >> refreshWidgetHeaderTitle [
 SpStubListAdapter >> refreshWidgetList [
 
 ]
-
-{ #category : 'factory' }
-SpStubListAdapter >> refreshWidgetSelection [
-
-]
