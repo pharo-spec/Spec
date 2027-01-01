@@ -24,9 +24,9 @@ Class {
 	#name : 'SpProgressingProgressBarState',
 	#superclass : 'SpProgressBarState',
 	#instVars : [
-		'refreshDelay',
-		'progression',
-		'currentValue'
+		'#refreshDelay',
+		'#progression',
+		'#currentValue => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Utils',
 	#package : 'Spec2-Core',
@@ -55,6 +55,7 @@ SpProgressingProgressBarState >> currentValue: aNumber [
 SpProgressingProgressBarState >> initialize [
 
 	super initialize.
+	self class initializeSlots: self.
 	currentValue := 0
 ]
 
@@ -76,4 +77,12 @@ SpProgressingProgressBarState >> refreshDelay [
 { #category : 'accessing' }
 SpProgressingProgressBarState >> refreshDelay: aDelay [
 	refreshDelay := aDelay
+]
+
+{ #category : 'api - events' }
+SpProgressingProgressBarState >> whenValueChangedDo: aBlock [
+	"Subscribe to progression value changes.
+	Note: once the progress bar is shown, #currentValue is updated from a forked background process, so aBlock executes outside the UI process."
+
+	self property: #currentValue whenChangedDo: aBlock
 ]

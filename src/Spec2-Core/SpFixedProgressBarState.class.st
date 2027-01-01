@@ -20,7 +20,7 @@ Class {
 	#name : 'SpFixedProgressBarState',
 	#superclass : 'SpProgressBarState',
 	#instVars : [
-		'value'
+		'#value => ObservableSlot'
 	],
 	#category : 'Spec2-Core-Utils',
 	#package : 'Spec2-Core',
@@ -38,6 +38,7 @@ SpFixedProgressBarState class >> value: aNumber [
 SpFixedProgressBarState >> initialize [
 
 	super initialize.
+	self class initializeSlots: self.
 	value := 0
 ]
 
