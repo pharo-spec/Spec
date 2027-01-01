@@ -37,12 +37,6 @@ SpMorphicBoxLayoutCalculator class >> newProperties: anObject [
 { #category : 'calculating' }
 SpMorphicBoxLayoutCalculator >> calculateFor: aMorph in: newBounds [
 
-	self doCalculateFor: aMorph in: newBounds
-]
-
-{ #category : 'calculating' }
-SpMorphicBoxLayoutCalculator >> doCalculateFor: aMorph in: newBounds [
-
 	self subclassResponsibility
 ]
 
