@@ -73,12 +73,12 @@ SpMorphicProgressBarProgressingTest >> testProgressingProcessStopsWhenWindowClos
 { #category : 'tests' }
 SpMorphicProgressBarProgressingTest >> testProgressingUpdatesMorphInUIProcess [
 
-	| morphClass morph state progressionProcess |
+	| morphClass morph state progressionProcess updateProcesses |
+	updateProcesses := OrderedCollection new.
 	morphClass := ProgressBarMorph newAnonymousSubclass.
-	morphClass addInstVarNamed: 'updateProcesses'.
-	morphClass compile: 'updateProcesses ^ updateProcesses ifNil: [ updateProcesses := OrderedCollection new ]'.
-	morphClass compile: 'value: aNumber self updateProcesses add: Processor activeProcess. ^ super value: aNumber'.
+	morphClass compile: 'value: aNumber (self valueOfProperty: #updateProcesses) add: Processor activeProcess. ^ super value: aNumber'.
 	morph := morphClass new.
+	morph setProperty: #updateProcesses toValue: updateProcesses.
 	morph openInWorld.
 	[
 		progressionProcess := nil.
@@ -90,9 +90,9 @@ SpMorphicProgressBarProgressingTest >> testProgressingUpdatesMorphInUIProcess [
 		self assert: progressionProcess isNotNil.
 		self assert: progressionProcess ~~ Processor activeProcess.
 		self currentWorld doOneCycle.
-		self deny: morph updateProcesses isEmpty.
-		self assert: (morph updateProcesses allSatisfy: [ :each | each ~~ progressionProcess ]).
+		self deny: updateProcesses isEmpty.
+		self assert: (updateProcesses allSatisfy: [ :each | each ~~ progressionProcess ]).
 		UIManager default uiProcess ifNotNil: [ :uiProc |
-			self assert: (morph updateProcesses allSatisfy: [ :each | each == uiProc ]) ] ]
+			self assert: (updateProcesses allSatisfy: [ :each | each == uiProc ]) ] ]
 		ensure: [ morph delete ]
 ]
