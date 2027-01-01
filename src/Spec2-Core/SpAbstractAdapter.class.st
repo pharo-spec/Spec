@@ -164,6 +164,14 @@ SpAbstractAdapter >> refreshWidgetDisplay [
 	self refreshWidgetList
 ]
 
+{ #category : 'widget API' }
+SpAbstractAdapter >> refreshWidgetSelection [
+	"Sent when the presenter can have another selection than the widget, such as after a change that it did not announce.
+	 By default I do nothing. An adapter whose widget shows a selection must override me."
+
+	
+]
+
 { #category : 'private' }
 SpAbstractAdapter >> replaceLayoutWith: aLayout [
 	

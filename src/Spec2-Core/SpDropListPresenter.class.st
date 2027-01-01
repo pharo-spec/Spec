@@ -74,13 +74,10 @@ SpDropListPresenter >> appendCollection: items [
 
 { #category : 'private' }
 SpDropListPresenter >> disableSelectionDuring: aBlock [
-	| oldSubscriptions holder |
-	
-	holder := selection observablePropertyNamed: #selectedIndex.
-	oldSubscriptions := holder subscriptions.
-	holder subscriptions: #().
-	aBlock ensure: [ 
-		holder subscriptions: oldSubscriptions ]
+	"The selection is not announced during aBlock, so I give it to the widget at the end."
+
+	self selection disableChangedDuring: aBlock.
+	self withAdapterDo: [ :anAdapter | anAdapter refreshWidgetSelection ]
 ]
 
 { #category : 'api' }

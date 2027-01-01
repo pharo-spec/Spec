@@ -175,3 +175,19 @@ SpTreeAdapterSingleSelectionTest >> testUnselectWidgetIndexRaisesSelectionIndexC
 	backendForTest waitUntilUIRedrawed.
 	self assertEmpty: selectedPath
 ]
+
+{ #category : 'tests - model-to-widget' }
+SpTreeAdapterSingleSelectionTest >> testUpdateRootsKeepingSelection [
+
+	| isAnnounced |
+	presenter selectPath: #( 3 ).
+	self openInstance.
+	isAnnounced := false.
+	presenter whenSelectionChangedDo: [ isAnnounced := true ].
+
+	presenter defer: [ presenter updateRootsKeepingSelection: #( 5 10 20 30 ) ].
+
+	self assert: self adapter selectedPaths equals: #( #( 4 ) ).
+	self assert: presenter selectedItem equals: 30.
+	self deny: isAnnounced
+]

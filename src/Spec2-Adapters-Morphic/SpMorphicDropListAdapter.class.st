@@ -65,6 +65,12 @@ SpMorphicDropListAdapter >> getList [
 	^ self model getList
 ]
 
+{ #category : 'widget API' }
+SpMorphicDropListAdapter >> refreshWidgetSelection [
+
+	self changed: #getIndex
+]
+
 { #category : 'accessing' }
 SpMorphicDropListAdapter >> selectIndex: anInteger [ 
 	
@@ -75,7 +81,7 @@ SpMorphicDropListAdapter >> selectIndex: anInteger [
 SpMorphicDropListAdapter >> selectedIndexes [
 
 	| selectedIndex |
-	selectedIndex := self widget getCurrentSelectionIndex.
+	selectedIndex := self widget listSelectionIndex.
 	^ selectedIndex = 0
 		  ifTrue: [ #(  ) ]
 		  ifFalse: [ { selectedIndex } ]
