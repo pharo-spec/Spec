@@ -627,6 +627,40 @@ SpCodePresenterTest >> testEvaluateTokenizerError [
 		equals: #compile
 ]
 
+{ #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateUndeclaredVariableCancelled [
+
+	presenter interactionModel: SpTestRepairInteractionModel new.
+	self
+		assert: (presenter evaluate: 'NotAClass new' onCompileError: [ #compile ] onError: [ :e | #error ])
+		equals: #compile
+]
+
+{ #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateUndeclaredVariableNotInteractive [
+	"It does not let the user repair the code"
+
+	presenter interactionModel: (SpTestRepairInteractionModel new
+			 interactive: false;
+			 replacement: '42';
+			 yourself).
+	self
+		assert: (presenter evaluate: 'NotAClass new' onCompileError: [ #compile ] onError: [ :e | #error ])
+		equals: #compile
+]
+
+{ #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateUndeclaredVariableRepaired [
+	"It evaluates the repaired code"
+
+	presenter interactionModel: (SpTestRepairInteractionModel new
+			 replacement: '42';
+			 yourself).
+	self
+		assert: (presenter evaluate: 'NotAClass new' onCompileError: [ #compile ] onError: [ :e | #error ])
+		equals: 42
+]
+
 { #category : 'tests' }
 SpCodePresenterTest >> testNilTestSelectedSelectorDoesNotBreakExecution [
 	"Code presenter has nil text for some reason"

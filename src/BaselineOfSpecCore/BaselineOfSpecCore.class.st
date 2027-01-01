@@ -35,7 +35,7 @@ BaselineOfSpecCore >> baseline: spec [
 			"ListView"
 			package: 'Spec2-ListView' with: [ spec requires: #('Spec2-Core') ];
 			"Code"
-			package: 'Spec2-Code' with: [ spec requires: #('Shout' 'Spec2-Core' 'Spec2-Commands' 'Spec2-Code-Commands') ];
+			package: 'Spec2-Code' with: [ spec requires: #('Compiler' 'Shout' 'Spec2-Core' 'Spec2-Commands' 'Spec2-Code-Commands') ];
 			package: 'Spec2-Code-Commands' with: [ spec requires: #('Compiler' 'Spec2-Core' 'Spec2-Commands') ];
 			package: 'Spec2-Code-Diff' with: [ spec requires: #('Spec2-Code') ];
 			"Common widgets"

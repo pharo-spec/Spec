@@ -390,11 +390,12 @@ SpCodePresenter >> evaluate: aString onCompileError: compileErrorBlock onError: 
 		oldBindings := self interactionModel bindings copy.
 		result := self interactionModel evaluator
 			environment: self environment;
-			onCompilationError: [ :notice |
-				self interactionModel 
-					notify: notice messageText 
-					at: notice position 
-					in: notice node source.
+			onCompilationError: [ :error |
+				(self interactionModel repairOrNotify: error) ifTrue: [ 
+					^ self 
+						evaluate: self interactionModel text asString 
+						onCompileError: compileErrorBlock 
+						onError: errorBlock ].
 				self announcer announce: (SpCodeEvaluationFailedAnnouncement newContent: aString).
 				^ compileErrorBlock value ];
 			evaluate: aString.
