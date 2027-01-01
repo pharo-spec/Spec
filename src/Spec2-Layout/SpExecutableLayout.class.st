@@ -350,6 +350,14 @@ SpExecutableLayout >> subpresenterOrLayoutNamed: presenterNameOrLayout of: aPres
 					self error: 'No presenter named "' , presenterNameOrLayout , '" was found in ' , aPresenter printString ] ]
 ]
 
+{ #category : 'traversal' }
+SpExecutableLayout >> traverseLayoutsDo: aBlock [
+
+	aBlock value: self.
+	self childLayouts do: [ :each |
+		each traverseLayoutsDo: aBlock ]
+]
+
 { #category : 'releasing' }
 SpExecutableLayout >> unsubscribe [ 
 

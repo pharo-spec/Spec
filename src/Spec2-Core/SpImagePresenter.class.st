@@ -59,6 +59,12 @@ SpImagePresenter >> autoScale: aBoolean [
 ]
 
 { #category : 'api' }
+SpImagePresenter >> beAutoScale [
+	
+	self autoScale: true
+]
+
+{ #category : 'api' }
 SpImagePresenter >> image [
 	"Answer the `Form` instance that will be displayed."
 

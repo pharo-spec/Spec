@@ -227,16 +227,16 @@ SpCodePresenter >> clearInteractionModel [
 SpCodePresenter >> doBrowseClass [
 	| result |
 
-	result := self 
+	result := self
 		evaluate: self selectedTextOrLine
 		onCompileError: [ ^ self ]
 		onError: [ :e | ^ self ].
 	(result isKindOf: Symbol)
-		ifTrue: [ 
-				| classToBrowse |
-				classToBrowse := self class environment at: result ifAbsent: [ nil ].	
-					classToBrowse ifNotNil: [ ^ self systemNavigation browse: classToBrowse ] ].
-	self systemNavigation browse: result 
+		ifTrue: [
+			| classToBrowse |
+			classToBrowse := self environment at: result ifAbsent: [ nil ].
+			classToBrowse ifNotNil: [ ^ self systemNavigation browse: classToBrowse ] ].
+	self systemNavigation browse: result
 ]
 
 { #category : 'commands' }
@@ -741,10 +741,11 @@ SpCodePresenter >> syntaxHighlightTheme: aSymbol [
 
 { #category : 'command support' }
 SpCodePresenter >> systemNavigation [
+	| navigation |
 
-	^ (systemNavigation ifNil: [ super systemNavigation ])
-		environment: self environment;
-		yourself
+	navigation := systemNavigation ifNil: [ super systemNavigation ].
+	environment ifNotNil: [ navigation environment: environment ].
+	^ navigation
 ]
 
 { #category : 'command support' }

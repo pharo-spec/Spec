@@ -139,7 +139,7 @@ SpEasyColumnViewPresenter >> clickAtIndex: aNumber [
 { #category : 'api' }
 SpEasyColumnViewPresenter >> columns [
 
-	^ contentView columns
+  ^ contentView columns
 ]
 
 { #category : 'api' }

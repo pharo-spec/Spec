@@ -51,6 +51,4 @@ SpSystemNavigationCommand >> selector [
 SpSystemNavigationCommand >> systemNavigation [
 
 	^ self context systemNavigation
-		environment: self environment;
-		yourself
 ]
