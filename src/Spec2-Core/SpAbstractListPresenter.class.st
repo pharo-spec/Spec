@@ -109,8 +109,10 @@ SpAbstractListPresenter >> disableEventsDuring: aBlock [
 
 { #category : 'private' }
 SpAbstractListPresenter >> disableSelectionDuring: aBlock [
-	
-	self selection disableChangedDuring: aBlock
+	"The selection is not announced during aBlock, so I give it to the widget at the end."
+
+	self selection disableChangedDuring: aBlock.
+	self withAdapterDo: [ :anAdapter | anAdapter refreshWidgetSelection ]
 ]
 
 { #category : 'private' }

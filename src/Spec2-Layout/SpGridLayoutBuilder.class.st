@@ -41,8 +41,8 @@ SpGridLayoutBuilder >> add: aChild [
 
 { #category : 'api' }
 SpGridLayoutBuilder >> add: aChild span: spanPoint [
-			
-	layout add: aChild at: self nextColumn @ self currentRow span: spanPoint.
+
+	layout add: aChild atPoint: self nextColumn @ self currentRow span: spanPoint
 ]
 
 { #category : 'api' }
