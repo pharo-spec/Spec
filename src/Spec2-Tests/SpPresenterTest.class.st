@@ -249,3 +249,15 @@ SpPresenterTest >> testTraversePresentersDoIncludesPresentersAddedToTheLayout [
 		presenter traversePresentersDo: [ :each | stream << each ] ].	
 	self assert: result equals: { presenter. p1. p2 }
 ]
+
+{ #category : 'tests' }
+SpPresenterTest >> testWhenWillBeBuiltDo [
+
+	| presenterToBuild |
+	presenter := SpLabelPresenter new.
+	presenter whenWillBeBuiltDo: [ :announcement | presenterToBuild := announcement model ].
+
+	presenter build.
+
+	self assert: presenterToBuild identicalTo: presenter
+]
