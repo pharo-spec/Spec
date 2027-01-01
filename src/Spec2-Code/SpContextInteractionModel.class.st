@@ -54,6 +54,14 @@ SpContextInteractionModel >> doItReceiver [
 	^ self context receiver
 ]
 
+{ #category : 'accessing' }
+SpContextInteractionModel >> evaluator [
+
+	^ super evaluator
+		  context: self context;
+		  yourself
+]
+
 { #category : 'testing' }
 SpContextInteractionModel >> hasBindingOf: aString [
 	^ (context lookupVar: aString) isNotNil

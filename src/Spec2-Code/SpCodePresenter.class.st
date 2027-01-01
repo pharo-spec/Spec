@@ -380,26 +380,24 @@ SpCodePresenter >> evaluate: aString onCompileError: compileErrorBlock onError: 
 	 evaluate compileErrorBlock if there are compilation errors. 
 	 evaluate errorBlock is anything happens *during* evaluation (code compiled, but it does not 
 	 executes.). 
-	 NOTE for future me. This is how I understand the evaluation works and why we need to catch 
-	 differently the error: If there is a syntax error (avoiding compilation), it will evaluate 
-	 requestor>>#notify:at:in: to notify the error and then it will call failBlock: *which is not 
-	 intended to be used to throw an error*, since that should be handled (and it is) in the 
-	 notification. Instead, most users of failBlock: use it to return execution without doing 
-	 anything. 
-	 Instead, the on:do: will catch all errors happening while executing the code once it is 
-	 compiled. "
+	 The evaluator distinguishes them: it evaluates the block of onCompilationError: only 
+	 if aString does not compile, before executing anything. The on:do: catches the errors of the 
+	 execution, even if aString compiles other code that has an error. "
 	| result oldBindings |
 	
 	^ [
 		self announcer announce: (SpCodeWillBeEvaluatedAnnouncement newContent: aString).
 		oldBindings := self interactionModel bindings copy.
-		result := self interactionModel compiler
-			source: aString;
+		result := self interactionModel evaluator
 			environment: self environment;
-			failBlock:  [ 
+			onCompilationError: [ :notice |
+				self interactionModel 
+					notify: notice messageText 
+					at: notice position 
+					in: notice node source.
 				self announcer announce: (SpCodeEvaluationFailedAnnouncement newContent: aString).
 				^ compileErrorBlock value ];
-			evaluate.
+			evaluate: aString.
 		oldBindings size = self interactionModel bindings size 
 			ifFalse: [ self refreshStyling ].
 		self announcer announce: (SpCodeEvaluationSucceedAnnouncement newContent: aString).

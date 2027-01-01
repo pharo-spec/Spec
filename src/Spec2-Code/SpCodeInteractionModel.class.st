@@ -73,6 +73,17 @@ SpCodeInteractionModel >> doItReceiver [
 	^ nil
 ]
 
+{ #category : 'accessing' }
+SpCodeInteractionModel >> evaluator [
+	"Provide an evaluator set up on the current receiver. I give the variables that the code can use and declare"
+
+	^ (OpalEvaluator compiler: (self doItReceiver class compiler
+			   requestor: self;
+			   yourself))
+		  receiver: self doItReceiver;
+		  yourself
+]
+
 { #category : 'testing' }
 SpCodeInteractionModel >> hasBindingThatBeginsWith: aString [
 

@@ -558,6 +558,18 @@ SpCodePresenterTest >> testEnvironment [
 ]
 
 { #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateCodeThatCompilesWrongCodeIsNotACompileError [
+	"The code compiles. The error is in the code that it compiles when it is executed"
+
+	self 
+		assert: (presenter 
+			evaluate: 'OpalEvaluator new evaluate: ''1 +''' 
+			onCompileError: [ #compile ] 
+			onError: [ :e | #error ])
+		equals: #error
+]
+
+{ #category : 'tests - command support' }
 SpCodePresenterTest >> testEvaluateOnCompileErrorOnError [
 
 	self 
