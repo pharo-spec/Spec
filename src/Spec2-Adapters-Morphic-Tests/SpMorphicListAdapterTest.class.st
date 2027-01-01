@@ -37,7 +37,7 @@ SpMorphicListAdapterTest >> drawnText [
 SpMorphicListAdapterTest >> openList: aNumber [
 
 	self configureList: aNumber.
-	presenter open.
+	presenter build extent: 300 @ 200.
 	self drawnCell
 ]
 

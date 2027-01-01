@@ -8,13 +8,12 @@ Class {
 { #category : 'helpers' }
 SpMorphicTableCellBuilderTest >> emphasisShownBy: aPresenter [
 
-	| window |
-	window := aPresenter open.
-	^ [
-		  | row |
-		  aPresenter adapter widget imageForm.
-		  row := aPresenter adapter widget container exposedRows at: 1.
-		  (row allMorphs detect: [ :each | each isKindOf: StringMorph ]) emphasis ] ensure: [ window close ]
+	| widget row |
+	widget := aPresenter build.
+	widget extent: 300 @ 200.
+	widget imageForm.
+	row := widget container exposedRows at: 1.
+	^ (row allMorphs detect: [ :each | each isKindOf: StringMorph ]) emphasis
 ]
 
 { #category : 'helpers' }
@@ -60,15 +59,15 @@ SpMorphicTableCellBuilderTest >> testDisplayUnderline [
 { #category : 'tests' }
 SpMorphicTableCellBuilderTest >> testMorphContentIsNotConvertedToStringWhenEllipsized [
 
-	| customMorph list window row |
+	| customMorph list widget row |
 	customMorph := Morph new.
 	list := SpListPresenter new
 		        items: { customMorph };
 		        display: [ :each | each ];
 		        yourself.
-	window := list open.
-	[
-		list adapter widget imageForm.
-		row := list adapter widget container exposedRows at: 1.
-		self assert: (row allMorphs includes: customMorph) ] ensure: [ window close ]
+	widget := list build.
+	widget extent: 300 @ 200.
+	widget imageForm.
+	row := widget container exposedRows at: 1.
+	self assert: (row allMorphs includes: customMorph)
 ]
