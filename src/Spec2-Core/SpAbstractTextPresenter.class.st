@@ -33,6 +33,13 @@ SpAbstractTextPresenter >> acceptText: aString [
 	self property: #text rawValue: aString
 ]
 
+{ #category : 'api - decorations' }
+SpAbstractTextPresenter >> addTextSegmentDecoration: aDecorationSegment [
+
+	self withAdapterPerformOrDefer: [ :anAdapter | 
+		anAdapter addTextSegmentDecoration: aDecorationSegment ]
+]
+
 { #category : 'api' }
 SpAbstractTextPresenter >> beEditable [
 	"Allow edition (deny readonly)."
@@ -234,6 +241,13 @@ SpAbstractTextPresenter >> registerEvents [
 	self 
 		property: #selection 
 		whenChangedDo: [ :aSelection | self updateSelectionFromModel: aSelection ]
+]
+
+{ #category : 'api - decorations' }
+SpAbstractTextPresenter >> removeAllTextSegmentDecorations [
+
+	self withAdapterDo: [ :anAdapter | 
+		anAdapter removeAllTextSegmentDecorations ]
 ]
 
 { #category : 'api - selection' }
