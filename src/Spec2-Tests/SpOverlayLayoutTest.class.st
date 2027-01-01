@@ -46,6 +46,20 @@ SpOverlayLayoutTest >> testRemoveOverlayFromLayoutTakesItOut [
 ]
 
 { #category : 'tests' }
+SpOverlayLayoutTest >> testReplaceElementAfterRemovingAnOverlay [
+
+	| overlay |
+	layout
+		child: SpButtonPresenter new;
+		addOverlay: (overlay := SpButtonPresenter new).
+	layout removeOverlay: overlay.
+
+	layout child: SpButtonPresenter new.
+
+	self assert: layout children size equals: 1
+]
+
+{ #category : 'tests' }
 SpOverlayLayoutTest >> testReplaceElementKeepsSingleElement [
 
 	| replacement |

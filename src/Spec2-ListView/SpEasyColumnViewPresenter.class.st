@@ -161,12 +161,6 @@ SpEasyColumnViewPresenter >> contextMenu: aBlock [
 ]
 
 { #category : 'private' }
-SpEasyColumnViewPresenter >> displayValueFor: aImage [
-	
-	^ contentView displayValueFor: aImage
-]
-
-{ #category : 'private' }
 SpEasyColumnViewPresenter >> doActivateAtIndex: aNumber [
 	
 	contentView doActivateAtIndex: aNumber

@@ -32,6 +32,17 @@ SpToolbarButtonPresenterTest >> testClickDoesNotExecuteActionWhenButtonIsDisable
 ]
 
 { #category : 'tests' }
+SpToolbarButtonPresenterTest >> testClickGivesTheButtonToTheAction [
+
+	| button |
+	presenter action: [ :aButton | button := aButton ].
+
+	presenter click.
+
+	self assert: button identicalTo: presenter
+]
+
+{ #category : 'tests' }
 SpToolbarButtonPresenterTest >> testExecuteWithoutActionDoesNothing [
 
 	self openInstance.

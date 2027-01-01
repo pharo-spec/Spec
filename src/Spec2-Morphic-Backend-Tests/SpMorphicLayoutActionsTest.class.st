@@ -103,6 +103,20 @@ SpMorphicLayoutActionsTest >> tearDown [
 ]
 
 { #category : 'tests' }
+SpMorphicLayoutActionsTest >> testRemoveKeyCombinationOfAnOpenText [
+
+	| text shortcut |
+	text := SpTextPresenter new.
+	shortcut := $j ctrl.
+	text bindKeyCombination: shortcut toAction: [ ].
+	window := text open.
+
+	text removeKeyCombination: shortcut.
+
+	self assert: (text adapter widget textArea kmDispatcher keymapForShortcut: shortcut) isNil
+]
+
+{ #category : 'tests' }
 SpMorphicLayoutActionsTest >> testRightClickOnCompositeWithActionOpensContextMenu [
 
 	| menu |

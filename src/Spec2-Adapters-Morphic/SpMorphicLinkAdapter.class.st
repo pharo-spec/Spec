@@ -48,12 +48,14 @@ SpMorphicLinkAdapter >> getLabelText [
 { #category : 'event handling' }
 SpMorphicLinkAdapter >> mouseDown: anEvent from: aMorph [
 
+	self enabled ifFalse: [ ^ self ].
 	aMorph color: self urlDuringClickColor
 ]
 
 { #category : 'event handling' }
 SpMorphicLinkAdapter >> mouseEnter: anEvent from: aMorph [
 
+	self enabled ifFalse: [ ^ self ].
 	aMorph color: self urlHoverColor.
 	self currentHand showTemporaryCursor: Cursor webLink
 ]
@@ -61,13 +63,14 @@ SpMorphicLinkAdapter >> mouseEnter: anEvent from: aMorph [
 { #category : 'event handling' }
 SpMorphicLinkAdapter >> mouseLeave: anEvent from: aMorph [
 
-	aMorph color: self urlColor.
+	aMorph color: self textColor.
 	self currentHand showTemporaryCursor: nil
 ]
 
 { #category : 'event handling' }
 SpMorphicLinkAdapter >> mouseUp: anEvent from: aMorph [
 
+	self enabled ifFalse: [ ^ self ].
 	aMorph color: self urlHoverColor.
 	self action value
 ]

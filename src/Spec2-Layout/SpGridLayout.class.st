@@ -296,6 +296,13 @@ SpGridLayout >> isRowHomogeneous [
 	^ rowHomogeneous
 ]
 
+{ #category : 'private' }
+SpGridLayout >> remove: aPresenter ifAbsent: aBlock [
+
+	childrenByPosition := childrenByPosition reject: [ :child | child = aPresenter ].
+	^ super remove: aPresenter ifAbsent: aBlock
+]
+
 { #category : 'deprecated' }
 SpGridLayout >> replaceAt: aPoint with: aPresenter [
 	"This is just a synonym of SpGridLayout>>#add:at:, added for clarity"

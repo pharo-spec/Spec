@@ -215,6 +215,27 @@ SpPresenterTest >> testPresentersIncludesPresentersAddedToTheLayout [
 ]
 
 { #category : 'tests' }
+SpPresenterTest >> testRemoveKeyCombination [
+
+	presenter := SpPresenter new.
+	presenter bindKeyCombination: $a ctrl toAction: [ ].
+
+	presenter removeKeyCombination: $a ctrl.
+
+	self assertEmpty: presenter contextKeyBindings allEntries keymaps
+]
+
+{ #category : 'tests' }
+SpPresenterTest >> testRemoveKeyCombinationThatIsNotBoundDoesNothing [
+
+	presenter := SpPresenter new.
+
+	presenter removeKeyCombination: $a ctrl.
+
+	self assert: presenter contextKeyBindings isNil
+]
+
+{ #category : 'tests' }
 SpPresenterTest >> testTraversePresentersDoIncludesPresentersAddedToTheLayout [
 	| p1 p2 result |
 	
@@ -227,4 +248,16 @@ SpPresenterTest >> testTraversePresentersDoIncludesPresentersAddedToTheLayout [
 	result := Array streamContents: [ :stream | 
 		presenter traversePresentersDo: [ :each | stream << each ] ].	
 	self assert: result equals: { presenter. p1. p2 }
+]
+
+{ #category : 'tests' }
+SpPresenterTest >> testWhenWillBeBuiltDo [
+
+	| presenterToBuild |
+	presenter := SpLabelPresenter new.
+	presenter whenWillBeBuiltDo: [ :announcement | presenterToBuild := announcement model ].
+
+	presenter build.
+
+	self assert: presenterToBuild identicalTo: presenter
 ]

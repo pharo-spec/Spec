@@ -54,6 +54,20 @@ SpLinkAdapterTest >> testChangingTheLabelAfterBeWrapAffectsTheWidget [
 ]
 
 { #category : 'tests' }
+SpLinkAdapterTest >> testClickOnADisabledLinkDoesNotPerformItsAction [
+
+	| clicks |
+	clicks := 0.
+	presenter
+		action: [ clicks := clicks + 1 ];
+		enabled: false.
+
+	self emulateLeftClick.
+
+	self assert: clicks equals: 0
+]
+
+{ #category : 'tests' }
 SpLinkAdapterTest >> testClickOnAWrappingLinkPerformsItsAction [
 
 	| clicks |

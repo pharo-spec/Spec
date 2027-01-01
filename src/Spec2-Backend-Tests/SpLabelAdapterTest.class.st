@@ -234,6 +234,28 @@ SpLabelAdapterTest >> testSetLabelInWrappingPresenterAffectsWidget [
 ]
 
 { #category : 'tests' }
+SpLabelAdapterTest >> testShowContextMenuShowsTheMenu [
+
+	| menu |
+	presenter contextMenu: (menu := SpMockMenuPresenter new).
+	self openInstance.
+
+	presenter showContextMenu.
+
+	self assert: menu shown
+]
+
+{ #category : 'tests' }
+SpLabelAdapterTest >> testShowContextMenuWithoutMenuDoesNothing [
+
+	self openInstance.
+
+	presenter showContextMenu.
+
+	self assert: presenter contextMenu isNil
+]
+
+{ #category : 'tests' }
 SpLabelAdapterTest >> testWrappedLinesDoNotStartWithASpace [
 	"The widths are close to each other, so that some lines end between a word and the space after it."
 

@@ -217,6 +217,12 @@ SpMorphicTextAdapter >> presenterStyles [
 	^ self presenter scrollBarStyles, self presenter styles 
 ]
 
+{ #category : 'protocol - shortcuts' }
+SpMorphicTextAdapter >> removeKeyCombination: aShortcut [
+
+	self widgetDo: [ :w | w textArea removeKeyCombination: aShortcut ]
+]
+
 { #category : 'commands' }
 SpMorphicTextAdapter >> selectAndPasteText [
 

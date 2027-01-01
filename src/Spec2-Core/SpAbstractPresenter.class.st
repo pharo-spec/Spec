@@ -618,9 +618,7 @@ SpAbstractPresenter >> whenBuiltDo: aBlock [
 { #category : 'events' }
 SpAbstractPresenter >> whenWillBeBuiltDo: aBlock [
 
-	self announcer 
-		when: SpWidgetWillBeBuilt
-		do: aBlock
+	self announcer when: SpWidgetWillBeBuilt do: aBlock for: aBlock receiver
 ]
 
 { #category : 'accessing' }

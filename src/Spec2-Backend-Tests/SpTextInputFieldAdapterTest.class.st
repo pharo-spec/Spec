@@ -20,6 +20,16 @@ SpTextInputFieldAdapterTest >> testChangeWidgetTextUpdatesPresenter [
 ]
 
 { #category : 'tests' }
+SpTextInputFieldAdapterTest >> testHasKeyboardFocusAfterTakingIt [
+
+	self openInstance.
+
+	presenter takeKeyboardFocus.
+
+	self assert: presenter hasKeyboardFocus
+]
+
+{ #category : 'tests' }
 SpTextInputFieldAdapterTest >> testMaxLengthIsSetInWidget [
 
 	presenter

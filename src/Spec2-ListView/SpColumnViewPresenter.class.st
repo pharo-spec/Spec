@@ -4,8 +4,6 @@ A column view presenter displays tabular data. It replaces the old table present
 Class {
 	#name : 'SpColumnViewPresenter',
 	#superclass : 'SpAbstractListPresenter',
-	#traits : 'SpTSearchable',
-	#classTraits : 'SpTSearchable classTrait',
 	#instVars : [
 		'#columns => ObservableSlot',
 		'#isResizable => ObservableSlot',
@@ -209,10 +207,9 @@ SpColumnViewPresenter >> hideColumnHeaders [
 SpColumnViewPresenter >> initialize [
 
 	super initialize.
-	self initializeTSearchable.
 	self showColumnHeaders.
 	self beNotResizable.
-	columns := #()
+	columns := #(  )
 ]
 
 { #category : 'testing' }

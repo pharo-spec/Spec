@@ -118,6 +118,12 @@ SpMorphicNotebookAdapter >> ensurePage: aPage isBuiltWithPresenter: presenter [
 
 ]
 
+{ #category : 'testing' }
+SpMorphicNotebookAdapter >> hasKeyboardFocus [
+
+	^ self widget tabSelectorMorph hasKeyboardFocus
+]
+
 { #category : 'initialization' }
 SpMorphicNotebookAdapter >> initialize [
 
