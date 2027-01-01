@@ -19,6 +19,12 @@ SpAbstractAdapterTest class >> isAbstract [
 	^ self == SpAbstractAdapterTest
 ]
 
+{ #category : 'accessing' }
+SpAbstractAdapterTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'testing' }
 SpAbstractAdapterTest class >> testParameters [ 
 

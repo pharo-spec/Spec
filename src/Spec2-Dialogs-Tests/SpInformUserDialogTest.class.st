@@ -5,6 +5,12 @@ Class {
 	#package : 'Spec2-Dialogs-Tests'
 }
 
+{ #category : 'accessing' }
+SpInformUserDialogTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'tests - informUserDuring' }
 SpInformUserDialogTest >> testInformUserDuring [
 

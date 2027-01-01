@@ -11,8 +11,8 @@ Class {
 		'methods',
 		'code'
 	],
-	#category : 'Spec2-Examples-Demo-Transmission',
-	#package : 'Spec2-Examples',
+	#category : 'Spec2-Code-Examples-Demo-Transmission',
+	#package : 'Spec2-Code-Examples',
 	#tag : 'Demo-Transmission'
 }
 

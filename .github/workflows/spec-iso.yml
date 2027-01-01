@@ -1,0 +1,43 @@
+name: Spec-ISO
+
+# Load Spec alone in a minimal Pharo image, and run its tests.
+# A dependency missing in the baselines makes the load fail.
+
+env:
+  PHARO_CI_TESTING_ENVIRONMENT: 1
+
+on:
+  push:
+    branches: [ Pharo15 ]
+  pull_request:
+    branches: [ Pharo15 ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    name: Spec alone on Pharo64-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v3
+      - name: Download the minimal image and the VM
+        run: |
+          mkdir iso && cd iso
+          curl --fail --silent --show-error --location --output image.zip https://files.pharo.org/image/150/latest-minimal-64.zip
+          unzip -q image.zip
+          mv *.image iso.image
+          mv *.changes iso.changes
+          curl --fail --silent --show-error --location https://get.pharo.org/64/vm150 | bash
+      # First, like in the ISO stages of Pharo: Debugger-Model uses TestCase, and its baseline does not load SUnit
+      - name: Load SUnit
+        working-directory: iso
+        run: ./pharo iso.image metacello install --strict --signalErrorOnWarning SUnit --groups Core
+      # The projects of Pharo named in the baselines come from the commit of the image
+      - name: Load Spec
+        working-directory: iso
+        run: ./pharo iso.image metacello install --strict --signalErrorOnWarning tonel://../src Spec2 --groups Tests
+      - name: Run Tests
+        working-directory: iso
+        run: ./pharo iso.image test --junit-xml-output --deprecations-as-errors --fail-on-failure --stage-name Spec-ISO 'Spec2-.*'

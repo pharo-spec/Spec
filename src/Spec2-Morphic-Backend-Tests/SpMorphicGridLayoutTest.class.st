@@ -13,6 +13,12 @@ Class {
 }
 
 { #category : 'accessing' }
+SpMorphicGridLayoutTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
+{ #category : 'accessing' }
 SpMorphicGridLayoutTest >> newLayout [
 	
 	^ SpMorphicGridLayout new

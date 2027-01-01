@@ -10,9 +10,9 @@ Class {
 		'expanded',
 		'items'
 	],
-	#category : 'Spec2-ListView-Widget',
-	#package : 'Spec2-ListView',
-	#tag : 'Widget'
+	#category : 'Spec2-Core-Widgets-Tree',
+	#package : 'Spec2-Core',
+	#tag : 'Widgets-Tree'
 }
 
 { #category : 'accessing' }

@@ -546,6 +546,12 @@ SpPresenter >> focusedPresenter [
 		ifNone: [ nil ]
 ]
 
+{ #category : 'testing' }
+SpPresenter >> hasInitialPosition [
+
+	^ self properties keys includes: #position
+]
+
 { #category : 'api - focus' }
 SpPresenter >> hasKeyboardFocus [
 	"Answer true if this presenter has the active keyboard focus."
@@ -594,6 +600,12 @@ SpPresenter >> initialExtent [
 	- Implement #initializeWindow: method (#initializeDialog: for dialogs) to manage window elements before the presenter is opened
 	- Use the method #window or #withWindowDo: to interact with windows after it has been opened. "
 	^ nil
+]
+
+{ #category : 'accessing' }
+SpPresenter >> initialPosition [
+
+	^ self position
 ]
 
 { #category : 'initialization' }
@@ -678,6 +690,31 @@ SpPresenter >> initializePrivateValueHolders [
 { #category : 'initialization - deprecated' }
 SpPresenter >> initializeWidgets [
 	"Now, presenters should implement #initializePresenters instead."
+]
+
+{ #category : 'initialization' }
+SpPresenter >> initializeWindow: aWindowPresenter [
+	"override this to set window values before opening. 
+	 You may want to add a menu, a toolbar or a statusbar"
+
+	"IMPORTANT: Please ovirride this method and set yourself the informations you want in your window.
+	The content of this method is here to help the transition between Spec 1 and 2.
+	In the next Spec version the content of this method will be removed and it will do nothing by default because the goal is to remove the management of all of those informations from Composable to put them in WindowPresenter."
+
+	self hasInitialPosition ifTrue: [ aWindowPresenter initialPosition: self initialPosition ].
+	
+	"We should check if the lines above are needed and else we should push them in Spec Core."
+	
+	aWindowPresenter
+		title: self windowTitle;
+		initialExtent: self class preferredExtent;
+		windowIcon: self windowIcon;
+		"Pay attention preferredExtent: is used here because it is stateful
+		in the sense that it will set the preferred extent to be remembered.
+		Of course only when resizable allows it."
+
+		whenResizingDo: [ :ann | aWindowPresenter isResizable 
+									ifTrue: [ self preferredExtent: ann newSize ]].
 ]
 
 { #category : 'inspector - extensions' }
@@ -823,6 +860,18 @@ SpPresenter >> on: anAnnouncement send: aSelector to: aTarget [
 		when: anAnnouncement 
 		send: aSelector 
 		to: aTarget
+]
+
+{ #category : 'accessing' }
+SpPresenter >> position [
+
+	^ self propertyAt: #position
+]
+
+{ #category : 'accessing' }
+SpPresenter >> position: aPoint [
+
+	self propertyAt: #position put: aPoint
 ]
 
 { #category : 'accessing' }

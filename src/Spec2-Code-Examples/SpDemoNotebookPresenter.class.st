@@ -12,8 +12,8 @@ Class {
 		'checkbox',
 		'dynamicPage'
 	],
-	#category : 'Spec2-Examples-Demo-Notebook',
-	#package : 'Spec2-Examples',
+	#category : 'Spec2-Code-Examples-Demo-Notebook',
+	#package : 'Spec2-Code-Examples',
 	#tag : 'Demo-Notebook'
 }
 

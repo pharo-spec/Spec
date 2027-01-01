@@ -8,6 +8,12 @@ Class {
 	#package : 'Spec2-Commander2-Tests'
 }
 
+{ #category : 'accessing' }
+SpCommandTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'helpers' }
 SpCommandTest >> banana [
 	"Does not return an icon, it is not needed for the test."

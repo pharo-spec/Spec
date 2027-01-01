@@ -14,8 +14,8 @@ Class {
 		'evaluatorCode',
 		'inspectedObject'
 	],
-	#category : 'Spec2-Examples-Standalone',
-	#package : 'Spec2-Examples',
+	#category : 'Spec2-Code-Examples-Standalone',
+	#package : 'Spec2-Code-Examples',
 	#tag : 'Standalone'
 }
 

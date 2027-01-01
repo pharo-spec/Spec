@@ -5,6 +5,12 @@ Class {
 	#package : 'Spec2-Morphic-Backend-Tests'
 }
 
+{ #category : 'accessing' }
+SpPresenterBuildTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'tests' }
 SpPresenterBuildTest >> testBuildPresenterWillSetPresenterProperty [
 

@@ -5,6 +5,12 @@ Class {
 	#package : 'Spec2-Morphic-Backend-Tests'
 }
 
+{ #category : 'accessing' }
+SpEllipsizedStringMorphTest class >> resources [
+
+	^ { SpWorldResource }
+]
+
 { #category : 'helpers' }
 SpEllipsizedStringMorphTest >> longText [
 

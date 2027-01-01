@@ -4,8 +4,8 @@ I am a page for displaying the transmission example in the Spec demo presenter
 Class {
 	#name : 'SpDemoTransmissionPage',
 	#superclass : 'SpDemoPage',
-	#category : 'Spec2-Examples-Demo-Transmission',
-	#package : 'Spec2-Examples',
+	#category : 'Spec2-Code-Examples-Demo-Transmission',
+	#package : 'Spec2-Code-Examples',
 	#tag : 'Demo-Transmission'
 }
 
