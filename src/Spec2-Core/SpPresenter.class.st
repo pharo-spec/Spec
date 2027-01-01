@@ -912,9 +912,11 @@ SpPresenter >> removeKeyCombination: aShortcut [
 		on: '2024/09/11' 
 		in: #Pharo13."
 
-	self contextKeyBindings removeKey: aShortcut ifAbsent: [ ^ self ].
-	self withAdapterDo: [ :anAdapter | 
-		anAdapter removeKeyCombination: aShortcut ]
+	| keymap |
+	contextKeyBindings ifNil: [ ^ self ].
+	keymap := (contextKeyBindings keymapForShortcut: aShortcut) ifNil: [ ^ self ].
+	contextKeyBindings removeKeymapEntry: keymap.
+	self withAdapterDo: [ :anAdapter | anAdapter removeKeyCombination: aShortcut ]
 ]
 
 { #category : 'api' }

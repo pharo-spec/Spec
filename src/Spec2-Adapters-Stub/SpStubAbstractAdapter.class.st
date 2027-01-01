@@ -88,6 +88,10 @@ SpStubAbstractAdapter >> hSpaceFill [
 SpStubAbstractAdapter >> layout: aLayout [
 ]
 
+{ #category : 'compatibility' }
+SpStubAbstractAdapter >> removeKeyCombination: aShortcut [
+]
+
 { #category : 'protocol' }
 SpStubAbstractAdapter >> removeSubWidgets [
 ]
