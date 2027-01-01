@@ -67,11 +67,11 @@ SpOverlayLayout >> initialize [
 	overlays := OrderedCollection new
 ]
 
-{ #category : 'accessing' }
-SpOverlayLayout >> remove: aPresenter [
-	
-	singleChild := nil.
-	super remove: aPresenter
+{ #category : 'private' }
+SpOverlayLayout >> remove: aPresenter ifAbsent: aBlock [
+
+	singleChild = aPresenter ifTrue: [ singleChild := nil ].
+	^ super remove: aPresenter ifAbsent: aBlock
 ]
 
 { #category : 'accessing' }
