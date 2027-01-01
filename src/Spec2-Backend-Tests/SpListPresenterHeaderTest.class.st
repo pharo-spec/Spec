@@ -9,16 +9,15 @@ Class {
 { #category : 'tests' }
 SpListPresenterHeaderTest >> testHeaderIsHiddenWhenNoTitleIsDefined [
 
-	| list |
+	| list widget |
 	list := SpListPresenter new
 		        items: (1 to: 10);
 		        display: #asString;
 		        yourself.
 
 	self deny: list hasHeaderTitle.
-	[ 
-	list open.
-	MorphicRenderLoop new doOneCycle.
-	self deny: list adapter firstRowIsHeader ] ensure: [ 
-		list window close ]
+	widget := list build.
+	widget extent: 300 @ 200.
+	widget imageForm.
+	self deny: list adapter firstRowIsHeader
 ]
