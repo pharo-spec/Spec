@@ -55,7 +55,6 @@ SpProgressingProgressBarState >> currentValue: aNumber [
 SpProgressingProgressBarState >> initialize [
 
 	super initialize.
-	self class initializeSlots: self.
 	currentValue := 0
 ]
 

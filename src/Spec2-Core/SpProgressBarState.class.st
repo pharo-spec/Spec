@@ -17,6 +17,13 @@ Class {
 	#tag : 'Utils'
 }
 
+{ #category : 'initialization' }
+SpProgressBarState >> initialize [
+
+	super initialize.
+	self class initializeSlots: self
+]
+
 { #category : 'api - events' }
 SpProgressBarState >> whenValueChangedDo: aBlock [
 	"My subclasses should fire the block when the current value changes."
