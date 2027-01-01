@@ -1,3 +1,6 @@
+"
+I test `SpMorphicBoxChildLayout`, including re-entrant and concurrent layouts of the same box panel as well as skipping children with `disableTableLayout`.
+"
 Class {
 	#name : 'SpMorphicBoxChildLayoutTest',
 	#superclass : 'TestCase',
@@ -21,6 +24,7 @@ SpMorphicBoxChildLayoutTest >> morphLaidOutAtOnceBy: aLayout [
 
 { #category : 'tests' }
 SpMorphicBoxChildLayoutTest >> testAnotherLayoutInTheMiddleOfAHorizontalOne [
+	"Simulates a re-entrant layout by sharing one layout instance between a panel and its child."
 
 	| layout outer inner last |
 	layout := SpMorphicBoxChildLayout new specLayout: SpBoxLayout newHorizontal.
@@ -40,6 +44,7 @@ SpMorphicBoxChildLayoutTest >> testAnotherLayoutInTheMiddleOfAHorizontalOne [
 
 { #category : 'tests' }
 SpMorphicBoxChildLayoutTest >> testAnotherLayoutInTheMiddleOfAVerticalOne [
+	"Simulates a re-entrant layout by sharing one layout instance between a panel and its child."
 
 	| layout outer inner last |
 	layout := SpMorphicBoxChildLayout new specLayout: SpBoxLayout newVertical.
@@ -55,6 +60,61 @@ SpMorphicBoxChildLayoutTest >> testAnotherLayoutInTheMiddleOfAVerticalOne [
 	layout layout: outer in: (0 @ 0 extent: 20 @ 300).
 	self assert: inner height equals: 260.
 	self assert: last top equals: inner bottom
+]
+
+{ #category : 'tests' }
+SpMorphicBoxChildLayoutTest >> testConcurrentHorizontalLayoutOfSamePanel [
+	"Build a real Spec presenter with a SpBoxLayout and lay out the same panel from a second process while the first layout is paused inside a child's layoutInBounds:."
+
+	| blockingClass blockingMorph secondMorph presenter panel layoutStarted resumeFirst firstFinished shouldBlock process |
+	layoutStarted := Semaphore new.
+	resumeFirst := Semaphore new.
+	firstFinished := Semaphore new.
+	shouldBlock := true.
+
+	blockingClass := Morph newAnonymousSubclass.
+	blockingClass compile: 'layoutInBounds: aRectangle
+		super layoutInBounds: aRectangle.
+		self valueOfProperty: #onLayout ifPresentDo: #value'.
+
+	blockingMorph := blockingClass new
+		                 hResizing: #spaceFill;
+		                 vResizing: #spaceFill;
+		                 yourself.
+	secondMorph := Morph new
+		               hResizing: #spaceFill;
+		               vResizing: #spaceFill;
+		               yourself.
+
+	presenter := SpPresenter new.
+	presenter application: (SpApplication new
+			 useBackend: #Morphic;
+			 yourself).
+	presenter layout: (SpBoxLayout newHorizontal
+			 add: (presenter newMorph morph: blockingMorph);
+			 add: (presenter newMorph morph: secondMorph);
+			 yourself).
+	presenter build.
+	panel := blockingMorph owner.
+
+	blockingMorph setProperty: #onLayout toValue: [
+		shouldBlock ifTrue: [
+			shouldBlock := false.
+			layoutStarted signal.
+			resumeFirst waitTimeoutSeconds: 5 ] ].
+
+	process := [
+		           [ panel layoutPolicy layout: panel in: (0 @ 0 extent: 300 @ 20) ] ensure: [ firstFinished signal ] ] fork.
+
+	[
+		self deny: (layoutStarted waitTimeoutSeconds: 5).
+		panel layoutPolicy layout: panel in: (0 @ 0 extent: 100 @ 50).
+		resumeFirst signal.
+		self deny: (firstFinished waitTimeoutSeconds: 5) ] ensure: [
+		resumeFirst signal.
+		process terminate ].
+
+	self assert: secondMorph bounds equals: (150 @ 0 corner: 300 @ 20)
 ]
 
 { #category : 'tests' }
