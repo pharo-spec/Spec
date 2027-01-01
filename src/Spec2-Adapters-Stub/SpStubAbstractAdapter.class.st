@@ -84,6 +84,12 @@ SpStubAbstractAdapter >> hShrinkWrap [
 SpStubAbstractAdapter >> hSpaceFill [
 ]
 
+{ #category : 'testing' }
+SpStubAbstractAdapter >> hasKeyboardFocus [
+
+	^ false
+]
+
 { #category : 'protocol' }
 SpStubAbstractAdapter >> layout: aLayout [
 ]

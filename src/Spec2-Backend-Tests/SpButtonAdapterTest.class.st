@@ -39,6 +39,16 @@ SpButtonAdapterTest >> testClickExecuteAction [
 ]
 
 { #category : 'tests' }
+SpButtonAdapterTest >> testHasKeyboardFocusAfterTakingIt [
+
+	self openInstance.
+
+	presenter takeKeyboardFocus.
+
+	self assert: presenter hasKeyboardFocus
+]
+
+{ #category : 'tests' }
 SpButtonAdapterTest >> testNoClickDoesNotExecuteAction [
 	| actionExecuted |
 	actionExecuted := false.

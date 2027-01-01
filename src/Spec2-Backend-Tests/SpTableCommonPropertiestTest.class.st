@@ -86,6 +86,16 @@ SpTableCommonPropertiestTest >> testEllipsizedColumnTooNarrowShowsTheBeginningOf
 ]
 
 { #category : 'tests' }
+SpTableCommonPropertiestTest >> testHasKeyboardFocusAfterTakingIt [
+
+	self openInstance.
+
+	presenter takeKeyboardFocus.
+
+	self assert: presenter hasKeyboardFocus
+]
+
+{ #category : 'tests' }
 SpTableCommonPropertiestTest >> testHideColumnHeadersInPresenterHidesThemInWidget [
 
 	self presenter hideColumnHeaders.

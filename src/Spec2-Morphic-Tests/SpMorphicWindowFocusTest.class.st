@@ -19,3 +19,16 @@ SpMorphicWindowFocusTest >> testLastPresenterFocusedReturnsFocusedPresenter [
 		self assert: window lastPresenterFocused identicalTo: textInput ]
 		ensure: [ window close ]
 ]
+
+{ #category : 'tests' }
+SpMorphicWindowFocusTest >> testNotebookHasKeyboardFocusAfterTakingIt [
+
+	| notebook window |
+	notebook := SpNotebookPresenter new.
+	notebook addPage: (SpNotebookPage title: 'Page' provider: [ SpLabelPresenter new ]).
+
+	window := notebook open.
+	[
+		notebook takeKeyboardFocus.
+		self assert: notebook hasKeyboardFocus ] ensure: [ window close ]
+]

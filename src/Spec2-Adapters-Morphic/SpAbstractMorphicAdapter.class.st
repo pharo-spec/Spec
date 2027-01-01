@@ -332,6 +332,12 @@ SpAbstractMorphicAdapter >> hSpaceFill [
 	self widgetDo: [ :w | w hResizing: #spaceFill ]
 ]
 
+{ #category : 'testing' }
+SpAbstractMorphicAdapter >> hasKeyboardFocus [
+
+	^ self widget hasKeyboardFocus
+]
+
 { #category : 'protocol' }
 SpAbstractMorphicAdapter >> help [
 
