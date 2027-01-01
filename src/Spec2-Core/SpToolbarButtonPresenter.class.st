@@ -40,7 +40,7 @@ SpToolbarButtonPresenter >> action [
 { #category : 'api' }
 SpToolbarButtonPresenter >> action: aBlock [
 	"Set the block performed when the button is clicked. 
-	 `aBlock` receives zero arguments."
+	 `aBlock` receives one optional argument: the button."
 
 	action := aBlock
 ]
@@ -109,8 +109,8 @@ SpToolbarButtonPresenter >> label: aString [
 
 { #category : 'private' }
 SpToolbarButtonPresenter >> performAction [
-	
-	self action value
+
+	self action ifNotNil: [ :block | block cull: self ]
 ]
 
 { #category : 'api - events' }
