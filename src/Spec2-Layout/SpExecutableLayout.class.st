@@ -133,38 +133,42 @@ SpExecutableLayout >> asSpLayout [
 
 { #category : 'building' }
 SpExecutableLayout >> buildAdapterFor: aPresenter bindings: bindings [
-	| oldAdapter |
-	
-	oldAdapter := adapter.
-	
-	adapter := (aPresenter needRebuild or: [ aPresenter adapter isNil ])
-		ifTrue: [ 
-			(bindings adapterClass: self adapterName) adapt: aPresenter ]
-		ifFalse: [ 
-			aPresenter adapter
-				removeSubWidgets;
-				yourself ].
-			
-	"Ensure we remove the flag `no need of rebuild` if it was set."
-	aPresenter needRebuild: true.
-	
-	adapter layout: self.
 
-	children keysAndValuesDo: [ :presenterNameOrLayout :constraints | 
-		"Since a layout can be composed (by other layouts), we can include a 
-		 presenter or a layout" 
-		adapter 
-			add: (self 
-				resolvePresenter: presenterNameOrLayout 
-				presenter: aPresenter 
-				bindings: bindings) 
-			constraints: constraints ].
-		
-	adapter adapterWasBuilt.
-	
-	oldAdapter ifNotNil: [ oldAdapter unsubscribe ].
+	^ SpBuildingLayouts building: self during: [
+		| oldAdapter |
+		oldAdapter := adapter.
 
-	^ adapter
+		adapter := (aPresenter needRebuild or: [ aPresenter adapter isNil ])
+			ifTrue: [
+				(bindings adapterClass: self adapterName) adapt: aPresenter ]
+			ifFalse: [
+				aPresenter adapter
+					removeSubWidgets;
+					yourself ].
+
+		"Ensure we remove the flag no need of rebuild if it was set."
+		aPresenter needRebuild: true.
+
+		adapter layout: self.
+
+		children keysAndValuesDo: [ :presenterNameOrLayout :constraints |
+			| resolved |
+			"Since a layout can be composed (by other layouts), we can include a
+			 presenter or a layout"
+			resolved := self
+				resolvePresenter: presenterNameOrLayout
+				presenter: aPresenter
+				bindings: bindings.
+			SpBuildingLayouts checkCycleFor: resolved.
+			adapter
+				add: resolved
+				constraints: constraints ].
+
+		adapter adapterWasBuilt.
+
+		oldAdapter ifNotNil: [ oldAdapter unsubscribe ].
+
+		adapter ]
 ]
 
 { #category : 'accessing' }

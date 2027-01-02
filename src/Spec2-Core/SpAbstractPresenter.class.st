@@ -176,17 +176,18 @@ SpAbstractPresenter >> autoAccept: aBoolean [
 SpAbstractPresenter >> basicBuildAdapterWithLayout: aSpecLayout [
 	"I assume the SpecBindings is well defined"
 	aSpecLayout ifNil: [ Error signal: 'You must define a layout either by defining #defaulLayout on your presenter or setting explicitly a layout with #layout:' ].
-	self announcer announce: (SpWidgetWillBeBuilt model: self).
+	^ SpBuildingLayouts building: self during: [
+		self announcer announce: (SpWidgetWillBeBuilt model: self).
 
-	self adapter: (aSpecLayout asSpLayout 
-		buildAdapterFor: self 
-		bindings: SpBindings value).
+		self adapter: (aSpecLayout asSpLayout
+			buildAdapterFor: self
+			bindings: SpBindings value).
 
-	self announcer announce: (SpWidgetBuilt 
-		model: self 
-		widget: adapter widget).
-	
-	^ adapter
+		self announcer announce: (SpWidgetBuilt
+			model: self
+			widget: adapter widget).
+
+		adapter ]
 ]
 
 { #category : 'building' }
