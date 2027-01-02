@@ -92,6 +92,32 @@ SpButtonPresenterTest >> testEnabled [
 ]
 
 { #category : 'tests' }
+SpButtonPresenterTest >> testEnabledWithBlock [
+
+	| flag actionExecuted |
+	flag := false.
+	actionExecuted := false.
+	presenter
+		enabled: [ flag ];
+		action: [ actionExecuted := true ].
+	self deny: presenter isEnabled.
+
+	self openInstance.
+	self deny: self morph enabled.
+	presenter click.
+	self deny: actionExecuted.
+
+	flag := true.
+	self assert: presenter isEnabled.
+	presenter click.
+	self assert: actionExecuted.
+
+	presenter enabled: [ false ].
+	self deny: presenter isEnabled.
+	self deny: self morph enabled
+]
+
+{ #category : 'tests' }
 SpButtonPresenterTest >> testWhenActionChangedDo [
 
 	| actionModified newBlock oldBlock |

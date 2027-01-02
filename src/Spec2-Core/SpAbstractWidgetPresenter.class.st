@@ -330,7 +330,7 @@ SpAbstractWidgetPresenter >> initialize [
 	wantsDrop := [ :transfer | self dropEnabled ].
 	acceptDrop := [ :transfer | ].
 	self whenEnabledChangedDo: [ :value | 
-		self withAdapterDo: [ :anAdapter | anAdapter enabled: value ] ].
+		self withAdapterDo: [ :anAdapter | anAdapter enabled: value value ] ].
 	self property: #dragEnabled whenChangedDo: [ :value | 
 		self withAdapterDo: [ :anAdapter | anAdapter dragEnabled: value  ] ].
 	self property: #dropEnabled whenChangedDo: [ :value | 
@@ -341,7 +341,7 @@ SpAbstractWidgetPresenter >> initialize [
 SpAbstractWidgetPresenter >> isEnabled [
 	"Answer if presenter is enabled"
 
-	^ enabled
+	^ enabled value
 ]
 
 { #category : 'localization' }
