@@ -538,6 +538,37 @@ SpMorphicGridLayoutTest >> testMinExtentOfIsZeroInDirectionsNotShrinkWrapped [
 ]
 
 { #category : 'tests' }
+SpMorphicGridLayoutTest >> testNonHomogeneousColumnWithHAlignEndPreservesChildWidthAndAlignsRight [
+
+	| presenter longLabel shortLabel textInput1 textInput2 window |
+	presenter := SpPresenter new.
+	longLabel := presenter newLabel
+		             label: 'Test 1  with long name';
+		             yourself.
+	shortLabel := presenter newLabel
+		              label: 'Test 2';
+		              yourself.
+	textInput1 := presenter newTextInput.
+	textInput2 := presenter newTextInput.
+	presenter layout: (SpGridLayout new
+		 beColumnNotHomogeneous;
+		 column: 1 withConstraints: [ :c | c hAlignEnd ];
+		 column: 2 withConstraints: [ :c | c beExpand ];
+		 add: longLabel atPoint: 1 @ 1;
+		 add: textInput1 atPoint: 2 @ 1;
+		 add: shortLabel atPoint: 1 @ 2;
+		 add: textInput2 atPoint: 2 @ 2;
+		 yourself).
+	window := presenter open.
+	[
+		window resize: 500 @ 200.
+		window adapter widget fullBounds.
+		self assert: longLabel adapter widget right <= textInput1 adapter widget left.
+		self assert: shortLabel adapter widget right equals: longLabel adapter widget right.
+		self assert: shortLabel adapter widget left > longLabel adapter widget left ] ensure: [ window close ]
+]
+
+{ #category : 'tests' }
 SpMorphicGridLayoutTest >> testRowSpacing [
 	"
 	-----------
