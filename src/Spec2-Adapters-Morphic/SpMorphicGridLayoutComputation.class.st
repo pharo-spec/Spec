@@ -304,11 +304,12 @@ SpMorphicGridLayoutComputation >> geometryPropertyOf: aMorph [
 SpMorphicGridLayoutComputation >> heightOf: aMorph [
 	"Answer the height of the style of aMorph, or its own height without one. A morph fitting its height to its contents, such as a wrapping label, can need more than the height of its style."
 
-	| height |
+	| measured height |
+	measured := self measuredMorphOf: aMorph.
 	height := (self geometryPropertyOf: aMorph) ifNotNil: [ :geometry | geometry height ].
-	(height isNil or: [ height = 0 ]) ifTrue: [ ^ aMorph height ].
+	(height isNil or: [ height = 0 ]) ifTrue: [ ^ measured height ].
 
-	^ aMorph fitsHeightToContents ifTrue: [ height max: aMorph height ] ifFalse: [ height ]
+	^ measured fitsHeightToContents ifTrue: [ height max: measured height ] ifFalse: [ height ]
 ]
 
 { #category : 'initialization' }
@@ -341,10 +342,20 @@ SpMorphicGridLayoutComputation >> layout [
 ]
 
 { #category : 'private' }
+SpMorphicGridLayoutComputation >> measuredMorphOf: aMorph [
+
+	^ ((aMorph hasProperty: #gridAlignmentWrapper) and: [ aMorph hasSubmorphs ])
+		ifTrue: [ aMorph firstSubmorph ]
+		ifFalse: [ aMorph ]
+]
+
+{ #category : 'private' }
 SpMorphicGridLayoutComputation >> minExpandedHeightOf: aMorph [
 	"Answer the height that aMorph needs in an expandable row. A morph fitting its height to its contents, such as a wrapping label, needs all of it."
 
-	^ aMorph fitsHeightToContents ifTrue: [ aMorph height ] ifFalse: [ self minHeightOf: aMorph ]
+	| measured |
+	measured := self measuredMorphOf: aMorph.
+	^ measured fitsHeightToContents ifTrue: [ measured height ] ifFalse: [ self minHeightOf: measured ]
 ]
 
 { #category : 'private' }
@@ -402,11 +413,13 @@ SpMorphicGridLayoutComputation >> styleOf: aMorph [
 ]
 
 { #category : 'private' }
-SpMorphicGridLayoutComputation >> widthOf: aMorph [ 
-	| width |
+SpMorphicGridLayoutComputation >> widthOf: aMorph [
 
+	| measured width |
+	measured := self measuredMorphOf: aMorph.
 	width := (self geometryPropertyOf: aMorph) ifNotNil: [ :geometry | geometry width ].
-	^ (width isNil or: [ width = 0 ])
-		ifTrue: [ aMorph width ]
-		ifFalse: [ width ]
+	(width isNil or: [ width = 0 ]) ifFalse: [ ^ width ].
+	^ (aMorph hasProperty: #gridAlignmentWrapper)
+		ifTrue: [ measured minExtent x max: 1 ]
+		ifFalse: [ measured width ]
 ]
