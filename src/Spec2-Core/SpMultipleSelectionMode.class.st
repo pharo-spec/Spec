@@ -165,5 +165,5 @@ SpMultipleSelectionMode >> whenChangedDo: aBlock [
 	 - old value
 	 - the announcement triggering this action"
 
-	self property: #selectedIndexes whenChangedDo: [ aBlock cull: self ]
+	self property: #selectedIndexes whenChangedDo: (SpSelectionSubscription block: aBlock argument: self)
 ]

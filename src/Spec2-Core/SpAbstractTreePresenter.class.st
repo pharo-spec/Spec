@@ -594,6 +594,14 @@ SpAbstractTreePresenter >> unselectPath: aPath [
 	self selection unselectPath: aPath
 ]
 
+{ #category : 'releasing' }
+SpAbstractTreePresenter >> unsubscribe: anObject [
+
+	super unsubscribe: anObject.
+	selectionMode ifNotNil: [ selectionMode unsubscribe: anObject ].
+	verticalAlignment ifNotNil: [ verticalAlignment unsubscribe: anObject ]
+]
+
 { #category : 'api' }
 SpAbstractTreePresenter >> updateRootsKeepingSelection: aCollection [ 
 	"Update tree roots keeping current selection. 
@@ -682,7 +690,7 @@ SpAbstractTreePresenter >> whenSelectionChangedDo: aBlock [
 	 - old value
 	 - the announcement triggering this action"
 	
-	self selection whenChangedDo: [ aBlock cull: selectionMode ]
+	self selection whenChangedDo: (SpSelectionSubscription block: aBlock argumentBlock: [ selectionMode ])
 ]
 
 { #category : 'api - events' }
