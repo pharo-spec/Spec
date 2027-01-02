@@ -53,6 +53,22 @@ SpMorphicBaseTextAdapter >> addKeyBindingsTo: aMorph [
 		yourself)
 ]
 
+{ #category : 'decorations' }
+SpMorphicBaseTextAdapter >> addTextSegmentDecoration: aDecorationSegment [
+
+	self widgetDo: [ :w |
+		| morph |
+		morph := (self newSegmentMorphFor: aDecorationSegment)
+			color: aDecorationSegment highlightColor;
+			underlineColor: aDecorationSegment underlineColor;
+			icon: aDecorationSegment icon;
+			iconBlock: aDecorationSegment iconBlock;
+			label: aDecorationSegment title;
+			yourself.
+		w addSegment: morph.
+		w withTextSegmentIcons ]
+]
+
 { #category : 'accessing' }
 SpMorphicBaseTextAdapter >> announcer [
 
@@ -162,6 +178,15 @@ SpMorphicBaseTextAdapter >> insert: aString at: positionIndex [
 	self presenter text: text
 ]
 
+{ #category : 'decorations' }
+SpMorphicBaseTextAdapter >> newSegmentMorphFor: aDecorationSegment [
+
+	aDecorationSegment isClickable ifFalse: [ ^ RubUnderlinedSegmentMorph from: aDecorationSegment start to: aDecorationSegment stop ].
+	^ (SpClickableTextSegmentMorph from: aDecorationSegment start to: aDecorationSegment stop)
+		  commandClickBlock: aDecorationSegment commandClickBlock;
+		  yourself
+]
+
 { #category : 'spec protocol' }
 SpMorphicBaseTextAdapter >> notify: errorMessage at: position in: sourceCode [
 
@@ -198,6 +223,16 @@ SpMorphicBaseTextAdapter >> placeholder: aText [
 SpMorphicBaseTextAdapter >> readSelection [
 
 	^ self model readSelection
+]
+
+{ #category : 'decorations' }
+SpMorphicBaseTextAdapter >> removeAllTextSegmentDecorations [
+	
+	self widgetDo: [ :w | 
+		w segments copy do: [ :each |
+			w textArea
+				removeSegment: each;
+				removeMorph: each ] ]
 ]
 
 { #category : 'widget API' }
