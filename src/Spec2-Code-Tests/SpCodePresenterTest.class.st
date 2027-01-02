@@ -558,6 +558,18 @@ SpCodePresenterTest >> testEnvironment [
 ]
 
 { #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateCodeThatCompilesWrongCodeIsNotACompileError [
+	"The code compiles. The error is in the code that it compiles when it is executed"
+
+	self 
+		assert: (presenter 
+			evaluate: 'OpalEvaluator new evaluate: ''1 +''' 
+			onCompileError: [ #compile ] 
+			onError: [ :e | #error ])
+		equals: #error
+]
+
+{ #category : 'tests - command support' }
 SpCodePresenterTest >> testEvaluateOnCompileErrorOnError [
 
 	self 
@@ -613,6 +625,40 @@ SpCodePresenterTest >> testEvaluateTokenizerError [
 	self 
 		assert: (presenter evaluate: '#1' onCompileError: [ #compile ] onError: [ :e | #error ])
 		equals: #compile
+]
+
+{ #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateUndeclaredVariableCancelled [
+
+	presenter interactionModel: SpTestRepairInteractionModel new.
+	self
+		assert: (presenter evaluate: 'NotAClass new' onCompileError: [ #compile ] onError: [ :e | #error ])
+		equals: #compile
+]
+
+{ #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateUndeclaredVariableNotInteractive [
+	"It does not let the user repair the code"
+
+	presenter interactionModel: (SpTestRepairInteractionModel new
+			 interactive: false;
+			 replacement: '42';
+			 yourself).
+	self
+		assert: (presenter evaluate: 'NotAClass new' onCompileError: [ #compile ] onError: [ :e | #error ])
+		equals: #compile
+]
+
+{ #category : 'tests - command support' }
+SpCodePresenterTest >> testEvaluateUndeclaredVariableRepaired [
+	"It evaluates the repaired code"
+
+	presenter interactionModel: (SpTestRepairInteractionModel new
+			 replacement: '42';
+			 yourself).
+	self
+		assert: (presenter evaluate: 'NotAClass new' onCompileError: [ #compile ] onError: [ :e | #error ])
+		equals: 42
 ]
 
 { #category : 'tests' }

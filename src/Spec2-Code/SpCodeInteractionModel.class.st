@@ -73,11 +73,29 @@ SpCodeInteractionModel >> doItReceiver [
 	^ nil
 ]
 
+{ #category : 'accessing' }
+SpCodeInteractionModel >> evaluator [
+	"Provide an evaluator set up on the current receiver. I give the variables that the code can use and declare"
+
+	^ (OpalEvaluator compiler: (self doItReceiver class compiler
+			   requestor: self;
+			   yourself))
+		  receiver: self doItReceiver;
+		  yourself
+]
+
 { #category : 'testing' }
 SpCodeInteractionModel >> hasBindingThatBeginsWith: aString [
 
 	^ self variableBindingNames 
 		anySatisfy: [ :each | each beginsWith: aString ]
+]
+
+{ #category : 'testing' }
+SpCodeInteractionModel >> interactive [
+	"Answer true if the user can repair the code in a dialog"
+
+	^ true
 ]
 
 { #category : 'testing' }
@@ -89,6 +107,13 @@ SpCodeInteractionModel >> isScripting [
 { #category : 'testing' }
 SpCodeInteractionModel >> needRequestorScope [
 	^false
+]
+
+{ #category : 'interactive error protocol' }
+SpCodeInteractionModel >> noticeReparator [
+	"Only undeclared variables can be repaired"
+
+	^ nil
 ]
 
 { #category : 'interactive error protocol' }
@@ -128,6 +153,23 @@ SpCodeInteractionModel >> owner: aPresenter [
 	owner := aPresenter
 ]
 
+{ #category : 'interactive error protocol' }
+SpCodeInteractionModel >> repairOrNotify: aCompilationError [
+	"Let the user repair the first error, for example define a class that does not exist. Show the error if it can not be repaired.
+	Answer true if the code was repaired and it can be evaluated again"
+
+	| notice |
+	notice := aCompilationError errorNotices first.
+	self interactive ifTrue: [
+		(notice reparatorFor: self) ifNotNil: [ :reparator |
+			^ (reparator
+				   requestor: self;
+				   repair) == true ] ].
+
+	self notify: notice messageText at: notice position in: notice node source.
+	^ false
+]
+
 { #category : 'accessing' }
 SpCodeInteractionModel >> selectedBehavior [
 
@@ -150,6 +192,14 @@ SpCodeInteractionModel >> selectedClassOrMetaClass [
 SpCodeInteractionModel >> text [
 
 	^ self owner text
+]
+
+{ #category : 'interactive error protocol' }
+SpCodeInteractionModel >> undeclaredVariableReparatorWithNode: aNode [
+
+	^ OCCodeReparator new
+		  node: aNode;
+		  yourself
 ]
 
 { #category : 'accessing' }

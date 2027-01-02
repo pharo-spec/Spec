@@ -19,6 +19,7 @@ BaselineOfSpec2 >> baseline: spec [
 			baseline: 'Athens' with: [ spec loads: #('Cairo-core') ];
 			baseline: 'AthensMorphic' with: [ spec loads: #('Core') ];
 			baseline: 'Fuel' with: [ spec loads: #('Core') ];
+			baseline: 'HeuristicCompletion' with: [ spec loads: #('Core') ];
 			baseline: 'MorphicWidgets' with: [ spec loads: #('default' 'Tool-Diff' 'Morphic-Testing-Support') ];
 			baseline: 'Shout' with: [ spec loads: #('Core') ];
 			baseline: 'StonExtensions' with: [ spec loads: #('Core') ];
@@ -28,8 +29,8 @@ BaselineOfSpec2 >> baseline: spec [
 			"Core"
 			package: 'Spec2-Adapters-Morphic' with: [ spec requires: #('SpecCore' 'Athens' 'AthensMorphic' 'MorphicWidgets' 'StonExtensions' 'Traits') ];
 			package: 'Spec2-Adapters-Morphic-ListView' with: [ spec requires: #('SpecCore' 'Spec2-Adapters-Morphic') ];
-			package: 'Spec2-Code-Morphic' with: [ spec requires: #('Spec2-Adapters-Morphic') ];
-			package: 'Spec2-Code-Diff-Morphic' with: [ spec requires: #('Spec2-Adapters-Morphic') ];
+			package: 'Spec2-Code-Morphic' with: [ spec requires: #('SpecCoreCode' 'Spec2-Adapters-Morphic' 'HeuristicCompletion' 'Shout') ];
+			package: 'Spec2-Code-Diff-Morphic' with: [ spec requires: #('SpecCoreCode' 'Spec2-Adapters-Morphic') ];
 			package: 'Spec2-Morphic' with: [ spec requires: #('Spec2-Adapters-Morphic') ];
 			"Tests"
 			package: 'Spec2-Morphic-Examples' with: [ spec requires: #('Spec2-Morphic') ];
@@ -37,7 +38,7 @@ BaselineOfSpec2 >> baseline: spec [
 			package: 'Spec2-Morphic-Backend-Tests' with: [ spec requires: #('Spec2-Adapters-Morphic' 'Spec2-Backend-Tests') ];
 			package: 'Spec2-Adapters-Morphic-Tests' with: [ spec requires: #('Spec2-Backend-Tests' 'Fuel') ];
 			package: 'Spec2-Morphic-Tests' with: [ spec requires: #('Spec2-Morphic' 'Spec2-Morphic-Examples' 'Spec2-Backend-Tests') ];
-			package: 'Spec2-Code-Backend-Tests' with: [ spec requires: #('Spec2-Backend-Tests') ];
+			package: 'Spec2-Code-Backend-Tests' with: [ spec requires: #('SpecCoreCode' 'Spec2-Backend-Tests') ];
 			"alexandrie"
 			package: 'Spec2-Alexandrie' with: [ spec requires: #('SpecCore') ];
 			package: 'Spec2-Adapters-Morphic-Alexandrie' with: [ spec requires: #('Spec2-Alexandrie' 'Spec2-Adapters-Morphic') ];
