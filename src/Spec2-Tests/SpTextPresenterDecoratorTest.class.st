@@ -17,6 +17,19 @@ SpTextPresenterDecoratorTest >> setUp [
 ]
 
 { #category : 'tests' }
+SpTextPresenterDecoratorTest >> testDiffPresenterIgnoresTextSegmentDecorations [
+
+	| diffPresenter |
+	diffPresenter := SpDiffPresenter new.
+	self
+		shouldnt: [ diffPresenter addTextSegmentDecoration: decorator ]
+		raise: MessageNotUnderstood.
+	self
+		shouldnt: [ diffPresenter removeAllTextSegmentDecorations ]
+		raise: MessageNotUnderstood
+]
+
+{ #category : 'tests' }
 SpTextPresenterDecoratorTest >> testForHighlight [
 
 	decorator := SpTextPresenterDecorator forHighlight.
