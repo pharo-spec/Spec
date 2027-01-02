@@ -23,6 +23,52 @@ SpLayoutCycleDetectionTest >> newStubApplication [
 ]
 
 { #category : 'tests' }
+SpLayoutCycleDetectionTest >> testAddingCycleAfterOpenSignalsError [
+
+	| app parent child window |
+	app := self newMorphicApplication.
+	parent := SpPresenter newApplication: app.
+	child := SpPresenter newApplication: app.
+	child layout: SpBoxLayout newTopToBottom.
+	parent layout: (SpBoxLayout newTopToBottom
+		add: child;
+		yourself).
+	window := parent open.
+	[
+		self
+			should: [
+				child layout: (SpBoxLayout newTopToBottom
+					add: parent;
+					yourself) ]
+			raise: SpLayoutCycleError.
+		self
+			should: [ parent layout add: parent ]
+			raise: SpLayoutCycleError.
+		self assert: parent application equals: app.
+		self assert: child owner equals: parent ]
+		ensure: [ window close ]
+]
+
+{ #category : 'tests' }
+SpLayoutCycleDetectionTest >> testBuildSucceedsAfterPresenterCycleError [
+
+	| app presenter |
+	app := self newMorphicApplication.
+	presenter := SpPresenter newApplication: app.
+	presenter layout: (SpBoxLayout newTopToBottom
+		add: presenter;
+		yourself).
+
+	self should: [ presenter build ] raise: SpLayoutCycleError.
+	self deny: presenter owner == presenter.
+
+	presenter layout: (SpBoxLayout newTopToBottom
+		add: (SpLabelPresenter newApplication: app);
+		yourself).
+	self shouldnt: [ presenter build ] raise: Error
+]
+
+{ #category : 'tests' }
 SpLayoutCycleDetectionTest >> testBuildSucceedsAfterCycleError [
 
 	| app presenter cyclicLayout validLayout |

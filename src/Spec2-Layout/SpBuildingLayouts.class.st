@@ -31,3 +31,18 @@ SpBuildingLayouts class >> checkCycleFor: anObject [
 	(stack notNil and: [ stack includes: anObject ]) ifTrue: [
 		SpLayoutCycleError signal: 'Cycle detected while building layout: ' , anObject printString ]
 ]
+
+{ #category : 'testing' }
+SpBuildingLayouts class >> checkNoOwnerCycleFor: aChildPresenter owner: aParentPresenter [
+
+	| current visited |
+	current := aParentPresenter.
+	visited := IdentitySet new.
+	[ current notNil and: [ (visited includes: current) not ] ] whileTrue: [
+		current == aChildPresenter ifTrue: [
+			SpLayoutCycleError signal: 'Cycle detected while building layout: ' , aChildPresenter printString ].
+		visited add: current.
+		current := (current respondsTo: #owner)
+			ifTrue: [ current owner ]
+			ifFalse: [ nil ] ]
+]

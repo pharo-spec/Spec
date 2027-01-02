@@ -299,6 +299,7 @@ SpExecutableLayout >> removeBySymbol: aPresenter [
 { #category : 'private' }
 SpExecutableLayout >> resolvePresenter: aPresenterOrLayout presenter: aPresenter bindings: bindings [
 
+	| resolved |
 	"most common case: I receive a symbol that I need to convert into a presenter"
 	aPresenterOrLayout isSymbol ifTrue: [ 
 		^ (self subpresenterOrLayoutNamed: aPresenterOrLayout of: aPresenter)
@@ -311,7 +312,9 @@ SpExecutableLayout >> resolvePresenter: aPresenterOrLayout presenter: aPresenter
 			bindings: bindings ].
 	
 	"I receive an arbitrary object (needs to understand #asPresenter)"
-	^ aPresenterOrLayout asPresenter
+	resolved := aPresenterOrLayout asPresenter.
+	SpBuildingLayouts checkNoOwnerCycleFor: resolved owner: aPresenter.
+	^ resolved
 		owner: aPresenter;
 		yourself
 ]

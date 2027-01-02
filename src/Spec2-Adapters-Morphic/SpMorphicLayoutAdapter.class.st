@@ -21,6 +21,7 @@ SpMorphicLayoutAdapter >> adapter [
 { #category : 'accessing' }
 SpMorphicLayoutAdapter >> add: aPresenter constraints: constraints [
  
+	SpBuildingLayouts checkNoOwnerCycleFor: aPresenter owner: self model.
 	aPresenter owner: self model. 
 	self widgetDo: [ :aPanel |
 		self 
