@@ -33,6 +33,11 @@ SpDiffPresenter class >> adapterName [
 	^ #DiffAdapter
 ]
 
+{ #category : 'api - decorations' }
+SpDiffPresenter >> addTextSegmentDecoration: aDecorationSegment [
+	"Diff presenters do not support text segment decorations."
+]
+
 { #category : 'api' }
 SpDiffPresenter >> beWrapped [
 
@@ -100,6 +105,11 @@ SpDiffPresenter >> leftText [
 { #category : 'accessing' }
 SpDiffPresenter >> leftText: anObject [
 	leftText := anObject
+]
+
+{ #category : 'api - decorations' }
+SpDiffPresenter >> removeAllTextSegmentDecorations [
+	"Diff presenters do not support text segment decorations."
 ]
 
 { #category : 'accessing' }
