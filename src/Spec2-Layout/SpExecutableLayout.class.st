@@ -133,38 +133,42 @@ SpExecutableLayout >> asSpLayout [
 
 { #category : 'building' }
 SpExecutableLayout >> buildAdapterFor: aPresenter bindings: bindings [
-	| oldAdapter |
-	
-	oldAdapter := adapter.
-	
-	adapter := (aPresenter needRebuild or: [ aPresenter adapter isNil ])
-		ifTrue: [ 
-			(bindings adapterClass: self adapterName) adapt: aPresenter ]
-		ifFalse: [ 
-			aPresenter adapter
-				removeSubWidgets;
-				yourself ].
-			
-	"Ensure we remove the flag `no need of rebuild` if it was set."
-	aPresenter needRebuild: true.
-	
-	adapter layout: self.
 
-	children keysAndValuesDo: [ :presenterNameOrLayout :constraints | 
-		"Since a layout can be composed (by other layouts), we can include a 
-		 presenter or a layout" 
-		adapter 
-			add: (self 
-				resolvePresenter: presenterNameOrLayout 
-				presenter: aPresenter 
-				bindings: bindings) 
-			constraints: constraints ].
-		
-	adapter adapterWasBuilt.
-	
-	oldAdapter ifNotNil: [ oldAdapter unsubscribe ].
+	^ SpBuildingLayouts building: self during: [
+		| oldAdapter |
+		oldAdapter := adapter.
 
-	^ adapter
+		adapter := (aPresenter needRebuild or: [ aPresenter adapter isNil ])
+			ifTrue: [
+				(bindings adapterClass: self adapterName) adapt: aPresenter ]
+			ifFalse: [
+				aPresenter adapter
+					removeSubWidgets;
+					yourself ].
+
+		"Ensure we remove the flag no need of rebuild if it was set."
+		aPresenter needRebuild: true.
+
+		adapter layout: self.
+
+		children keysAndValuesDo: [ :presenterNameOrLayout :constraints |
+			| resolved |
+			"Since a layout can be composed (by other layouts), we can include a
+			 presenter or a layout"
+			resolved := self
+				resolvePresenter: presenterNameOrLayout
+				presenter: aPresenter
+				bindings: bindings.
+			SpBuildingLayouts checkCycleFor: resolved.
+			adapter
+				add: resolved
+				constraints: constraints ].
+
+		adapter adapterWasBuilt.
+
+		oldAdapter ifNotNil: [ oldAdapter unsubscribe ].
+
+		adapter ]
 ]
 
 { #category : 'accessing' }
@@ -295,6 +299,7 @@ SpExecutableLayout >> removeBySymbol: aPresenter [
 { #category : 'private' }
 SpExecutableLayout >> resolvePresenter: aPresenterOrLayout presenter: aPresenter bindings: bindings [
 
+	| resolved |
 	"most common case: I receive a symbol that I need to convert into a presenter"
 	aPresenterOrLayout isSymbol ifTrue: [ 
 		^ (self subpresenterOrLayoutNamed: aPresenterOrLayout of: aPresenter)
@@ -307,7 +312,9 @@ SpExecutableLayout >> resolvePresenter: aPresenterOrLayout presenter: aPresenter
 			bindings: bindings ].
 	
 	"I receive an arbitrary object (needs to understand #asPresenter)"
-	^ aPresenterOrLayout asPresenter
+	resolved := aPresenterOrLayout asPresenter.
+	SpBuildingLayouts checkNoOwnerCycleFor: resolved owner: aPresenter.
+	^ resolved
 		owner: aPresenter;
 		yourself
 ]
