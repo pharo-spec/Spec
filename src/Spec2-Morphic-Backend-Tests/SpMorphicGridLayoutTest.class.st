@@ -538,6 +538,29 @@ SpMorphicGridLayoutTest >> testMinExtentOfIsZeroInDirectionsNotShrinkWrapped [
 ]
 
 { #category : 'tests' }
+SpMorphicGridLayoutTest >> testNonHomogeneousColumnWithHAlignEndDoesNotOverlapToggleButton [
+
+	| presenter toggle textInput window |
+	presenter := SpPresenter new.
+	toggle := presenter newToggleButton
+		label: 'Auto';
+		yourself.
+	textInput := presenter newTextInput.
+	presenter layout: (SpGridLayout new
+		beColumnNotHomogeneous;
+		column: 1 withConstraints: [ :c | c hAlignEnd ];
+		column: 2 withConstraints: [ :c | c beExpand ];
+		add: toggle atPoint: 1 @ 1;
+		add: textInput atPoint: 2 @ 1;
+		yourself).
+	window := presenter open.
+	[
+		window resize: 500 @ 200.
+		window adapter widget fullBounds.
+		self assert: toggle adapter widget right <= textInput adapter widget left ] ensure: [ window close ]
+]
+
+{ #category : 'tests' }
 SpMorphicGridLayoutTest >> testNonHomogeneousColumnWithHAlignEndPreservesChildWidthAndAlignsRight [
 
 	| presenter longLabel shortLabel textInput1 textInput2 window |
@@ -566,6 +589,55 @@ SpMorphicGridLayoutTest >> testNonHomogeneousColumnWithHAlignEndPreservesChildWi
 		self assert: longLabel adapter widget right <= textInput1 adapter widget left.
 		self assert: shortLabel adapter widget right equals: longLabel adapter widget right.
 		self assert: shortLabel adapter widget left > longLabel adapter widget left ] ensure: [ window close ]
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testNonHomogeneousColumnWithHAlignEndUpdatesWhenLabelTextChanges [
+
+	| presenter label textInput window |
+	presenter := SpPresenter new.
+	label := presenter newLabel
+		label: '0';
+		yourself.
+	textInput := presenter newTextInput.
+	presenter layout: (SpGridLayout new
+		beColumnNotHomogeneous;
+		column: 1 withConstraints: [ :c | c hAlignEnd ];
+		column: 2 withConstraints: [ :c | c beExpand ];
+		add: label atPoint: 1 @ 1;
+		add: textInput atPoint: 2 @ 1;
+		yourself).
+	window := presenter open.
+	[
+		window resize: 500 @ 200.
+		window adapter widget fullBounds.
+		label label: '100% longer label text'.
+		window adapter widget fullBounds.
+		self assert: label adapter widget right <= textInput adapter widget left ] ensure: [ window close ]
+]
+
+{ #category : 'tests' }
+SpMorphicGridLayoutTest >> testNonHomogeneousRowWithVAlignCenterDoesNotOverlapDropList [
+
+	| presenter dropList label window |
+	presenter := SpPresenter new.
+	dropList := presenter newDropList
+		items: #( 'One' 'Two' );
+		yourself.
+	label := presenter newLabel
+		label: 'Below';
+		yourself.
+	presenter layout: (SpGridLayout new
+		beRowNotHomogeneous;
+		row: 1 withConstraints: [ :c | c vAlignCenter ];
+		add: dropList atPoint: 1 @ 1;
+		add: label atPoint: 1 @ 2;
+		yourself).
+	window := presenter open.
+	[
+		window resize: 500 @ 200.
+		window adapter widget fullBounds.
+		self assert: dropList adapter widget bottom <= label adapter widget top ] ensure: [ window close ]
 ]
 
 { #category : 'tests' }

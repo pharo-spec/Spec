@@ -65,7 +65,7 @@ SpMorphicGridAdapter >> basicApplyChildrenAlignmentTo: aWidget constraints: cons
 	alignmentWidget := Morph new
 		changeTableLayout; 
 		color: Color transparent;
-		extent: aWidget extent;
+		setProperty: #gridAlignedChild toValue: aWidget;
 		addMorphBack: aWidget.
 
 	constraints vAlign ifNotNil: [ :align |
