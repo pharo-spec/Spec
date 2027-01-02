@@ -344,7 +344,9 @@ SpMorphicGridLayoutComputation >> layout [
 { #category : 'private' }
 SpMorphicGridLayoutComputation >> measuredMorphOf: aMorph [
 
-	^ aMorph valueOfProperty: #gridAlignedChild ifAbsent: [ aMorph ]
+	^ ((aMorph hasProperty: #gridAlignmentWrapper) and: [ aMorph hasSubmorphs ])
+		ifTrue: [ aMorph firstSubmorph ]
+		ifFalse: [ aMorph ]
 ]
 
 { #category : 'private' }
@@ -416,7 +418,8 @@ SpMorphicGridLayoutComputation >> widthOf: aMorph [
 	| measured width |
 	measured := self measuredMorphOf: aMorph.
 	width := (self geometryPropertyOf: aMorph) ifNotNil: [ :geometry | geometry width ].
-	^ (width isNil or: [ width = 0 ])
-		ifTrue: [ measured width ]
-		ifFalse: [ width ]
+	(width isNil or: [ width = 0 ]) ifFalse: [ ^ width ].
+	^ (aMorph hasProperty: #gridAlignmentWrapper)
+		ifTrue: [ measured minExtent x max: 1 ]
+		ifFalse: [ measured width ]
 ]

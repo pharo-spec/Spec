@@ -57,15 +57,16 @@ SpMorphicGridAdapter >> basicApplyChildrenAlignmentTo: aWidget constraints: cons
 	| alignmentWidget |	
 	constraints hasAlignment ifFalse: [ ^ aWidget ].
 	
-	aWidget 
-		changeTableLayout;
-		hResizing: #shrinkWrap; 
-		vResizing: #shrinkWrap.
+	(aWidget isKindOf: RubScrolledTextMorph) ifFalse: [
+		aWidget 
+			changeTableLayout;
+			hResizing: #shrinkWrap; 
+			vResizing: #shrinkWrap ].
 	
 	alignmentWidget := Morph new
 		changeTableLayout; 
 		color: Color transparent;
-		setProperty: #gridAlignedChild toValue: aWidget;
+		setProperty: #gridAlignmentWrapper toValue: true;
 		addMorphBack: aWidget.
 
 	constraints vAlign ifNotNil: [ :align |
